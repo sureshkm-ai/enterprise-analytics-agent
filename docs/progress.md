@@ -1,6 +1,66 @@
 # Progress
 
-## Current task — diagnose later request failures and repair the client
+## Current task — original-checkout request diagnosis and repaired restart complete
+
+Fast-forwarded the original checkout on **feat/bedrock-streaming-activation** from
+**94bdb7c** to **f71b98fac71d572ffdac62afde59cb45343d611f** with
+`git pull --ff-only origin feat/bedrock-streaming-activation`. No local source
+changes were overwritten. A before/after inventory confirms all **732** selected
+local artifact/ledger files are byte-identical through pull, diagnosis and restart.
+The frozen f2755c33 ZIP, actual S3 VersionId, releases, approvals, canonical data,
+reservations and historical ledgers remain unchanged.
+
+Ran the exact runbook diagnostic with `--operator-repair` and `--last 8` in the
+existing **enterprise-analytics Conda Python 3.12.16 / Poetry** environment. It
+verified the exact six-file repair and original ledger, performed **zero AWS calls**
+and reported **24/40 used, 14 ordinary questions remaining**, cleanup 1/reserve 1
+untouched, no incomplete accounting. Actual retained records show:
+
+| Attempt | Model, AWS mode | Recorded outcome |
+|---|---|---|
+| 21 | DeepSeek V3.2 | Validated numeric answer; optional presentation fell back; no SDK error. |
+| 22 | Mistral Large 3 | Validated numeric answer; optional presentation fell back; no SDK error. |
+| 23 | Qwen3 235B | Successful answer and word stream; no failure. |
+| 24 | Nova Lite | `InvokeAgentRuntime` raised `ReadTimeoutError`; no result retained. |
+
+The older records do not retain a detailed cause for the two optional word-stream
+fallbacks. Only attempt 24 is a confirmed SDK read timeout; its failure timestamp
+was **16:23:55Z**, so the five-minute settling period ended **16:28:55Z** and had
+elapsed before restart. The timed-out AWS execution's final outcome is unknown;
+no question was retried to investigate it.
+
+Stopped only verified task-owned workbench PID **54226**, preserving its logs and
+unrelated servers. Started repaired PID **59257** with the exact runbook command,
+including `--streaming-operator-repair evaluations/bedrock-streaming/workbench.operator-repair.json`.
+GET-only `/api/state` verification at **2026-11-13T17:51:52Z** confirms **Nova Lite,
+DeepSeek V3.2, Qwen3 235B and Mistral Large 3 enabled in both agent modes**, notices
+about earlier failures, and unchanged **24/40 / 14 remaining**. Anthropic/OpenAI
+remain labeled **Account access unavailable** from retained acceptance evidence;
+Gemma/Llama remain **Acceptance failed**. No deployment, IAM change, upload,
+Runtime/model/Athena invocation, demo, ledger reset or automatic retry occurred.
+No fresh AWS READY or successful-answer assertion is made for this restart.
+
+Actual local checks: **38 focused tests passed**, zero skips, covering the repair
+and shipped frontend status; invocation read timeout **300s**, configuration reads
+**30s**, both `total_max_attempts=1`. Exact f71b98f hosted
+[push CI 43473751770](https://github.com/sureshkm-ai/enterprise-analytics-agent/actions/runs/43473751770)
+and [PR CI 43473950926](https://github.com/sureshkm-ai/enterprise-analytics-agent/actions/runs/43473950926)
+passed **2186 tests, 85 deselected**, lock/lint/format/types/synthesis. Those results
+cover f71b98f, not this later documentation-only checkpoint. Raw diagnostic,
+redacted API state, process records and preservation hashes are retained under
+`artifacts/workbench-request-repair/`.
+Final checks passed for **2 Markdown files, 73 local links, 7 shell blocks** and
+`git diff --check`. A final GET-only check at **17:55:14Z** again confirmed four
+enabled models, unchanged 24/40 usage and all 732 preserved files unchanged.
+
+**Exact next task:** refresh **http://127.0.0.1:8501/?mode=live** and use the existing
+14 ordinary questions manually if desired, within the unchanged **November 15,
+2026, 5:59 p.m. CST** expiry. Do not replay attempts 21–24, reset counters or treat
+recovery as new live acceptance. Unknown/correctness errors remain paused; the six
+failed-acceptance models are not enabled by this repair. Preserve the deployment,
+protected slots and historical evidence.
+
+## Historical repair implementation — before original-checkout diagnosis
 
 The owner's newer screenshot shows **24/40 attempts**, a Nova request stopping
 after **35.5 seconds**, and only Qwen enabled. This review started from GitHub
@@ -3209,12 +3269,12 @@ Milestone 2 introduced no AWS credentials, calls, deployment, Athena adapter, or
 
 ## Exact next task
 
-Use **http://127.0.0.1:8501/?mode=live** with Nova Lite, DeepSeek V3.2, Qwen3 235B
-or Mistral Large 3 in Local agent or AWS AgentCore mode. Refresh an old page after
-the server replacement. **18 ordinary questions** remain at the recorded checkpoint,
-expiring November 15, 2026, 5:59 p.m. CST; read the durable counter for later usage.
-No further operator demo, failed-model retry, reset, reserve use, permission change
-or deployment is implied. Preserve the protected cleanup and approved restoration
-procedure. Six unavailable models remain disabled; their exact reasons are in the
-model diagnostics. Keep PR #13 unmerged. M1–M5 remain complete for the agreed scope;
-partial four-model acceptance does not establish all-model or production readiness.
+The repaired workbench is running at **http://127.0.0.1:8501/?mode=live** with
+Nova Lite, DeepSeek V3.2, Qwen3 235B and Mistral Large 3 enabled in both modes.
+Refresh an older page. The recorded counter remains **24/40**, leaving **14 ordinary
+questions** until November 15, 2026, 5:59 p.m. CST. New submissions are manual,
+separate paid attempts; nothing was retried. Keep unknown/correctness failures and
+all six failed-acceptance models paused. Preserve the original deployment, budget,
+protected cleanup/reserve, ledgers and evidence. The precise word-stream fallback
+causes for attempts 21/22 and the remote outcome of timed-out attempt24 remain
+unestablished; no demonstration invocation is authorized by this diagnostic task.

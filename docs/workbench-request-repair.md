@@ -1,9 +1,15 @@
 # Workbench request failures: client repair
 
 The owner reported **24/40 attempts** and only Qwen enabled after the earlier
-20/40 acceptance checkpoint. This repair is offline-verified; it has not been
-executed on the owner's Mac and makes no new live-acceptance claim. The four
-new request records are local and are not present in GitHub.
+20/40 acceptance checkpoint. The repair has now been applied in the original Mac checkout after a fast-forward
+to **f71b98f**. The read-only diagnostic verified all retained records and the
+repaired server was restarted with `--streaming-operator-repair`, without submitting
+a question. Actual usage remains **24/40**, with **14 ordinary questions remaining**.
+Nova, DeepSeek, Qwen and Mistral are enabled in both modes. Attempts 21/22 retained
+validated answers with presentation fallback, attempt23 succeeded, and attempt24
+recorded `ReadTimeoutError`. Detailed fallback causes and the timed-out remote
+outcome remain unknown; no new live acceptance is claimed. Raw records stay local.
+See [actual diagnostic/restart evidence](progress.md).
 
 ## Findings and changes
 

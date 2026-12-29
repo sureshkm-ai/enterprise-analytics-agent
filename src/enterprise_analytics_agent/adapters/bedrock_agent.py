@@ -217,6 +217,7 @@ class BedrockAnalyticsAgent:
         model_calls = input_tokens = output_tokens = 0
         last_tool_error: str | None = None
         diagnostic_start = len(getattr(self.adapter, "diagnostics", ()))
+        cache_start = len(getattr(self.adapter, "cache_diagnostics", ()))
 
         def finish(
             status: Literal["answer", "clarification", "error"],
@@ -253,6 +254,10 @@ class BedrockAnalyticsAgent:
                     latency_ms=max(0, int((self.clock() - started) * 1000)),
                     tool_calls=tuple(records),
                     athena=athena,
+                    metric_cache=tuple(
+                        cast(dict[str, object], asdict(item))
+                        for item in getattr(self.adapter, "cache_diagnostics", ())[cache_start:]
+                    ),
                 ),
             )
 

@@ -331,6 +331,15 @@ async function streamedQuestion(data) {
 }
 function labelFor(metric) { return state.metrics.find(item => item.metric_id === metric)?.display_name || metric; }
 function formatValue(value) { return value === null ? "No value" : String(value); }
+function cacheSummary(response) {
+  const records = response.diagnostics.metric_cache || [];
+  if (!records.length) return null;
+  return records.map(record => {
+    const age = record.status === "hit" && typeof record.age_seconds === "number"
+      ? ` · ${record.age_seconds.toFixed(1)} s old` : "";
+    return `${labelFor(record.metric_id)}: cache ${record.status}${age}`;
+  }).join("; ");
+}
 function facts(response, elapsed, unreported = []) {
   const row = element("div", "facts");
   const d = response.diagnostics;
@@ -340,6 +349,8 @@ function facts(response, elapsed, unreported = []) {
    `${work("input_tokens")} input / ${work("output_tokens")} output tokens`,
    elapsed === null ? "Run time unreported" : `${(elapsed / 1000).toFixed(3)} s run time`]
     .forEach(text => row.append(element("span", "", text)));
+  const cache = cacheSummary(response);
+  if (cache) row.append(element("span", "", cache));
   return row;
 }
 function resultTable(result) {
@@ -387,6 +398,8 @@ function renderResult(container, result, question, caseStatus = null) {
   if (response.status !== "answer") heading.append(element("span", `badge ${response.status}`, response.status.toUpperCase()));
   if (caseStatus) heading.append(element("span", "small", `Recorded verdict: ${caseStatus}`));
   if (result.presentation_status === "streamed") heading.append(element("span", "badge", "VERIFIED BEDROCK STREAM"));
+  const cache = cacheSummary(response);
+  if (cache) heading.append(element("span", "small", cache));
   const download = element("button", "text-button", "Download JSON");
   download.addEventListener("click", () => {
     const url = URL.createObjectURL(new Blob([JSON.stringify(response, null, 2)], {type:"application/json"}));
@@ -413,6 +426,7 @@ function renderResult(container, result, question, caseStatus = null) {
         if (tool.error_code) item.append(element("p", "", tool.error_code)); content.append(item);
       });
       if (response.diagnostics.athena?.length) content.append(element("pre", "", JSON.stringify(response.diagnostics.athena, null, 2)));
+      if (response.diagnostics.metric_cache?.length) content.append(element("pre", "", JSON.stringify(response.diagnostics.metric_cache, null, 2)));
     } else content.append(element("pre", "", JSON.stringify(response, null, 2)));
   }
   ["Results", "Execution", "JSON"].forEach(tab => { const button = element("button", "result-tab", tab); button.addEventListener("click", () => select(tab)); buttons.push(button); tabs.append(button); });

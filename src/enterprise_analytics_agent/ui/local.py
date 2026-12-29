@@ -5,6 +5,7 @@ No model response, golden answer or AWS SDK client supplies the numeric results.
 """
 
 import time
+from dataclasses import asdict
 from datetime import date
 from pathlib import Path
 from typing import Literal
@@ -28,6 +29,7 @@ from enterprise_analytics_agent.contracts_v2 import (
 )
 from enterprise_analytics_agent.data import DEFAULT_SEED, DEMO_TENANT, generate_retail_data
 from enterprise_analytics_agent.errors import SemanticError
+from enterprise_analytics_agent.metric_cache import MetricResultCache
 from enterprise_analytics_agent.ui.models import UiResult
 
 REFERENCE_DATE = date(2025, 4, 1)
@@ -46,10 +48,11 @@ SAMPLES = (
 
 
 class LocalQuestions:
-    def __init__(self, directory: Path) -> None:
+    def __init__(self, directory: Path, *, metric_cache: MetricResultCache | None = None) -> None:
         # The server supplies a new temporary directory, never a retained snapshot.
         generate_retail_data(directory, seed=DEFAULT_SEED)
         self.directory = directory
+        self.metric_cache = metric_cache
         self.context = AuthorizationContext(
             principal_id="local-browser-application",
             tenant_id=DEMO_TENANT,
@@ -104,7 +107,9 @@ class LocalQuestions:
                 "Please request at most eight metric periods.",
             )
             requests.clear()
-        with DuckDBSemanticAdapter(self.directory) as adapter:
+        with DuckDBSemanticAdapter(
+            self.directory, metric_cache=self.metric_cache, dataset_version=LOCAL_DATASET
+        ) as adapter:
             for index, (name, operation) in enumerate(requests):
                 try:
                     result = execute_tool(adapter, operation, context=self.context)
@@ -155,6 +160,7 @@ class LocalQuestions:
                     configuration={"reference_date": REFERENCE_DATE.isoformat()},
                     tool_calls=tuple(records),
                     athena=(),
+                    metric_cache=tuple(asdict(item) for item in adapter.cache_diagnostics),
                 ),
             ),
         )

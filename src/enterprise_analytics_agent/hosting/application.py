@@ -7,15 +7,22 @@ from typing import Protocol, cast
 from botocore.config import Config
 
 from enterprise_analytics_agent.adapters.athena import AthenaConfig, AthenaSemanticAdapter
+from enterprise_analytics_agent.adapters.athena_cache_identity import verified_snapshot_identity
 from enterprise_analytics_agent.adapters.athena_execution import AthenaClient
 from enterprise_analytics_agent.adapters.bedrock_agent import (
     BedrockAgentConfig,
     BedrockAnalyticsAgent,
     ConverseClient,
 )
-from enterprise_analytics_agent.adapters.s3_publication import S3Client, get_ready_manifest
+from enterprise_analytics_agent.adapters.s3_publication import (
+    GlueClient,
+    PublicationConfig,
+    S3Client,
+    get_ready_manifest,
+)
 from enterprise_analytics_agent.agent.contracts import AgentDiagnostics, AgentRequest, AgentResponse
 from enterprise_analytics_agent.contracts import AuthorizationContext
+from enterprise_analytics_agent.hosting.cache import runtime_metric_cache
 from enterprise_analytics_agent.hosting.config import RuntimeSettings
 from enterprise_analytics_agent.hosting.workload import QueryRoleCredentials, workload_session
 
@@ -39,6 +46,7 @@ def build_agent(settings: RuntimeSettings) -> AgentRunner:
         dataset_version=settings.dataset_version,
         expected_account_id=settings.account,
     )
+    cache = runtime_metric_cache()
     adapter = AthenaSemanticAdapter(
         AthenaConfig(
             profile="agentcore-workload",
@@ -52,6 +60,22 @@ def build_agent(settings: RuntimeSettings) -> AgentRunner:
         ),
         manifest,
         client=cast(AthenaClient, query_credentials.client("athena")),
+        metric_cache=cache,
+        cache_identity_provider=(
+            lambda: verified_snapshot_identity(
+                manifest=manifest,
+                s3=cast(S3Client, query_credentials.client("s3")),
+                glue=cast(GlueClient, query_credentials.client("glue")),
+                config=PublicationConfig(
+                    bucket=settings.source_bucket,
+                    database=settings.database,
+                    expected_account_id=settings.account,
+                    table_prefix=settings.table_prefix,
+                ),
+            )
+        )
+        if cache is not None
+        else None,
     )
     bedrock_config = Config(
         connect_timeout=min(5.0, settings.timeout_seconds),
@@ -124,6 +148,7 @@ class RuntimeApplication:
                         for call in diagnostic.tool_calls
                     ],
                     "athena": diagnostic.athena,
+                    "metric_cache": diagnostic.metric_cache,
                 }
             )
         )

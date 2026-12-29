@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from enterprise_analytics_agent.metric_cache import MetricCacheSettings, MetricResultCache
 from enterprise_analytics_agent.ui.live import LiveReview
 from enterprise_analytics_agent.ui.models import UiError
 from enterprise_analytics_agent.ui.server import AgentModel, LiveBackend, Workbench, make_server
@@ -15,6 +16,15 @@ def main() -> int:
         description="Local analytics browser UI; AWS is disabled by default."
     )
     parser.add_argument("--port", type=int, default=8501)
+    parser.add_argument(
+        "--metric-cache",
+        action="store_true",
+        help="Enable only the offline playground metric cache",
+    )
+    parser.add_argument("--metric-cache-ttl", type=float, default=60.0, help="Cache TTL in seconds")
+    parser.add_argument(
+        "--metric-cache-capacity", type=int, default=256, help="Maximum cached results"
+    )
     parser.add_argument("--report", type=Path, help="Optional saved report.json to inspect offline")
     parser.add_argument("--live-review", type=Path, help="Legacy original-v12 allowance JSON")
     parser.add_argument(
@@ -99,6 +109,13 @@ def main() -> int:
     local_agent: LiveBackend | None = None
     model_backends: tuple[AgentModel, ...] = ()
     try:
+        metric_cache = MetricResultCache(
+            MetricCacheSettings(
+                enabled=args.metric_cache,
+                ttl_seconds=args.metric_cache_ttl,
+                capacity=args.metric_cache_capacity,
+            )
+        )
         if args.allow_live:
             root = Path(__file__).resolve().parents[3]
             if Path.cwd().resolve() != root:
@@ -202,6 +219,7 @@ def main() -> int:
                 report=args.report,
                 model_backends=model_backends,
                 proposed_models=proposed,
+                metric_cache=metric_cache,
             )
             server = make_server(app, args.port)
             print(f"Analytics Workbench: http://127.0.0.1:{server.server_address[1]}", flush=True)

@@ -37,16 +37,16 @@ from enterprise_analytics_agent.ui.shared import (
 NOW = datetime(2026, 11, 12, 23, 0, tzinfo=UTC)
 
 
+class HistoricalClock(datetime):
+    @classmethod
+    def now(cls, tz: tzinfo | None = None) -> Self:
+        return cls.fromtimestamp(NOW.timestamp(), tz)
+
+
 @pytest.fixture
 def historic_preflight_clock(monkeypatch: pytest.MonkeyPatch) -> None:
     """Exercise the historical accepted review at its authored instant, not wall time."""
-
-    class HistoricDateTime(datetime):
-        @classmethod
-        def now(cls, tz: tzinfo | None = None) -> Self:
-            return cls.fromtimestamp(NOW.timestamp(), tz)
-
-    monkeypatch.setattr(adapter, "datetime", HistoricDateTime)
+    monkeypatch.setattr(adapter, "datetime", HistoricalClock)
 
 
 def sha(content: bytes) -> str:
@@ -83,6 +83,9 @@ def item(**changes: Any) -> AskRequest:
 @pytest.fixture
 def prepared(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> dict[str, Any]:
     """Fixed historic review/config, plus authored mocked archive-verification boundary."""
+    # Exercise the intended preflight boundary after this fixture's real expiry.
+    # Production expiry enforcement and frozen historical review hashes stay intact.
+    monkeypatch.setattr(adapter, "datetime", HistoricalClock)
     shared = SharedReview.model_validate(
         {
             "campaign_id": "ui-shared-retail-v1-02",

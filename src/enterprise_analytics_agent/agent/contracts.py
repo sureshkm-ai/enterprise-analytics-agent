@@ -41,6 +41,7 @@ class AgentDiagnostics(AgentContract):
     latency_ms: int = 0
     tool_calls: tuple[ToolCallRecord, ...] = ()
     athena: tuple[dict[str, object], ...] = ()
+    metric_cache: tuple[dict[str, object], ...] = ()
 
 
 class AgentResponse(AgentContract):

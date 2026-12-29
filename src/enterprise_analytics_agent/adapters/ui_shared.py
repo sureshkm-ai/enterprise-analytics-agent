@@ -26,6 +26,7 @@ from enterprise_analytics_agent.adapters.ui_release import (
     verify_release,
 )
 from enterprise_analytics_agent.agent.contracts import AgentRequest, AgentResponse
+from enterprise_analytics_agent.metric_cache import MetricResultCache
 from enterprise_analytics_agent.retail_evaluation.agent_cli import _check_restoration_smoke
 from enterprise_analytics_agent.retail_evaluation.cases import load_goldens, load_suite
 from enterprise_analytics_agent.retail_evaluation.client import validate_target_response
@@ -63,10 +64,12 @@ class SharedQuestions:
         canonical_dir: Path,
         *,
         purpose: SharedPurpose = "question",
+        metric_cache: MetricResultCache | None = None,
     ) -> None:
         self.root, self.review, self.release = root.resolve(), review, release
         self.canonical_dir = canonical_dir.resolve()
         self.purpose = purpose
+        self.metric_cache = metric_cache
         self.kind: ReleaseKind = "original" if purpose == "rollback_smoke" else "candidate"
         validate_record(review, release, kind=self.kind)
         if self.kind == "candidate":
@@ -78,6 +81,14 @@ class SharedQuestions:
         if self.purpose != "question":
             raise UiError("Protected smoke execution is operator-only.")
         summary = self.ledger.summary()
+        source_error = ""
+        try:
+            verify_local_release(self.root, self.review, self.canonical_dir)
+        except (UiError, OSError, ValueError, ImportError):
+            source_error = (
+                "The local source or data no longer matches this approved release. "
+                "Agent execution is unavailable."
+            )
         verified = summary["purposes"]
         assert isinstance(verified, dict)
         ready = bool(
@@ -86,12 +97,16 @@ class SharedQuestions:
             and not summary["incomplete"]
             and not summary["expired"]
             and not verified["rollback_smoke"]
+            and not source_error
         )
         return {
             "enabled": ready,
-            "error": "Shared verification/allowance is not ready; inspect its evidence."
-            if not ready
-            else "",
+            "error": source_error
+            or (
+                "Shared verification/allowance is not ready; inspect its evidence."
+                if not ready
+                else ""
+            ),
             "dataset": self.review.target.dataset_version,
             "reference_date": self.review.target.reference_date.isoformat(),
             "tenant": self.review.tenant_id,
@@ -109,6 +124,12 @@ class SharedQuestions:
             ),
             "source_sha256": self.release.source_sha256,
             "archive_sha256": self.release.archive_sha256,
+            "metric_cache_enabled": (
+                bool(self.metric_cache and self.metric_cache.settings.enabled)
+                if mode == "local_agent"
+                else None
+            ),
+            "metric_cache_scope": "local process" if mode == "local_agent" else "deployed Runtime",
         }
 
     def ask(self, request: AskRequest) -> UiResult:
@@ -229,6 +250,8 @@ class SharedQuestions:
                         self.canonical_dir,
                         self.review.agent_config,
                         client=recorder.converse(client),
+                        metric_cache=self.metric_cache,
+                        dataset_version=self.review.target.dataset_version,
                     ).ask(request.question)
                     validate_target_response(result.response, self.review.target)
                     return result

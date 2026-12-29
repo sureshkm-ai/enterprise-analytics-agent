@@ -1,6 +1,8 @@
 """Governed local snapshot execution; no user-supplied SQL or identity arguments."""
 
+import json
 from decimal import Decimal
+from hashlib import sha256
 from pathlib import Path
 from types import TracebackType
 from typing import Self, cast, overload
@@ -53,6 +55,13 @@ from enterprise_analytics_agent.errors import (
     InvalidDimensionError,
     MissingMetricDataError,
     SemanticError,
+)
+from enterprise_analytics_agent.metric_cache import (
+    MetricCacheDiagnostic,
+    MetricDataIdentity,
+    MetricResultCache,
+    revalidate_context,
+    revalidate_query,
 )
 
 _STORAGE_SCHEMAS = {**TABLE_SCHEMAS, **OPTIONAL_TABLE_SCHEMAS}
@@ -129,18 +138,59 @@ def _rounded_ratio(numerator: int, denominator: int, places: int) -> Decimal | N
 class DuckDBSemanticAdapter:
     """An application-owned retail snapshot with optional physical-return events."""
 
-    def __init__(self, data_dir: Path) -> None:
+    def __init__(
+        self,
+        data_dir: Path,
+        *,
+        metric_cache: MetricResultCache | None = None,
+        dataset_version: str | None = None,
+    ) -> None:
         self._connection = duckdb.connect(":memory:")
         self._closed = False
         self._loaded_tables: set[str] = set()
+        self._metric_cache = metric_cache
+        self._cache_diagnostics: list[MetricCacheDiagnostic] = []
+        self._cache_identity: MetricDataIdentity | None = None
         try:
             self._load_snapshot(data_dir)
+            if metric_cache is not None and metric_cache.settings.enabled:
+                fingerprint = self._snapshot_fingerprint()
+                self._cache_identity = MetricDataIdentity(
+                    backend="duckdb",
+                    source=str(data_dir.resolve()),
+                    data_version=dataset_version or f"sha256:{fingerprint}",
+                    fingerprint=fingerprint,
+                )
         except (duckdb.Error, OSError) as exc:
             self.close()
             raise DataValidationError("Could not load the local retail snapshot") from exc
         except BaseException:
             self.close()
             raise
+
+    def _snapshot_fingerprint(self) -> str:
+        """Identify the validated, materialized snapshot, not mutable source files.
+
+        The adapter owns these private tables for its entire lifetime. Sorted
+        business keys are unique after validation; schema/table presence is part
+        of the digest, including absent versus empty physical-return sources.
+        """
+        digest = sha256()
+        for table in sorted(self._loaded_tables):
+            digest.update(json.dumps((table, _STORAGE_SCHEMAS[table])).encode())
+            keys = ", ".join(f'"{key}"' for key in _STORAGE_KEYS[table])
+            cursor = self._connection.execute(f"SELECT * FROM {table} ORDER BY {keys}")
+            while rows := cursor.fetchmany(1000):
+                for row in rows:
+                    # Sources contain only governed strings, integers, dates and
+                    # nulls. Date ISO serialization is exact and unambiguous.
+                    digest.update(json.dumps(row, default=str, ensure_ascii=True).encode())
+                    digest.update(b"\n")
+        return digest.hexdigest()
+
+    @property
+    def cache_diagnostics(self) -> tuple[MetricCacheDiagnostic, ...]:
+        return tuple(self._cache_diagnostics)
 
     def __enter__(self) -> Self:
         if self._closed:
@@ -433,6 +483,23 @@ class DuckDBSemanticAdapter:
     def query_metric(
         self, request: QueryRequest, *, context: AuthorizationContext
     ) -> QueryMetricResponse | QueryMetricResponseV2:
+        request, context = revalidate_query(request), revalidate_context(context)
+        metric = self._validate_query(request, context)
+        if self._metric_cache is None:
+            return self._query_uncached(request, context=context)
+        response, diagnostic = self._metric_cache.execute(
+            request=request,
+            context=context,
+            metric=metric,
+            identity=self._cache_identity,
+            load=lambda: self._query_uncached(request, context=context),
+        )
+        self._cache_diagnostics.append(diagnostic)
+        return response
+
+    def _validate_query(
+        self, request: QueryRequest, context: AuthorizationContext
+    ) -> MetricSpecification:
         self._authorize(context)
         metric = get_metric(request.metric_id, api_version=request.api_version)
         missing = set(metric.required_sources) - self._loaded_tables
@@ -445,6 +512,13 @@ class DuckDBSemanticAdapter:
                 raise InvalidDimensionError(
                     f"Dimension is not allowed for {metric.metric_id}: {name}"
                 )
+        return metric
+
+    def _query_uncached(
+        self, request: QueryRequest, *, context: AuthorizationContext
+    ) -> QueryMetricResponse | QueryMetricResponseV2:
+        metric = self._validate_query(request, context)
+        allowed = {dimension.dimension_id: dimension for dimension in metric.dimensions}
         columns = {
             name: _column(dimension.entity, dimension.field, "o")
             for name, dimension in allowed.items()

@@ -410,6 +410,26 @@ def test_shared_workbench_metadata_uses_reviewed_retail_scope_not_legacy_parity(
     assert "session" not in boundary.events
 
 
+@pytest.mark.parametrize("mode", ["local_agent", "live"])
+def test_shared_status_rechecks_source_changes_without_cloud_or_quota_writes(
+    boundary: SimpleNamespace, monkeypatch: pytest.MonkeyPatch, mode: str
+) -> None:
+    enable_questions(boundary)
+    assert boundary.backend.public_state(mode)["enabled"] is True
+    before = boundary.backend.ledger.path.read_bytes()
+
+    def changed(*args: Any, **kwargs: Any) -> None:
+        raise ValueError("source differs from the approved archive")
+
+    monkeypatch.setattr(ui_shared, "verify_local_release", changed)
+    state = boundary.backend.public_state(mode)
+    assert state["enabled"] is False
+    assert "source" in state["error"]
+    assert boundary.backend.ledger.path.read_bytes() == before
+    assert boundary.calls == []
+    assert "session" not in boundary.events
+
+
 @pytest.fixture
 def http_boundary(offline_workbench: Workbench) -> Iterator[tuple[Workbench, int]]:
     server = make_server(offline_workbench, 0)
@@ -704,6 +724,8 @@ def test_ui_cli_startup_is_aws_free_and_discloses_model_cost_before_serving(
 
         assert kwargs.pop("model_backends") == ()
         proposed = kwargs.pop("proposed_models")
+        metric_cache = kwargs.pop("metric_cache")
+        assert not metric_cache.settings.enabled
         assert {item["key"] for item in proposed} == {model.key for model in model_catalog()}
         assert all("note" in item and "provider" in item for item in proposed)
         assert kwargs == {"live": expected, "local_agent": expected, "report": None}

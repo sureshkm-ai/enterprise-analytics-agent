@@ -77,12 +77,13 @@ class QueryRoleCredentials:
         self._clients = {
             "athena": assumed.client("athena", config=ATHENA_CONFIG),
             "s3": assumed.client("s3", config=CONTROL_CONFIG),
+            "glue": assumed.client("glue", config=CONTROL_CONFIG),
         }
         self._expiry = expiry
 
     def call(self, service: str, method: str, arguments: dict[str, object]) -> Any:
-        if service not in ("athena", "s3"):
-            raise ValueError("Query-role clients support only Athena and source S3")
+        if service not in ("athena", "s3", "glue"):
+            raise ValueError("Query-role clients support only Athena, source S3 and Glue")
         with self._lock:
             if self._expiry is None or self.now() + timedelta(seconds=120) >= self._expiry:
                 self._refresh()
@@ -97,7 +98,7 @@ class QueryRoleClient:
     """Internal proxy; only trusted adapter code chooses services and SDK methods."""
 
     def __init__(self, credentials: QueryRoleCredentials, service: str) -> None:
-        if service not in ("athena", "s3"):
+        if service not in ("athena", "s3", "glue"):
             raise ValueError("Unsupported query-role service")
         self.credentials = credentials
         self.service = service

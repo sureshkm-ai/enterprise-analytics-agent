@@ -1,5 +1,18 @@
 # Architecture
 
+## Validated metric-result reuse
+
+The shared [metric-result cache](metric-result-cache.md) sits inside the semantic
+adapters after fresh request/authorization/catalog/source validation. It stores
+complete typed `query_metric` results using exact requests, trusted scope, full
+metric definitions and verified data identities. Bounded process-local TTL/LRU
+storage is off by default. Both Local Bedrock paths and the deterministic playground
+share a process cache when enabled. Athena uses an independent Runtime setting and
+fresh S3/Glue proof through refreshable query-role credentials. Hit provenance stays
+separate from current Athena execution; model/Runtime accounting is unchanged.
+Published v1/v2 semantics, model transports and provider streaming remain intact.
+Offline verification implies no deployment or live cache acceptance.
+
 The [model expansion](workbench-model-expansion.md) adds the owner's working model
 versions as separate catalog identities and fresh release targets. Bedrock Runtime
 Chat Completions for Kimi K3/Nemotron normalizes sequential tool responses and SSE

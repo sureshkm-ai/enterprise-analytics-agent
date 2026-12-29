@@ -235,17 +235,21 @@ def test_query_clients_refresh_and_keep_workload_credentials_separate(
         session.client.return_value.get_query_execution.return_value = {
             "generation": len(assumed_sessions)
         }
+        session.client.return_value.get_table.return_value = {"generation": len(assumed_sessions)}
         return session
 
     credentials = QueryRoleCredentials(
         runtime_settings, workload, session_factory=session_factory, now=lambda: time[0]
     )
     proxy = credentials.client("athena")
+    glue_proxy = credentials.client("glue")
     assert proxy.get_query_execution(QueryExecutionId="q1") == {"generation": 1}
+    assert glue_proxy.get_table(DatabaseName="analytics", Name="orders") == {"generation": 1}
     time[0] += timedelta(seconds=779)
     assert proxy.get_query_execution(QueryExecutionId="q1") == {"generation": 1}
     time[0] += timedelta(seconds=1)
     assert proxy.get_query_execution(QueryExecutionId="q1") == {"generation": 2}
+    assert glue_proxy.get_table(DatabaseName="analytics", Name="orders") == {"generation": 2}
     assert sts.assume_role.call_count == 2
     assert all("profile_name" not in call for call in factory_calls)
     assert all(call["region_name"] == "us-west-2" for call in factory_calls)
@@ -255,6 +259,7 @@ def test_query_clients_refresh_and_keep_workload_credentials_separate(
         DurationSeconds=900,
     )
     for session in assumed_sessions:
+        assert {call.args[0] for call in session.client.call_args_list} == {"athena", "s3", "glue"}
         for call in session.client.call_args_list:
             config = call.kwargs["config"]
             assert config.retries["total_max_attempts"] == 1

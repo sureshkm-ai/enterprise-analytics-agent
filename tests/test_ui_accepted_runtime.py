@@ -7,7 +7,7 @@ import sys
 import zipfile
 from datetime import UTC, datetime, timedelta, tzinfo
 from pathlib import Path
-from typing import Any
+from typing import Any, Self
 from uuid import uuid4
 
 import boto3
@@ -39,8 +39,14 @@ NOW = datetime(2026, 11, 12, 23, 0, tzinfo=UTC)
 
 class HistoricalClock(datetime):
     @classmethod
-    def now(cls, tz: tzinfo | None = None) -> "HistoricalClock":
+    def now(cls, tz: tzinfo | None = None) -> Self:
         return cls.fromtimestamp(NOW.timestamp(), tz)
+
+
+@pytest.fixture
+def historic_preflight_clock(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Exercise the historical accepted review at its authored instant, not wall time."""
+    monkeypatch.setattr(adapter, "datetime", HistoricalClock)
 
 
 def sha(content: bytes) -> str:
@@ -461,7 +467,7 @@ def test_offline_preparation_does_not_need_or_create_execution_approval(
 
 
 def test_read_only_preflight_uses_exact_release_and_publication_without_reserving(
-    prepared: dict[str, Any], monkeypatch: pytest.MonkeyPatch
+    prepared: dict[str, Any], monkeypatch: pytest.MonkeyPatch, historic_preflight_clock: None
 ) -> None:
     calls = sdk_boundaries(monkeypatch, prepared)
     output = prepared["root"] / "artifacts/accepted-runtime/new-preflight.json"
@@ -603,7 +609,7 @@ def test_short_binding_expiring_after_question_reservation_never_calls_runtime(
 
 
 def test_manual_preflight_respects_active_runtime_guard_before_sdk_creation(
-    prepared: dict[str, Any], monkeypatch: pytest.MonkeyPatch
+    prepared: dict[str, Any], monkeypatch: pytest.MonkeyPatch, historic_preflight_clock: None
 ) -> None:
     monkeypatch.setattr(
         boto3, "Session", lambda **kw: pytest.fail("Guard must precede SDK creation")
@@ -618,7 +624,7 @@ def test_manual_preflight_respects_active_runtime_guard_before_sdk_creation(
 
 
 def test_manual_preflight_rechecks_source_after_network_reads_before_passed_output(
-    prepared: dict[str, Any], monkeypatch: pytest.MonkeyPatch
+    prepared: dict[str, Any], monkeypatch: pytest.MonkeyPatch, historic_preflight_clock: None
 ) -> None:
     calls = sdk_boundaries(monkeypatch, prepared)
     output = prepared["root"] / "artifacts/accepted-runtime/source-drift.json"

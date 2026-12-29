@@ -19,6 +19,7 @@ from pydantic import ValidationError
 from enterprise_analytics_agent.agent.contracts import AgentResponse
 from enterprise_analytics_agent.agent.presentation import readable_answer
 from enterprise_analytics_agent.catalog import METRICS
+from enterprise_analytics_agent.metric_cache import MetricResultCache
 from enterprise_analytics_agent.retail_evaluation.reporting import EvaluationReport
 from enterprise_analytics_agent.ui.local import (
     LOCAL_DATASET,
@@ -157,8 +158,9 @@ class Workbench:
         model_backends: tuple[AgentModel, ...] = (),
         proposed_models: tuple[dict[str, object], ...] = (),
         report: Path | None = None,
+        metric_cache: MetricResultCache | None = None,
     ) -> None:
-        self.local = LocalQuestions(directory)
+        self.local = LocalQuestions(directory, metric_cache=metric_cache)
         self.live = live
         self.local_agent = local_agent
         self.proposed_models = proposed_models
@@ -235,6 +237,10 @@ class Workbench:
                 "regions": ["North", "South"],
                 "description": "Offline playground · deterministic planner with generated samples",
                 "cost_notice": "No model or AWS calls. This is not Bedrock agent execution.",
+                "metric_cache_enabled": bool(
+                    self.local.metric_cache and self.local.metric_cache.settings.enabled
+                ),
+                "metric_cache_scope": "local process",
             },
             "local_agent": self._backend_state(
                 self.local_agent,

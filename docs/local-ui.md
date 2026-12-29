@@ -1,5 +1,15 @@
 # Analytics Workbench
 
+The [validated metric cache](metric-result-cache.md) is off by default. To demonstrate
+miss → hit without AWS, run `poetry run python -m enterprise_analytics_agent.ui
+--port 8511 --metric-cache --metric-cache-ttl 300 --metric-cache-capacity 128` as
+one command, then repeat a metric question in Offline playground. The same flags
+also configure a process-lifetime cache for separately approved Local Bedrock
+execution in both shared and streaming runners. AWS caching uses the deployed
+`ANALYTICS_METRIC_CACHE` environment independently; a local flag cannot enable it.
+Read the linked guide for exact commands, source verification and provenance.
+All historical release/approval/ledger gates remain in force.
+
 For the newly requested Claude 4.6, Gemma 3, Nemotron Super, Qwen VL, Kimi K3 and
 DeepSeek selection, follow [the model expansion](workbench-model-expansion.md).
 It requires a new shared release and actual deployment bindings. The earlier

@@ -16,6 +16,7 @@ from enterprise_analytics_agent.adapters.bedrock_agent import (
 from enterprise_analytics_agent.adapters.duckdb import DuckDBSemanticAdapter
 from enterprise_analytics_agent.agent.contracts import AgentRequest
 from enterprise_analytics_agent.contracts import AuthorizationContext
+from enterprise_analytics_agent.metric_cache import MetricResultCache
 from enterprise_analytics_agent.ui.models import UiResult, unreported_diagnostics
 
 
@@ -27,9 +28,11 @@ class LocalBedrockQuestions:
         *,
         client: ConverseClient,
         dataset_version: str = "retail-v1",
+        metric_cache: MetricResultCache | None = None,
     ) -> None:
         self.directory, self.config, self.client = directory, config, client
         self.dataset_version = dataset_version
+        self.metric_cache = metric_cache
         self.context = AuthorizationContext(
             principal_id="local-shared-ui-application",
             tenant_id="retail_demo",
@@ -38,7 +41,9 @@ class LocalBedrockQuestions:
 
     def ask(self, question: str) -> UiResult:
         started = time.monotonic()
-        with DuckDBSemanticAdapter(self.directory) as adapter:
+        with DuckDBSemanticAdapter(
+            self.directory, metric_cache=self.metric_cache, dataset_version=self.dataset_version
+        ) as adapter:
             response = BedrockAnalyticsAgent(
                 self.config,
                 client=self.client,

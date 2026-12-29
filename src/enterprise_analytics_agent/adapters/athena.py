@@ -1,11 +1,13 @@
 """Governed Athena SQL execution behind the existing provider-independent interface."""
 
+import json
 import math
 import re
 import time
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from decimal import Decimal
+from hashlib import sha256
 from typing import cast, overload
 from urllib.parse import urlsplit
 
@@ -50,6 +52,13 @@ from enterprise_analytics_agent.errors import (
     InvalidDimensionError,
     MissingMetricDataError,
     SemanticError,
+)
+from enterprise_analytics_agent.metric_cache import (
+    MetricCacheDiagnostic,
+    MetricDataIdentity,
+    MetricResultCache,
+    revalidate_context,
+    revalidate_query,
 )
 from enterprise_analytics_agent.snapshots import SnapshotManifest
 
@@ -178,6 +187,8 @@ class AthenaSemanticAdapter:
         client: AthenaClient,
         clock: Callable[[], float] = time.monotonic,
         sleep: Callable[[float], None] = time.sleep,
+        metric_cache: MetricResultCache | None = None,
+        cache_identity_provider: Callable[[], MetricDataIdentity | None] | None = None,
     ) -> None:
         if manifest.state != "ready":
             raise DataValidationError("Athena requires a ready snapshot manifest")
@@ -191,6 +202,9 @@ class AthenaSemanticAdapter:
                 raise DataValidationError(f"Snapshot manifest has an invalid schema for {table}")
         self.config = config
         self.manifest = manifest.model_copy(deep=True)
+        self._metric_cache = metric_cache
+        self._cache_identity_provider = cache_identity_provider
+        self._cache_diagnostics: list[MetricCacheDiagnostic] = []
         self._executor = AthenaExecutor(
             client,
             database=config.database,
@@ -233,6 +247,34 @@ class AthenaSemanticAdapter:
     @property
     def diagnostics(self) -> tuple[AthenaDiagnostic, ...]:
         return tuple(self._executor.diagnostics)
+
+    @property
+    def cache_diagnostics(self) -> tuple[MetricCacheDiagnostic, ...]:
+        return tuple(self._cache_diagnostics)
+
+    def _cache_identity(self) -> MetricDataIdentity | None:
+        # A manifest label alone does not establish the current Glue/S3 binding.
+        # The trusted verifier must run afresh, even for potential cache hits.
+        if self._cache_identity_provider is None:
+            return None
+        identity = self._cache_identity_provider()
+        if (
+            identity is None
+            or identity.backend != "athena"
+            or identity.data_version != self.manifest.dataset_version
+        ):
+            return None
+        payload = {
+            "publication": asdict(identity),
+            "manifest": self.manifest.model_dump(mode="json"),
+            "execution": asdict(self.config),
+        }
+        return MetricDataIdentity(
+            backend="athena",
+            source=identity.source,
+            data_version=identity.data_version,
+            fingerprint=sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest(),
+        )
 
     @staticmethod
     def _authorize(context: AuthorizationContext) -> None:
@@ -433,6 +475,25 @@ class AthenaSemanticAdapter:
     def query_metric(
         self, request: QueryRequest, *, context: AuthorizationContext
     ) -> QueryMetricResponse | QueryMetricResponseV2:
+        request, context = revalidate_query(request), revalidate_context(context)
+        metric = self._validate_query(request, context)
+        if self._metric_cache is None:
+            return self._query_uncached(request, context=context)
+        start = len(self.diagnostics)
+        response, diagnostic = self._metric_cache.execute(
+            request=request,
+            context=context,
+            metric=metric,
+            identity=self._cache_identity() if self._metric_cache.settings.enabled else None,
+            load=lambda: self._query_uncached(request, context=context),
+            provenance=lambda: tuple(asdict(item) for item in self.diagnostics[start:]),
+        )
+        self._cache_diagnostics.append(diagnostic)
+        return response
+
+    def _validate_query(
+        self, request: QueryRequest, context: AuthorizationContext
+    ) -> MetricSpecification:
         self._authorize(context)
         metric = get_metric(request.metric_id, api_version=request.api_version)
         missing = set(metric.required_sources) - self.manifest.tables.keys()
@@ -445,6 +506,13 @@ class AthenaSemanticAdapter:
                 raise InvalidDimensionError(
                     f"Dimension is not allowed for {metric.metric_id}: {name}"
                 )
+        return metric
+
+    def _query_uncached(
+        self, request: QueryRequest, *, context: AuthorizationContext
+    ) -> QueryMetricResponse | QueryMetricResponseV2:
+        metric = self._validate_query(request, context)
+        allowed = {dimension.dimension_id: dimension for dimension in metric.dimensions}
         columns = {
             name: _column(dimension.entity, dimension.field, "o")
             for name, dimension in allowed.items()

@@ -724,6 +724,8 @@ def test_ui_cli_startup_is_aws_free_and_discloses_model_cost_before_serving(
 
         assert kwargs.pop("model_backends") == ()
         proposed = kwargs.pop("proposed_models")
+        metric_cache = kwargs.pop("metric_cache")
+        assert not metric_cache.settings.enabled
         assert {item["key"] for item in proposed} == {model.key for model in model_catalog()}
         assert all("note" in item and "provider" in item for item in proposed)
         assert kwargs == {"live": expected, "local_agent": expected, "report": None}

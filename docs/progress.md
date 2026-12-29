@@ -1,6 +1,94 @@
 # Progress
 
-## Current task — seven owner-confirmed working model versions
+## Current task — validated metric cache integrated and verified offline (December 29, 2026)
+
+Delivery branch: **feat/validated-metric-cache**. Fetched origin and inspected clean
+local/remote heads: cache **ba52c47b8e80cf57dc7820892017383d8c41f459**, model branch
+**418c995f816f5e68c6a36ae6f2a40b6ded31a497**. Normal merge **0fe3d02** preserves both
+histories, both progress histories and the historical-clock test corrections.
+The model commit is an ancestor of this branch. PR #13 is still open/draft, so the
+cache PR targets **feat/bedrock-streaming-activation** until that dependency merges.
+The exact final cache commit and hosted CI are reported in the GitHub PR/checks
+and delivery handoff; earlier hosted runs are not evidence for this new work.
+
+Completed corrections and regression coverage:
+
+- Shared opt-in typed-result TTL/LRU cache inside DuckDB/Athena, with current
+  request/authorization/catalog/source validation, complete scope/version/request
+  identities, exact Decimals, nullable ratios, grouped empties and mutation isolation.
+  Missing/extra ungrouped aggregate rows and duplicate groups are now rejected;
+  six new cardinality regressions failed before the fix and pass after it.
+- Glue added to the real refreshable query-role client creation and both service
+  allowlists. Account verification, 15-minute assumption/refresh, bounded timeouts
+  and single SDK attempts remain. A fake-SDK integration executes the actual
+  Runtime factory → credentials/proxies → Athena adapter/source verifier: miss
+  performs one metric query; hit freshly rechecks sources, reuses values and has
+  no new Athena execution. Missing identity still bypasses. No blanket exception
+  handler or speculative permission change was added.
+- One process cache now reaches the offline playground, `StreamingQuestions._local`
+  and `SharedQuestions` → `LocalBedrockQuestions`. Normal-path tests exercise
+  enabled miss → hit and disabled behavior, handwritten exact values, real
+  provider-word validation and unchanged question/SDK/model-call accounting.
+  AWS uses independent trusted `ANALYTICS_METRIC_CACHE` settings; UI flags do not
+  alter a deployed Runtime. Status, hit age/version and source-query provenance
+  are displayed separately from current query diagnostics.
+- Fixed the four reviewed mock/constructor failures without removing their timeout,
+  result-integrity, AWS-free startup or accounting assertions, and corrected Ruff
+  imports. Isolated a model-expansion campaign-guard fixture from ignored retained
+  local artifacts, asserting both historical-review and retained-directory guards.
+- Retained all requested/new and earlier model identities, signed Runtime Chat
+  Completions for Kimi/Nemotron, transports, private error diagnostics, source
+  checks, streaming validation and acceptance gates. No model was newly accepted.
+
+Actual local verification in **enterprise-analytics Conda Python 3.12.16 / Poetry**:
+
+- `poetry check --lock`: passed.
+- `poetry run pytest`: **2,315 passed, 85 deselected, zero selected skips**, 85.04s.
+  The first integrated run exposed the campaign-guard fixture issue (1 failed,
+  2,314 passed); corrected and rerun fully. Earlier sandboxed HTTP runs could not
+  bind loopback sockets; final verification used localhost permissions. A focused
+  attempt without the JSII cache override failed collection; the full passing run
+  used `JSII_RUNTIME_PACKAGE_CACHE_ROOT=/private/tmp/metric-cache-jsii`.
+- `poetry run ruff check .`, `poetry run ruff format --check .`: passed,
+  **228 files** formatted. `poetry run mypy src tests`: passed, **179 source files**.
+  `node --check src/enterprise_analytics_agent/ui/assets/app.js`: passed.
+- Three CI-equivalent offline syntheses passed in separate directories under
+  `/private/tmp/metric-cache-verification.iQotla/`: data layer, AgentCore foundation
+  and streaming completion replacement. All **10 historical template hashes**
+  matched the sealed review. No account lookup or AWS call ran.
+- Offline ARM64 packaging passed using retained locked wheels; no download/upload.
+  Fresh disposable ZIP SHA **f22ef3d0c0fdf0ee6b48a738e5d03cbd3ebb1fc015523c853ea64f9777898242**,
+  **39,340,121 bytes**, under that verification directory. The first attempt selected
+  a missing wheel directory and failed; rerunning with `artifacts/agentcore/wheels`
+  passed. Model preparation then verified current source/lock/archive and synthesized
+  all **10 selected models** in an isolated copied checkout. Its far-future expiry
+  is a disposable offline fixture, not a live proposal, approval or allowance.
+- The exact documented offline UI command ran on separate port **8511**. Two
+  fresh HTTP submissions returned **miss → hit** with identical **North 172.17 USD /
+  South 313.44 USD**, sample January `[2025-01-01,2025-02-01)`, definition 1.0.0;
+  no Bedrock/Athena work. The task-owned demo server was stopped afterward.
+  Initial command verification caught and corrected the documented HTTP result
+  envelope; the corrected command passed unchanged from the guide.
+- Documentation local-link/fence/shell checks and `git diff --check` passed.
+  **2,542** pre-existing artifact/evaluation files matched the before/after SHA-256
+  inventory, including frozen archives, actual S3 version records, goldens,
+  historical claims/ledgers and approvals.
+
+Configuration, exact demonstration commands, key/source rules, diagnostics and
+limits are in [the cache guide](metric-result-cache.md). TTL/capacity are process
+local; concurrent misses can duplicate backend work, and entry count is not a byte
+limit. Athena identity checks rely on immutable publication during proof/query and
+may bypass where checksum/version proof is unavailable. AWS caching and the latest
+models are **not deployed or live-validated by this task**. No AWS operation, IAM
+change, dataset operation, billable call, ledger reset or historical pin update ran.
+
+**Exact next task:** review the cache PR against its model-branch dependency and
+leave it unmerged for the owner. A future AWS/model activation needs a fresh,
+separately reviewed release/configuration and explicit live scope; November
+allowances remain expired. Semantic similarity and large-catalog retrieval are
+possible separate follow-ups, not unfinished acceptance for this cache task.
+
+## Historical model-expansion implementation — 418c995
 
 Implemented the requested Sonnet 4.6, Opus 4.6, Gemma 3 12B IT, Nemotron 3 Super
 120B A12B, Qwen3 VL 235B A22B and Kimi K3 bindings; DeepSeek V3.2 is retained
@@ -53,7 +141,67 @@ versions, and perform independent acceptance before enabling the new choices.
 Hosted CI results must be tied to this expansion's exact pushed SHA on PR #13;
 the verified parent runs below do not cover these new changes.
 
-## Historical task — later request failures and client repair
+## Historical November 13 task — original-checkout request diagnosis and repaired restart complete
+
+Fast-forwarded the original checkout on **feat/bedrock-streaming-activation** from
+**94bdb7c** to **f71b98fac71d572ffdac62afde59cb45343d611f** with
+`git pull --ff-only origin feat/bedrock-streaming-activation`. No local source
+changes were overwritten. A before/after inventory confirms all **732** selected
+local artifact/ledger files are byte-identical through pull, diagnosis and restart.
+The frozen f2755c33 ZIP, actual S3 VersionId, releases, approvals, canonical data,
+reservations and historical ledgers remain unchanged.
+
+Ran the exact runbook diagnostic with `--operator-repair` and `--last 8` in the
+existing **enterprise-analytics Conda Python 3.12.16 / Poetry** environment. It
+verified the exact six-file repair and original ledger, performed **zero AWS calls**
+and reported **24/40 used, 14 ordinary questions remaining**, cleanup 1/reserve 1
+untouched, no incomplete accounting. Actual retained records show:
+
+| Attempt | Model, AWS mode | Recorded outcome |
+|---|---|---|
+| 21 | DeepSeek V3.2 | Validated numeric answer; optional presentation fell back; no SDK error. |
+| 22 | Mistral Large 3 | Validated numeric answer; optional presentation fell back; no SDK error. |
+| 23 | Qwen3 235B | Successful answer and word stream; no failure. |
+| 24 | Nova Lite | `InvokeAgentRuntime` raised `ReadTimeoutError`; no result retained. |
+
+The older records do not retain a detailed cause for the two optional word-stream
+fallbacks. Only attempt 24 is a confirmed SDK read timeout; its failure timestamp
+was **16:23:55Z**, so the five-minute settling period ended **16:28:55Z** and had
+elapsed before restart. The timed-out AWS execution's final outcome is unknown;
+no question was retried to investigate it.
+
+Stopped only verified task-owned workbench PID **54226**, preserving its logs and
+unrelated servers. Started repaired PID **59257** with the exact runbook command,
+including `--streaming-operator-repair evaluations/bedrock-streaming/workbench.operator-repair.json`.
+GET-only `/api/state` verification at **2026-11-13T17:51:52Z** confirms **Nova Lite,
+DeepSeek V3.2, Qwen3 235B and Mistral Large 3 enabled in both agent modes**, notices
+about earlier failures, and unchanged **24/40 / 14 remaining**. Anthropic/OpenAI
+remain labeled **Account access unavailable** from retained acceptance evidence;
+Gemma/Llama remain **Acceptance failed**. No deployment, IAM change, upload,
+Runtime/model/Athena invocation, demo, ledger reset or automatic retry occurred.
+No fresh AWS READY or successful-answer assertion is made for this restart.
+
+Actual local checks: **38 focused tests passed**, zero skips, covering the repair
+and shipped frontend status; invocation read timeout **300s**, configuration reads
+**30s**, both `total_max_attempts=1`. Exact f71b98f hosted
+[push CI 43473751770](https://github.com/sureshkm-ai/enterprise-analytics-agent/actions/runs/43473751770)
+and [PR CI 43473950926](https://github.com/sureshkm-ai/enterprise-analytics-agent/actions/runs/43473950926)
+passed **2186 tests, 85 deselected**, lock/lint/format/types/synthesis. Those results
+cover f71b98f, not this later documentation-only checkpoint. Raw diagnostic,
+redacted API state, process records and preservation hashes are retained under
+`artifacts/workbench-request-repair/`.
+Final checks passed for **2 Markdown files, 73 local links, 7 shell blocks** and
+`git diff --check`. A final GET-only check at **17:55:14Z** again confirmed four
+enabled models, unchanged 24/40 usage and all 732 preserved files unchanged.
+
+**Exact next task:** refresh **http://127.0.0.1:8501/?mode=live** and use the existing
+14 ordinary questions manually if desired, within the unchanged **November 15,
+2026, 5:59 p.m. CST** expiry. Do not replay attempts 21–24, reset counters or treat
+recovery as new live acceptance. Unknown/correctness errors remain paused; the six
+failed-acceptance models are not enabled by this repair. Preserve the deployment,
+protected slots and historical evidence.
+
+## Historical repair implementation — before original-checkout diagnosis
 
 The owner's newer screenshot shows **24/40 attempts**, a Nova request stopping
 after **35.5 seconds**, and only Qwen enabled. This review started from GitHub
@@ -3265,12 +3413,12 @@ Milestone 2 introduced no AWS credentials, calls, deployment, Athena adapter, or
 
 ## Exact next task
 
-Use **http://127.0.0.1:8501/?mode=live** with Nova Lite, DeepSeek V3.2, Qwen3 235B
-or Mistral Large 3 in Local agent or AWS AgentCore mode. Refresh an old page after
-the server replacement. **18 ordinary questions** remain at the recorded checkpoint,
-expiring November 15, 2026, 5:59 p.m. CST; read the durable counter for later usage.
-No further operator demo, failed-model retry, reset, reserve use, permission change
-or deployment is implied. Preserve the protected cleanup and approved restoration
-procedure. Six unavailable models remain disabled; their exact reasons are in the
-model diagnostics. Keep PR #13 unmerged. M1–M5 remain complete for the agreed scope;
-partial four-model acceptance does not establish all-model or production readiness.
+The repaired workbench is running at **http://127.0.0.1:8501/?mode=live** with
+Nova Lite, DeepSeek V3.2, Qwen3 235B and Mistral Large 3 enabled in both modes.
+Refresh an older page. The recorded counter remains **24/40**, leaving **14 ordinary
+questions** until November 15, 2026, 5:59 p.m. CST. New submissions are manual,
+separate paid attempts; nothing was retried. Keep unknown/correctness failures and
+all six failed-acceptance models paused. Preserve the original deployment, budget,
+protected cleanup/reserve, ledgers and evidence. The precise word-stream fallback
+causes for attempts 21/22 and the remote outcome of timed-out attempt24 remain
+unestablished; no demonstration invocation is authorized by this diagnostic task.

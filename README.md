@@ -1,5 +1,13 @@
 # Enterprise structured-data analytics agent
 
+The opt-in [validated metric-result cache](docs/metric-result-cache.md) now shares
+exact governed result reuse across DuckDB and Athena. The guide includes an
+AWS-free UI miss → hit demonstration and separate Local/AWS configuration.
+This cache branch incorporates model implementation `418c995` from the still-open
+[PR #13](https://github.com/sureshkm-ai/enterprise-analytics-agent/pull/13), preserving
+the newer models, transports, streaming and acceptance gates. Offline cache tests
+do not establish new live AWS acceptance or reopen expired allowances.
+
 **New model support:** Claude Sonnet 4.6, Claude Opus 4.6, Gemma 3 12B IT,
 NVIDIA Nemotron 3 Super 120B A12B, Qwen3 VL 235B A22B, Kimi K3 and DeepSeek V3.2.
 See [the model configuration and activation steps](docs/workbench-model-expansion.md).

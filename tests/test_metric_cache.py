@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from decimal import Decimal
 from threading import Barrier, Lock
+from typing import Literal
 
 import pytest
 from pydantic import ValidationError
@@ -295,7 +296,7 @@ def test_empty_null_count_and_exact_decimal_results(
     metric_id: str, value: Decimal | int | None, empty: bool
 ) -> None:
     cache = MetricResultCache(MetricCacheSettings(enabled=True))
-    query = request(metric_id=metric_id, group_by=())
+    query = request(metric_id=metric_id, group_by=("region",) if empty else ())
     expected = result(query, value=value, empty=empty)
     for status in ("miss", "hit"):
         response, diagnostic = cache.execute(
@@ -309,6 +310,56 @@ def test_empty_null_count_and_exact_decimal_results(
         assert diagnostic.status == status
         if not empty:
             assert type(response.rows[0].value) is type(value)
+
+
+@pytest.mark.parametrize("api_version", ["v1", "v2"])
+@pytest.mark.parametrize(
+    "corruption", ["missing_aggregate", "duplicate_aggregate", "duplicate_group"]
+)
+def test_invalid_result_cardinality_never_populates_cache(
+    api_version: Literal["v1", "v2"], corruption: str
+) -> None:
+    cache = MetricResultCache(MetricCacheSettings(enabled=True))
+    groups = ("region",) if corruption == "duplicate_group" else ()
+    v2 = request(group_by=groups)
+    metric = get_metric("net_revenue", api_version=api_version)
+    query: QueryMetricRequest | QueryMetricRequestV2 = v2
+    valid: QueryMetricResponse | QueryMetricResponseV2 = result(v2)
+    if api_version == "v1":
+        query = QueryMetricRequest.model_validate(
+            {
+                "metric_id": "net_revenue",
+                "time_range": {"start": "2025-01-01", "end": "2025-02-01"},
+                "group_by": groups,
+            }
+        )
+        valid = QueryMetricResponse(
+            metric_id="net_revenue",
+            definition_version="1.0.0",
+            time_range=query.time_range,
+            group_by=groups,
+            rows=(
+                MetricRow(dimensions={"region": "North"} if groups else {}, value=Decimal("42.50")),
+            ),
+        )
+    invalid_rows = () if corruption == "missing_aggregate" else valid.rows + valid.rows
+    invalid = valid.model_copy(update={"rows": invalid_rows})
+    calls = 0
+
+    def load() -> QueryMetricResponse | QueryMetricResponseV2:
+        nonlocal calls
+        calls += 1
+        return invalid
+
+    for _ in range(2):
+        with pytest.raises(DataValidationError, match="aggregate row|duplicate group"):
+            cache.execute(query, context=CONTEXT, metric=metric, identity=IDENTITY, load=load)
+    assert calls == 2
+    response, diagnostic = cache.execute(
+        query, context=CONTEXT, metric=metric, identity=IDENTITY, load=lambda: valid
+    )
+    assert diagnostic.status == "miss"
+    assert response == valid
 
 
 def test_v1_compatibility_and_schema_key_isolation() -> None:

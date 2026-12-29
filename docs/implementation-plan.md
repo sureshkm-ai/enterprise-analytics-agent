@@ -1,6 +1,28 @@
 # Implementation plan
 
-Current scope: [include the seven owner-confirmed working models](workbench-model-expansion.md).
+## Current follow-up: validated metric-result cache
+
+Integrate the reviewed cache checkpoint `ba52c47` with the latest model branch
+using a normal merge, retaining both histories and historical-clock tests. The
+incorporated model head is `418c995f816f5e68c6a36ae6f2a40b6ded31a497` (PR #13 remains
+open). Deliver the cache PR against that dependency while it remains unmerged.
+
+Complete shared typed result reuse in DuckDB/Athena, with opt-in bounded TTL/LRU,
+authorization and source validation on every hit, full version/scope/request keys,
+mutation isolation, original-query provenance and unchanged model accounting.
+Wire both normal Local Bedrock paths and the offline playground to a process cache;
+use separate Runtime environment settings for Athena. Repair Glue query-role
+credential support and verify the real proxy/factory/adapter boundary offline.
+
+Acceptance requires all offline tests, lock/lint/format/types, three CI syntheses,
+historical template hashes, model-expansion regressions and documentation checks.
+Demonstrate identical offline UI results with miss → hit. Preserve every frozen
+artifact, golden, approval and invocation history; perform no AWS/live operations.
+Configuration and limits are in [the cache guide](metric-result-cache.md). Semantic
+similarity matching and large-catalog retrieval remain possible separate scopes.
+Record actual results and delivery state in [progress](progress.md).
+
+Preserved model scope: [include the seven owner-confirmed working models](workbench-model-expansion.md).
 Add six distinct versions and retain DeepSeek once, preserving three other accepted
 choices. Acceptance requires correct model routing in both modes, governed results,
 provider-word streaming and fresh release-bound evidence. Offline preparation

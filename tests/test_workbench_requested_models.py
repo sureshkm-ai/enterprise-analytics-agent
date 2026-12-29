@@ -325,11 +325,27 @@ def test_stale_archive_and_expired_or_reused_review_fail_before_preparation(tmp_
             campaign_id="bedrock-stream-new",
             expires_at=datetime(2026, 11, 15, tzinfo=UTC),
         )
+    # Check the two preservation guards independently of ignored operator data
+    # present in the owner's checkout but absent on a clean CI runner.
+    guards = tmp_path / "campaign-guards"
+    reviews = guards / "evaluations/bedrock-streaming"
+    reviews.mkdir(parents=True)
+    campaign = "bedrock-stream-workbench-v1-01"
+    (reviews / "review.historical.json").write_text(json.dumps({"campaign_id": campaign}))
     with pytest.raises(ValueError, match="historical campaign"):
         prepare(
-            ROOT,
-            ROOT / "candidate.zip",
-            ROOT / "artifacts/unused-model-proposal",
-            campaign_id="bedrock-stream-workbench-v1-01",
+            guards,
+            guards / "candidate.zip",
+            guards / "artifacts/unused-model-proposal",
+            campaign_id=campaign,
+            expires_at=datetime(2099, 1, 1, tzinfo=UTC),
+        )
+    (guards / "artifacts/bedrock-streaming" / campaign).mkdir(parents=True)
+    with pytest.raises(ValueError, match="retained campaign"):
+        prepare(
+            guards,
+            guards / "candidate.zip",
+            guards / "artifacts/unused-model-proposal",
+            campaign_id=campaign,
             expires_at=datetime(2099, 1, 1, tzinfo=UTC),
         )

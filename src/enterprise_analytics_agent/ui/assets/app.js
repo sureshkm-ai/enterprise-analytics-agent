@@ -191,6 +191,11 @@ function updateContext() {
   $("cost-notice").textContent = mode !== "local" && !available
     ? "No live question can be submitted. No model or Runtime call will be made."
     : config.cost_notice || (mode === "local" ? "No model or AWS calls." : "Billable model execution · no automatic retries.");
+  if (mode === "live") {
+    $("cost-notice").textContent += " Metric cache: deployed Runtime setting; local flags do not change AWS.";
+  } else if (typeof config.metric_cache_enabled === "boolean") {
+    $("cost-notice").textContent += ` Metric cache: ${config.metric_cache_enabled ? "enabled" : "disabled"} in this local process.`;
+  }
   $("cost-notice").classList.toggle("billable", mode !== "local" && available);
   $("live-notice").hidden = mode === "local" || (available && !config.notice);
   if (!configured) {

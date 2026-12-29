@@ -19,7 +19,7 @@ def main() -> int:
     parser.add_argument(
         "--metric-cache",
         action="store_true",
-        help="Enable only the offline playground metric cache",
+        help="Enable the process cache for playground and Local agent; AWS config is separate",
     )
     parser.add_argument("--metric-cache-ttl", type=float, default=60.0, help="Cache TTL in seconds")
     parser.add_argument(
@@ -170,6 +170,7 @@ def main() -> int:
                         args.canonical_dir,
                         model_testing=args.model_testing,
                         operator_repair=operator_repair,
+                        metric_cache=metric_cache,
                     )
                     model = get_model(target.model_key)
                     choices.append(
@@ -190,7 +191,7 @@ def main() -> int:
                 shared_review = SharedReview.model_validate_json(args.shared_review.read_text())
                 release = ReleaseRecord.model_validate_json(args.release_record.read_text())
                 live = local_agent = SharedQuestions(
-                    root, shared_review, release, args.canonical_dir
+                    root, shared_review, release, args.canonical_dir, metric_cache=metric_cache
                 )
             else:
                 from enterprise_analytics_agent.adapters.ui_live import LiveQuestions
@@ -224,6 +225,17 @@ def main() -> int:
             server = make_server(app, args.port)
             print(f"Analytics Workbench: http://127.0.0.1:{server.server_address[1]}", flush=True)
             print("Local sample data is temporary. Each question is independent.", flush=True)
+            print(
+                "Metric cache for playground/Local agent: "
+                + (
+                    f"enabled ({args.metric_cache_ttl:g}s TTL, "
+                    f"{args.metric_cache_capacity} entries)."
+                    if args.metric_cache
+                    else "disabled."
+                )
+                + " AWS cache is configured independently in the deployed Runtime.",
+                flush=True,
+            )
             print(
                 "BILLABLE: Local Bedrock and AWS AgentCore share one reviewed allowance."
                 if local_agent or model_backends

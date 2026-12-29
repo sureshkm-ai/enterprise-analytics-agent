@@ -10,10 +10,14 @@ from conftest import write_snapshot
 from pydantic import ValidationError
 from test_athena import (
     SqlSubsetClient,
-    athena_config as athena_config,
-    athena_rows as athena_rows,
     manifest,
     request,
+)
+from test_athena import (
+    athena_config as athena_config,
+)
+from test_athena import (
+    athena_rows as athena_rows,
 )
 from test_athena_execution import FakeClient, page
 

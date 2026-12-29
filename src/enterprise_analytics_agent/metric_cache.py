@@ -103,9 +103,16 @@ def _validated_response(
         or response.currency != metric.currency
     ):
         raise DataValidationError("Metric execution returned inconsistent result metadata")
+    if not request.group_by and len(response.rows) != 1:
+        raise DataValidationError("Ungrouped metric execution must return one aggregate row")
+    seen_groups: set[tuple[str, ...]] = set()
     for row in response.rows:
         if set(row.dimensions) != set(request.group_by):
             raise DataValidationError("Metric execution returned inconsistent grouping dimensions")
+        group = tuple(row.dimensions[name] for name in request.group_by)
+        if group in seen_groups:
+            raise DataValidationError("Metric execution returned a duplicate group")
+        seen_groups.add(group)
         if row.value is None and not metric.nullable:
             raise DataValidationError("Metric execution returned an unexpected null value")
         if isinstance(row.value, Decimal) and (

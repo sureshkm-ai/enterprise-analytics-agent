@@ -1,6 +1,14 @@
 # Repository instructions
 
-Current task: include the owner's seven working model versions. Consult and
+Current cache follow-up: maintain [the cache guide](docs/metric-result-cache.md).
+Keep caching opt-in, inside semantic adapters after fresh validation/authorization,
+with verified source identity or bypass. Preserve v1/v2 metrics, model transports,
+streaming and actual invocation accounting. UI flags configure only process-local
+playground/Local Bedrock caches; AWS has independent trusted Runtime configuration.
+This task authorizes offline verification and GitHub delivery, not AWS operations,
+IAM changes, uploads or billable calls. Preserve historical artifacts/ledgers.
+
+Model implementation incorporated: include the owner's seven working versions. Consult and
 maintain `docs/workbench-model-expansion.md` and the separate
 `evaluations/bedrock-streaming/models.account-available.json` selection. New aliases
 must not inherit historical failed-model acceptance. Local and hosted paths share

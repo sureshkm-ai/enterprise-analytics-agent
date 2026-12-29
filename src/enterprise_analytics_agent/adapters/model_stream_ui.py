@@ -32,6 +32,7 @@ from enterprise_analytics_agent.adapters.ui_live import runtime_lease
 from enterprise_analytics_agent.adapters.ui_release import verify_publication
 from enterprise_analytics_agent.agent.contracts import AgentRequest, AgentResponse
 from enterprise_analytics_agent.agent.presentation import readable_answer
+from enterprise_analytics_agent.metric_cache import MetricResultCache
 from enterprise_analytics_agent.ui.model_streams import (
     StreamingLedger,
     StreamingReleases,
@@ -440,6 +441,7 @@ class StreamingQuestions:
         operator: bool = False,
         model_testing: bool = False,
         operator_repair: OperatorRepair | None = None,
+        metric_cache: MetricResultCache | None = None,
     ) -> None:
         if model_testing and review.schema_version != "bedrock-model-workbench-v1":
             raise UiError(
@@ -467,6 +469,7 @@ class StreamingQuestions:
         self.operator = operator
         self.model_testing = model_testing
         self.operator_repair = operator_repair
+        self.metric_cache = metric_cache
         self.ledger = StreamingLedger(root, review, recover_requests=operator_repair is not None)
         if operator_repair is not None:
             verify_retained_attempts(self.ledger, operator_repair)
@@ -590,6 +593,12 @@ class StreamingQuestions:
                 "BILLABLE: up to five planning calls plus one verified presentation stream."
             ),
             "word_streaming": True,
+            "metric_cache_enabled": (
+                bool(self.metric_cache and self.metric_cache.settings.enabled)
+                if mode == "local_agent"
+                else None
+            ),
+            "metric_cache_scope": "local process" if mode == "local_agent" else "deployed Runtime",
             "availability_label": label,
             "notice": notice,
         }
@@ -794,7 +803,9 @@ class StreamingQuestions:
         else:
             client = session.client("bedrock-runtime", config=READ_CONFIG)
         settings = self.target.settings
-        with DuckDBSemanticAdapter(self.canonical) as adapter:
+        with DuckDBSemanticAdapter(
+            self.canonical, metric_cache=self.metric_cache, dataset_version=settings.dataset_version
+        ) as adapter:
             agent = BedrockAnalyticsAgent(
                 BedrockAgentConfig(
                     model_id=settings.model_id,

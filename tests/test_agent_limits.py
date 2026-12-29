@@ -160,6 +160,7 @@ def test_timeout_after_tool_preserves_the_executed_trace(
     with DuckDBSemanticAdapter(source) as underlying:
         adapter = Mock(wraps=underlying)
         adapter.diagnostics = ()
+        adapter.cache_diagnostics = ()
 
         def query_slow(*args: Any, **kwargs: Any) -> Any:
             timer[0] = 1.0
@@ -203,6 +204,7 @@ def test_wrong_metric_result_is_not_accepted_as_evidence(
         )
         adapter = Mock()
         adapter.diagnostics = ()
+        adapter.cache_diagnostics = ()
         adapter.query_metric.return_value = wrong
         result = BedrockAnalyticsAgent(
             config(),

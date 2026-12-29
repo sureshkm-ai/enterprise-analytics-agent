@@ -240,6 +240,7 @@ class Workbench:
                 "metric_cache_enabled": bool(
                     self.local.metric_cache and self.local.metric_cache.settings.enabled
                 ),
+                "metric_cache_scope": "local process",
             },
             "local_agent": self._backend_state(
                 self.local_agent,

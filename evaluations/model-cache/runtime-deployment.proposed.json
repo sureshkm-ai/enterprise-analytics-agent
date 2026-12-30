@@ -1,0 +1,410 @@
+{
+  "profile": "analytics-dev",
+  "account": "453711491609",
+  "region": "us-west-2",
+  "resource_prefix": "enterprise-analytics-stream",
+  "code_bucket": "enterprise-analytics-dev-453711491609-us-west-2-agent-code",
+  "artifact_sha256": "e7709ae5cb7f16fda858518e70a0597584f934e096f20aac8d3faca54f0e9b44",
+  "artifact_key": "releases/e7709ae5cb7f16fda858518e70a0597584f934e096f20aac8d3faca54f0e9b44/agent.zip",
+  "retained_artifact_keys": [
+    "releases/f2755c33d5bbbef44d834628b974c1c71b7313374c9e7835b4b7ce66238a2a6a/agent.zip"
+  ],
+  "artifact_version_id": null,
+  "approved_caller_arns": [
+    "arn:aws:iam::453711491609:role/aws-reserved/sso.amazonaws.com/us-west-2/AWSReservedSSO_PowerUserAccess_95483085e85e3a9b"
+  ],
+  "models": [
+    {
+      "key": "claude-sonnet-4-6",
+      "runtime_name": "enterprise_analytics_stream_claude_sonnet_4_6",
+      "settings": {
+        "account": "453711491609",
+        "region": "us-west-2",
+        "model_id": "us.anthropic.claude-sonnet-4-6",
+        "query_role_arn": "arn:aws:iam::453711491609:role/enterprise-analytics-dev-query-executor",
+        "database": "enterprise_analytics_dev",
+        "workgroup": "enterprise-analytics-dev",
+        "source_bucket": "enterprise-analytics-dev-453711491609-us-west-2-data",
+        "results_bucket": "enterprise-analytics-dev-453711491609-us-west-2-results",
+        "dataset_version": "retail-v1",
+        "table_prefix": "ea",
+        "reference_date": "2025-04-01",
+        "principal_id": "analytics-streaming-runtime",
+        "tenant_id": "retail_demo",
+        "allowed_regions": [
+          "North",
+          "South"
+        ],
+        "max_iterations": 5,
+        "max_tool_calls": 16,
+        "max_output_tokens": 1024,
+        "max_total_tokens": 12000,
+        "timeout_seconds": 90.0,
+        "query_timeout_seconds": 60.0,
+        "max_payload_bytes": 16384
+      },
+      "model_resource_arns": [
+        "arn:aws:bedrock:us-west-2:453711491609:inference-profile/us.anthropic.claude-sonnet-4-6",
+        "arn:aws:bedrock:us-east-1::foundation-model/anthropic.claude-sonnet-4-6",
+        "arn:aws:bedrock:us-east-2::foundation-model/anthropic.claude-sonnet-4-6",
+        "arn:aws:bedrock:us-west-2::foundation-model/anthropic.claude-sonnet-4-6"
+      ],
+      "transport": "converse",
+      "mantle_project_arn": "arn:aws:bedrock-mantle:us-west-2:453711491609:project/default",
+      "retained_artifact_keys": []
+    },
+    {
+      "key": "claude-opus-4-6",
+      "runtime_name": "enterprise_analytics_stream_claude_opus_4_6",
+      "settings": {
+        "account": "453711491609",
+        "region": "us-west-2",
+        "model_id": "us.anthropic.claude-opus-4-6-v1",
+        "query_role_arn": "arn:aws:iam::453711491609:role/enterprise-analytics-dev-query-executor",
+        "database": "enterprise_analytics_dev",
+        "workgroup": "enterprise-analytics-dev",
+        "source_bucket": "enterprise-analytics-dev-453711491609-us-west-2-data",
+        "results_bucket": "enterprise-analytics-dev-453711491609-us-west-2-results",
+        "dataset_version": "retail-v1",
+        "table_prefix": "ea",
+        "reference_date": "2025-04-01",
+        "principal_id": "analytics-streaming-runtime",
+        "tenant_id": "retail_demo",
+        "allowed_regions": [
+          "North",
+          "South"
+        ],
+        "max_iterations": 5,
+        "max_tool_calls": 16,
+        "max_output_tokens": 1024,
+        "max_total_tokens": 12000,
+        "timeout_seconds": 90.0,
+        "query_timeout_seconds": 60.0,
+        "max_payload_bytes": 16384
+      },
+      "model_resource_arns": [
+        "arn:aws:bedrock:us-west-2:453711491609:inference-profile/us.anthropic.claude-opus-4-6-v1",
+        "arn:aws:bedrock:us-east-1::foundation-model/anthropic.claude-opus-4-6-v1",
+        "arn:aws:bedrock:us-east-2::foundation-model/anthropic.claude-opus-4-6-v1",
+        "arn:aws:bedrock:us-west-2::foundation-model/anthropic.claude-opus-4-6-v1"
+      ],
+      "transport": "converse",
+      "mantle_project_arn": "arn:aws:bedrock-mantle:us-west-2:453711491609:project/default",
+      "retained_artifact_keys": []
+    },
+    {
+      "key": "gemma-3-12b",
+      "runtime_name": "enterprise_analytics_stream_gemma_3_12b",
+      "settings": {
+        "account": "453711491609",
+        "region": "us-west-2",
+        "model_id": "google.gemma-3-12b-it",
+        "query_role_arn": "arn:aws:iam::453711491609:role/enterprise-analytics-dev-query-executor",
+        "database": "enterprise_analytics_dev",
+        "workgroup": "enterprise-analytics-dev",
+        "source_bucket": "enterprise-analytics-dev-453711491609-us-west-2-data",
+        "results_bucket": "enterprise-analytics-dev-453711491609-us-west-2-results",
+        "dataset_version": "retail-v1",
+        "table_prefix": "ea",
+        "reference_date": "2025-04-01",
+        "principal_id": "analytics-streaming-runtime",
+        "tenant_id": "retail_demo",
+        "allowed_regions": [
+          "North",
+          "South"
+        ],
+        "max_iterations": 5,
+        "max_tool_calls": 16,
+        "max_output_tokens": 1024,
+        "max_total_tokens": 12000,
+        "timeout_seconds": 90.0,
+        "query_timeout_seconds": 60.0,
+        "max_payload_bytes": 16384
+      },
+      "model_resource_arns": [
+        "arn:aws:bedrock:us-west-2::foundation-model/google.gemma-3-12b-it"
+      ],
+      "transport": "converse",
+      "mantle_project_arn": "arn:aws:bedrock-mantle:us-west-2:453711491609:project/default",
+      "retained_artifact_keys": []
+    },
+    {
+      "key": "nemotron-3-super",
+      "runtime_name": "enterprise_analytics_stream_nemotron_3_super",
+      "settings": {
+        "account": "453711491609",
+        "region": "us-west-2",
+        "model_id": "nvidia.nemotron-super-3-120b",
+        "query_role_arn": "arn:aws:iam::453711491609:role/enterprise-analytics-dev-query-executor",
+        "database": "enterprise_analytics_dev",
+        "workgroup": "enterprise-analytics-dev",
+        "source_bucket": "enterprise-analytics-dev-453711491609-us-west-2-data",
+        "results_bucket": "enterprise-analytics-dev-453711491609-us-west-2-results",
+        "dataset_version": "retail-v1",
+        "table_prefix": "ea",
+        "reference_date": "2025-04-01",
+        "principal_id": "analytics-streaming-runtime",
+        "tenant_id": "retail_demo",
+        "allowed_regions": [
+          "North",
+          "South"
+        ],
+        "max_iterations": 5,
+        "max_tool_calls": 16,
+        "max_output_tokens": 1024,
+        "max_total_tokens": 12000,
+        "timeout_seconds": 90.0,
+        "query_timeout_seconds": 60.0,
+        "max_payload_bytes": 16384
+      },
+      "model_resource_arns": [
+        "arn:aws:bedrock:us-west-2::foundation-model/nvidia.nemotron-super-3-120b"
+      ],
+      "transport": "runtime_chat",
+      "mantle_project_arn": "arn:aws:bedrock-mantle:us-west-2:453711491609:project/default",
+      "retained_artifact_keys": []
+    },
+    {
+      "key": "qwen3-vl-235b",
+      "runtime_name": "enterprise_analytics_stream_qwen3_vl_235b",
+      "settings": {
+        "account": "453711491609",
+        "region": "us-west-2",
+        "model_id": "qwen.qwen3-vl-235b-a22b",
+        "query_role_arn": "arn:aws:iam::453711491609:role/enterprise-analytics-dev-query-executor",
+        "database": "enterprise_analytics_dev",
+        "workgroup": "enterprise-analytics-dev",
+        "source_bucket": "enterprise-analytics-dev-453711491609-us-west-2-data",
+        "results_bucket": "enterprise-analytics-dev-453711491609-us-west-2-results",
+        "dataset_version": "retail-v1",
+        "table_prefix": "ea",
+        "reference_date": "2025-04-01",
+        "principal_id": "analytics-streaming-runtime",
+        "tenant_id": "retail_demo",
+        "allowed_regions": [
+          "North",
+          "South"
+        ],
+        "max_iterations": 5,
+        "max_tool_calls": 16,
+        "max_output_tokens": 1024,
+        "max_total_tokens": 12000,
+        "timeout_seconds": 90.0,
+        "query_timeout_seconds": 60.0,
+        "max_payload_bytes": 16384
+      },
+      "model_resource_arns": [
+        "arn:aws:bedrock:us-west-2::foundation-model/qwen.qwen3-vl-235b-a22b"
+      ],
+      "transport": "converse",
+      "mantle_project_arn": "arn:aws:bedrock-mantle:us-west-2:453711491609:project/default",
+      "retained_artifact_keys": []
+    },
+    {
+      "key": "kimi-k3",
+      "runtime_name": "enterprise_analytics_stream_kimi_k3",
+      "settings": {
+        "account": "453711491609",
+        "region": "us-west-2",
+        "model_id": "us.moonshotai.kimi-k3",
+        "query_role_arn": "arn:aws:iam::453711491609:role/enterprise-analytics-dev-query-executor",
+        "database": "enterprise_analytics_dev",
+        "workgroup": "enterprise-analytics-dev",
+        "source_bucket": "enterprise-analytics-dev-453711491609-us-west-2-data",
+        "results_bucket": "enterprise-analytics-dev-453711491609-us-west-2-results",
+        "dataset_version": "retail-v1",
+        "table_prefix": "ea",
+        "reference_date": "2025-04-01",
+        "principal_id": "analytics-streaming-runtime",
+        "tenant_id": "retail_demo",
+        "allowed_regions": [
+          "North",
+          "South"
+        ],
+        "max_iterations": 5,
+        "max_tool_calls": 16,
+        "max_output_tokens": 1024,
+        "max_total_tokens": 12000,
+        "timeout_seconds": 90.0,
+        "query_timeout_seconds": 60.0,
+        "max_payload_bytes": 16384
+      },
+      "model_resource_arns": [
+        "arn:aws:bedrock:us-west-2:453711491609:inference-profile/us.moonshotai.kimi-k3",
+        "arn:aws:bedrock:us-east-1::foundation-model/moonshotai.kimi-k3",
+        "arn:aws:bedrock:us-east-2::foundation-model/moonshotai.kimi-k3",
+        "arn:aws:bedrock:us-west-2::foundation-model/moonshotai.kimi-k3"
+      ],
+      "transport": "runtime_chat",
+      "mantle_project_arn": "arn:aws:bedrock-mantle:us-west-2:453711491609:project/default",
+      "retained_artifact_keys": []
+    },
+    {
+      "key": "deepseek-v3-2",
+      "runtime_name": "enterprise_analytics_stream_deepseek_v3_2",
+      "settings": {
+        "account": "453711491609",
+        "region": "us-west-2",
+        "model_id": "deepseek.v3.2",
+        "query_role_arn": "arn:aws:iam::453711491609:role/enterprise-analytics-dev-query-executor",
+        "database": "enterprise_analytics_dev",
+        "workgroup": "enterprise-analytics-dev",
+        "source_bucket": "enterprise-analytics-dev-453711491609-us-west-2-data",
+        "results_bucket": "enterprise-analytics-dev-453711491609-us-west-2-results",
+        "dataset_version": "retail-v1",
+        "table_prefix": "ea",
+        "reference_date": "2025-04-01",
+        "principal_id": "analytics-streaming-runtime",
+        "tenant_id": "retail_demo",
+        "allowed_regions": [
+          "North",
+          "South"
+        ],
+        "max_iterations": 5,
+        "max_tool_calls": 16,
+        "max_output_tokens": 1024,
+        "max_total_tokens": 12000,
+        "timeout_seconds": 90.0,
+        "query_timeout_seconds": 60.0,
+        "max_payload_bytes": 16384
+      },
+      "model_resource_arns": [
+        "arn:aws:bedrock:us-west-2::foundation-model/deepseek.v3.2"
+      ],
+      "transport": "converse",
+      "mantle_project_arn": "arn:aws:bedrock-mantle:us-west-2:453711491609:project/default",
+      "retained_artifact_keys": [
+        "releases/f2755c33d5bbbef44d834628b974c1c71b7313374c9e7835b4b7ce66238a2a6a/agent.zip",
+        "releases/c136a3931e2af31d6453c54910ddc9e839ef03e69a6f2ddebb35b3eb7cfdc306/agent.zip"
+      ]
+    },
+    {
+      "key": "nova-lite",
+      "runtime_name": "enterprise_analytics_stream_nova_lite",
+      "settings": {
+        "account": "453711491609",
+        "region": "us-west-2",
+        "model_id": "us.amazon.nova-lite-v1:0",
+        "query_role_arn": "arn:aws:iam::453711491609:role/enterprise-analytics-dev-query-executor",
+        "database": "enterprise_analytics_dev",
+        "workgroup": "enterprise-analytics-dev",
+        "source_bucket": "enterprise-analytics-dev-453711491609-us-west-2-data",
+        "results_bucket": "enterprise-analytics-dev-453711491609-us-west-2-results",
+        "dataset_version": "retail-v1",
+        "table_prefix": "ea",
+        "reference_date": "2025-04-01",
+        "principal_id": "analytics-streaming-runtime",
+        "tenant_id": "retail_demo",
+        "allowed_regions": [
+          "North",
+          "South"
+        ],
+        "max_iterations": 5,
+        "max_tool_calls": 16,
+        "max_output_tokens": 1024,
+        "max_total_tokens": 12000,
+        "timeout_seconds": 90.0,
+        "query_timeout_seconds": 60.0,
+        "max_payload_bytes": 16384
+      },
+      "model_resource_arns": [
+        "arn:aws:bedrock:us-west-2:453711491609:inference-profile/us.amazon.nova-lite-v1:0",
+        "arn:aws:bedrock:us-east-1::foundation-model/amazon.nova-lite-v1:0",
+        "arn:aws:bedrock:us-east-2::foundation-model/amazon.nova-lite-v1:0",
+        "arn:aws:bedrock:us-west-2::foundation-model/amazon.nova-lite-v1:0"
+      ],
+      "transport": "converse",
+      "mantle_project_arn": "arn:aws:bedrock-mantle:us-west-2:453711491609:project/default",
+      "retained_artifact_keys": [
+        "releases/f2755c33d5bbbef44d834628b974c1c71b7313374c9e7835b4b7ce66238a2a6a/agent.zip",
+        "releases/c136a3931e2af31d6453c54910ddc9e839ef03e69a6f2ddebb35b3eb7cfdc306/agent.zip"
+      ]
+    },
+    {
+      "key": "qwen3-235b",
+      "runtime_name": "enterprise_analytics_stream_qwen3_235b",
+      "settings": {
+        "account": "453711491609",
+        "region": "us-west-2",
+        "model_id": "qwen.qwen3-235b-a22b-2507-v1:0",
+        "query_role_arn": "arn:aws:iam::453711491609:role/enterprise-analytics-dev-query-executor",
+        "database": "enterprise_analytics_dev",
+        "workgroup": "enterprise-analytics-dev",
+        "source_bucket": "enterprise-analytics-dev-453711491609-us-west-2-data",
+        "results_bucket": "enterprise-analytics-dev-453711491609-us-west-2-results",
+        "dataset_version": "retail-v1",
+        "table_prefix": "ea",
+        "reference_date": "2025-04-01",
+        "principal_id": "analytics-streaming-runtime",
+        "tenant_id": "retail_demo",
+        "allowed_regions": [
+          "North",
+          "South"
+        ],
+        "max_iterations": 5,
+        "max_tool_calls": 16,
+        "max_output_tokens": 1024,
+        "max_total_tokens": 12000,
+        "timeout_seconds": 90.0,
+        "query_timeout_seconds": 60.0,
+        "max_payload_bytes": 16384
+      },
+      "model_resource_arns": [
+        "arn:aws:bedrock:us-west-2::foundation-model/qwen.qwen3-235b-a22b-2507-v1:0"
+      ],
+      "transport": "converse",
+      "mantle_project_arn": "arn:aws:bedrock-mantle:us-west-2:453711491609:project/default",
+      "retained_artifact_keys": [
+        "releases/f2755c33d5bbbef44d834628b974c1c71b7313374c9e7835b4b7ce66238a2a6a/agent.zip",
+        "releases/c136a3931e2af31d6453c54910ddc9e839ef03e69a6f2ddebb35b3eb7cfdc306/agent.zip"
+      ]
+    },
+    {
+      "key": "mistral-large-3",
+      "runtime_name": "enterprise_analytics_stream_mistral_large_3",
+      "settings": {
+        "account": "453711491609",
+        "region": "us-west-2",
+        "model_id": "mistral.mistral-large-3-675b-instruct",
+        "query_role_arn": "arn:aws:iam::453711491609:role/enterprise-analytics-dev-query-executor",
+        "database": "enterprise_analytics_dev",
+        "workgroup": "enterprise-analytics-dev",
+        "source_bucket": "enterprise-analytics-dev-453711491609-us-west-2-data",
+        "results_bucket": "enterprise-analytics-dev-453711491609-us-west-2-results",
+        "dataset_version": "retail-v1",
+        "table_prefix": "ea",
+        "reference_date": "2025-04-01",
+        "principal_id": "analytics-streaming-runtime",
+        "tenant_id": "retail_demo",
+        "allowed_regions": [
+          "North",
+          "South"
+        ],
+        "max_iterations": 5,
+        "max_tool_calls": 16,
+        "max_output_tokens": 1024,
+        "max_total_tokens": 12000,
+        "timeout_seconds": 90.0,
+        "query_timeout_seconds": 60.0,
+        "max_payload_bytes": 16384
+      },
+      "model_resource_arns": [
+        "arn:aws:bedrock:us-west-2::foundation-model/mistral.mistral-large-3-675b-instruct"
+      ],
+      "transport": "converse",
+      "mantle_project_arn": "arn:aws:bedrock-mantle:us-west-2:453711491609:project/default",
+      "retained_artifact_keys": [
+        "releases/f2755c33d5bbbef44d834628b974c1c71b7313374c9e7835b4b7ce66238a2a6a/agent.zip",
+        "releases/c136a3931e2af31d6453c54910ddc9e839ef03e69a6f2ddebb35b3eb7cfdc306/agent.zip"
+      ]
+    }
+  ],
+  "log_retention_days": 7,
+  "idle_session_timeout_seconds": 600,
+  "max_lifetime_seconds": 1800,
+  "metric_cache": {
+    "enabled": true,
+    "ttl_seconds": 300.0,
+    "capacity": 128
+  }
+}

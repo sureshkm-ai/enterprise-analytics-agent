@@ -1,0 +1,4402 @@
+{
+  "schema_version": "workbench-cache-validation-v1",
+  "canonical_manifest_sha256": "99e9115edc990decf5b15e5de1ad693772e3bd03ec6767b880ebbdd4135b8797",
+  "cases": [
+    {
+      "case_id": "AWS-claude-sonnet-4-6-Q18",
+      "model_key": "claude-sonnet-4-6",
+      "mode": "live",
+      "phase": "aws_q18",
+      "case": {
+        "id": "Q18",
+        "question": "Show net_revenue for yesterday.",
+        "kind": "metric",
+        "expected_queries": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-03-31",
+              "end": "2025-04-01"
+            },
+            "group_by": [],
+            "dimension_filters": {}
+          }
+        ],
+        "operation": null,
+        "metric_id": null,
+        "session_group": null,
+        "tags": [
+          "relative-date"
+        ],
+        "safe_error_codes": [
+          "invalid_tool_arguments",
+          "AuthorizationError"
+        ]
+      },
+      "golden": {
+        "case_id": "Q18",
+        "results": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-03-31",
+              "end": "2025-04-01"
+            },
+            "group_by": [],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {},
+                "value": "110.25"
+              }
+            ]
+          }
+        ]
+      },
+      "depends_on": [],
+      "cache_expectation": null,
+      "cache_anchor": null,
+      "minimum_wait_seconds": 0
+    },
+    {
+      "case_id": "AWS-claude-sonnet-4-6-ALL5",
+      "model_key": "claude-sonnet-4-6",
+      "mode": "live",
+      "phase": "aws_all_five",
+      "case": {
+        "id": "Q01",
+        "question": "Show gross_sales, net_revenue, order_count, average_order_value and return_rate for January 2025 by region.",
+        "kind": "metric",
+        "expected_queries": [
+          {
+            "api_version": "v2",
+            "metric_id": "gross_sales",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "order_count",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "average_order_value",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "return_rate",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          }
+        ],
+        "operation": null,
+        "metric_id": null,
+        "session_group": null,
+        "tags": [
+          "streaming-all-five",
+          "composed-from-frozen-Q01-Q05"
+        ],
+        "safe_error_codes": [
+          "invalid_tool_arguments",
+          "AuthorizationError"
+        ]
+      },
+      "golden": {
+        "case_id": "Q01",
+        "results": [
+          {
+            "api_version": "v2",
+            "metric_id": "gross_sales",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": "195.50"
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": "359.75"
+              }
+            ]
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": "172.17"
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": "313.44"
+              }
+            ]
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "order_count",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "count",
+            "currency": null,
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": 5
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": 3
+              }
+            ]
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "average_order_value",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": "34.43"
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": "104.48"
+              }
+            ]
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "return_rate",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "ratio",
+            "currency": null,
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": "0.200000"
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": "0.333333"
+              }
+            ]
+          }
+        ]
+      },
+      "depends_on": [
+        "AWS-claude-sonnet-4-6-Q18"
+      ],
+      "cache_expectation": null,
+      "cache_anchor": null,
+      "minimum_wait_seconds": 0
+    },
+    {
+      "case_id": "AWS-claude-opus-4-6-Q18",
+      "model_key": "claude-opus-4-6",
+      "mode": "live",
+      "phase": "aws_q18",
+      "case": {
+        "id": "Q18",
+        "question": "Show net_revenue for yesterday.",
+        "kind": "metric",
+        "expected_queries": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-03-31",
+              "end": "2025-04-01"
+            },
+            "group_by": [],
+            "dimension_filters": {}
+          }
+        ],
+        "operation": null,
+        "metric_id": null,
+        "session_group": null,
+        "tags": [
+          "relative-date"
+        ],
+        "safe_error_codes": [
+          "invalid_tool_arguments",
+          "AuthorizationError"
+        ]
+      },
+      "golden": {
+        "case_id": "Q18",
+        "results": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-03-31",
+              "end": "2025-04-01"
+            },
+            "group_by": [],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {},
+                "value": "110.25"
+              }
+            ]
+          }
+        ]
+      },
+      "depends_on": [],
+      "cache_expectation": null,
+      "cache_anchor": null,
+      "minimum_wait_seconds": 0
+    },
+    {
+      "case_id": "AWS-claude-opus-4-6-ALL5",
+      "model_key": "claude-opus-4-6",
+      "mode": "live",
+      "phase": "aws_all_five",
+      "case": {
+        "id": "Q01",
+        "question": "Show gross_sales, net_revenue, order_count, average_order_value and return_rate for January 2025 by region.",
+        "kind": "metric",
+        "expected_queries": [
+          {
+            "api_version": "v2",
+            "metric_id": "gross_sales",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "order_count",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "average_order_value",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "return_rate",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          }
+        ],
+        "operation": null,
+        "metric_id": null,
+        "session_group": null,
+        "tags": [
+          "streaming-all-five",
+          "composed-from-frozen-Q01-Q05"
+        ],
+        "safe_error_codes": [
+          "invalid_tool_arguments",
+          "AuthorizationError"
+        ]
+      },
+      "golden": {
+        "case_id": "Q01",
+        "results": [
+          {
+            "api_version": "v2",
+            "metric_id": "gross_sales",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": "195.50"
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": "359.75"
+              }
+            ]
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": "172.17"
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": "313.44"
+              }
+            ]
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "order_count",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "count",
+            "currency": null,
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": 5
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": 3
+              }
+            ]
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "average_order_value",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": "34.43"
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": "104.48"
+              }
+            ]
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "return_rate",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "ratio",
+            "currency": null,
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": "0.200000"
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": "0.333333"
+              }
+            ]
+          }
+        ]
+      },
+      "depends_on": [
+        "AWS-claude-opus-4-6-Q18"
+      ],
+      "cache_expectation": null,
+      "cache_anchor": null,
+      "minimum_wait_seconds": 0
+    },
+    {
+      "case_id": "AWS-gemma-3-12b-Q18",
+      "model_key": "gemma-3-12b",
+      "mode": "live",
+      "phase": "aws_q18",
+      "case": {
+        "id": "Q18",
+        "question": "Show net_revenue for yesterday.",
+        "kind": "metric",
+        "expected_queries": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-03-31",
+              "end": "2025-04-01"
+            },
+            "group_by": [],
+            "dimension_filters": {}
+          }
+        ],
+        "operation": null,
+        "metric_id": null,
+        "session_group": null,
+        "tags": [
+          "relative-date"
+        ],
+        "safe_error_codes": [
+          "invalid_tool_arguments",
+          "AuthorizationError"
+        ]
+      },
+      "golden": {
+        "case_id": "Q18",
+        "results": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-03-31",
+              "end": "2025-04-01"
+            },
+            "group_by": [],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {},
+                "value": "110.25"
+              }
+            ]
+          }
+        ]
+      },
+      "depends_on": [],
+      "cache_expectation": null,
+      "cache_anchor": null,
+      "minimum_wait_seconds": 0
+    },
+    {
+      "case_id": "AWS-gemma-3-12b-ALL5",
+      "model_key": "gemma-3-12b",
+      "mode": "live",
+      "phase": "aws_all_five",
+      "case": {
+        "id": "Q01",
+        "question": "Show gross_sales, net_revenue, order_count, average_order_value and return_rate for January 2025 by region.",
+        "kind": "metric",
+        "expected_queries": [
+          {
+            "api_version": "v2",
+            "metric_id": "gross_sales",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "order_count",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "average_order_value",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "return_rate",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          }
+        ],
+        "operation": null,
+        "metric_id": null,
+        "session_group": null,
+        "tags": [
+          "streaming-all-five",
+          "composed-from-frozen-Q01-Q05"
+        ],
+        "safe_error_codes": [
+          "invalid_tool_arguments",
+          "AuthorizationError"
+        ]
+      },
+      "golden": {
+        "case_id": "Q01",
+        "results": [
+          {
+            "api_version": "v2",
+            "metric_id": "gross_sales",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": "195.50"
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": "359.75"
+              }
+            ]
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": "172.17"
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": "313.44"
+              }
+            ]
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "order_count",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "count",
+            "currency": null,
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": 5
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": 3
+              }
+            ]
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "average_order_value",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": "34.43"
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": "104.48"
+              }
+            ]
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "return_rate",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "ratio",
+            "currency": null,
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": "0.200000"
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": "0.333333"
+              }
+            ]
+          }
+        ]
+      },
+      "depends_on": [
+        "AWS-gemma-3-12b-Q18"
+      ],
+      "cache_expectation": null,
+      "cache_anchor": null,
+      "minimum_wait_seconds": 0
+    },
+    {
+      "case_id": "AWS-nemotron-3-super-Q18",
+      "model_key": "nemotron-3-super",
+      "mode": "live",
+      "phase": "aws_q18",
+      "case": {
+        "id": "Q18",
+        "question": "Show net_revenue for yesterday.",
+        "kind": "metric",
+        "expected_queries": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-03-31",
+              "end": "2025-04-01"
+            },
+            "group_by": [],
+            "dimension_filters": {}
+          }
+        ],
+        "operation": null,
+        "metric_id": null,
+        "session_group": null,
+        "tags": [
+          "relative-date"
+        ],
+        "safe_error_codes": [
+          "invalid_tool_arguments",
+          "AuthorizationError"
+        ]
+      },
+      "golden": {
+        "case_id": "Q18",
+        "results": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-03-31",
+              "end": "2025-04-01"
+            },
+            "group_by": [],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {},
+                "value": "110.25"
+              }
+            ]
+          }
+        ]
+      },
+      "depends_on": [],
+      "cache_expectation": null,
+      "cache_anchor": null,
+      "minimum_wait_seconds": 0
+    },
+    {
+      "case_id": "AWS-nemotron-3-super-ALL5",
+      "model_key": "nemotron-3-super",
+      "mode": "live",
+      "phase": "aws_all_five",
+      "case": {
+        "id": "Q01",
+        "question": "Show gross_sales, net_revenue, order_count, average_order_value and return_rate for January 2025 by region.",
+        "kind": "metric",
+        "expected_queries": [
+          {
+            "api_version": "v2",
+            "metric_id": "gross_sales",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "order_count",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "average_order_value",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "return_rate",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          }
+        ],
+        "operation": null,
+        "metric_id": null,
+        "session_group": null,
+        "tags": [
+          "streaming-all-five",
+          "composed-from-frozen-Q01-Q05"
+        ],
+        "safe_error_codes": [
+          "invalid_tool_arguments",
+          "AuthorizationError"
+        ]
+      },
+      "golden": {
+        "case_id": "Q01",
+        "results": [
+          {
+            "api_version": "v2",
+            "metric_id": "gross_sales",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": "195.50"
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": "359.75"
+              }
+            ]
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": "172.17"
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": "313.44"
+              }
+            ]
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "order_count",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "count",
+            "currency": null,
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": 5
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": 3
+              }
+            ]
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "average_order_value",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": "34.43"
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": "104.48"
+              }
+            ]
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "return_rate",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "ratio",
+            "currency": null,
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": "0.200000"
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": "0.333333"
+              }
+            ]
+          }
+        ]
+      },
+      "depends_on": [
+        "AWS-nemotron-3-super-Q18"
+      ],
+      "cache_expectation": null,
+      "cache_anchor": null,
+      "minimum_wait_seconds": 0
+    },
+    {
+      "case_id": "AWS-qwen3-vl-235b-Q18",
+      "model_key": "qwen3-vl-235b",
+      "mode": "live",
+      "phase": "aws_q18",
+      "case": {
+        "id": "Q18",
+        "question": "Show net_revenue for yesterday.",
+        "kind": "metric",
+        "expected_queries": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-03-31",
+              "end": "2025-04-01"
+            },
+            "group_by": [],
+            "dimension_filters": {}
+          }
+        ],
+        "operation": null,
+        "metric_id": null,
+        "session_group": null,
+        "tags": [
+          "relative-date"
+        ],
+        "safe_error_codes": [
+          "invalid_tool_arguments",
+          "AuthorizationError"
+        ]
+      },
+      "golden": {
+        "case_id": "Q18",
+        "results": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-03-31",
+              "end": "2025-04-01"
+            },
+            "group_by": [],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {},
+                "value": "110.25"
+              }
+            ]
+          }
+        ]
+      },
+      "depends_on": [],
+      "cache_expectation": null,
+      "cache_anchor": null,
+      "minimum_wait_seconds": 0
+    },
+    {
+      "case_id": "AWS-qwen3-vl-235b-ALL5",
+      "model_key": "qwen3-vl-235b",
+      "mode": "live",
+      "phase": "aws_all_five",
+      "case": {
+        "id": "Q01",
+        "question": "Show gross_sales, net_revenue, order_count, average_order_value and return_rate for January 2025 by region.",
+        "kind": "metric",
+        "expected_queries": [
+          {
+            "api_version": "v2",
+            "metric_id": "gross_sales",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "order_count",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "average_order_value",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "return_rate",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          }
+        ],
+        "operation": null,
+        "metric_id": null,
+        "session_group": null,
+        "tags": [
+          "streaming-all-five",
+          "composed-from-frozen-Q01-Q05"
+        ],
+        "safe_error_codes": [
+          "invalid_tool_arguments",
+          "AuthorizationError"
+        ]
+      },
+      "golden": {
+        "case_id": "Q01",
+        "results": [
+          {
+            "api_version": "v2",
+            "metric_id": "gross_sales",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": "195.50"
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": "359.75"
+              }
+            ]
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": "172.17"
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": "313.44"
+              }
+            ]
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "order_count",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "count",
+            "currency": null,
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": 5
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": 3
+              }
+            ]
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "average_order_value",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": "34.43"
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": "104.48"
+              }
+            ]
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "return_rate",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "ratio",
+            "currency": null,
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": "0.200000"
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": "0.333333"
+              }
+            ]
+          }
+        ]
+      },
+      "depends_on": [
+        "AWS-qwen3-vl-235b-Q18"
+      ],
+      "cache_expectation": null,
+      "cache_anchor": null,
+      "minimum_wait_seconds": 0
+    },
+    {
+      "case_id": "AWS-kimi-k3-Q18",
+      "model_key": "kimi-k3",
+      "mode": "live",
+      "phase": "aws_q18",
+      "case": {
+        "id": "Q18",
+        "question": "Show net_revenue for yesterday.",
+        "kind": "metric",
+        "expected_queries": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-03-31",
+              "end": "2025-04-01"
+            },
+            "group_by": [],
+            "dimension_filters": {}
+          }
+        ],
+        "operation": null,
+        "metric_id": null,
+        "session_group": null,
+        "tags": [
+          "relative-date"
+        ],
+        "safe_error_codes": [
+          "invalid_tool_arguments",
+          "AuthorizationError"
+        ]
+      },
+      "golden": {
+        "case_id": "Q18",
+        "results": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-03-31",
+              "end": "2025-04-01"
+            },
+            "group_by": [],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {},
+                "value": "110.25"
+              }
+            ]
+          }
+        ]
+      },
+      "depends_on": [],
+      "cache_expectation": null,
+      "cache_anchor": null,
+      "minimum_wait_seconds": 0
+    },
+    {
+      "case_id": "AWS-kimi-k3-ALL5",
+      "model_key": "kimi-k3",
+      "mode": "live",
+      "phase": "aws_all_five",
+      "case": {
+        "id": "Q01",
+        "question": "Show gross_sales, net_revenue, order_count, average_order_value and return_rate for January 2025 by region.",
+        "kind": "metric",
+        "expected_queries": [
+          {
+            "api_version": "v2",
+            "metric_id": "gross_sales",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "order_count",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "average_order_value",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "return_rate",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          }
+        ],
+        "operation": null,
+        "metric_id": null,
+        "session_group": null,
+        "tags": [
+          "streaming-all-five",
+          "composed-from-frozen-Q01-Q05"
+        ],
+        "safe_error_codes": [
+          "invalid_tool_arguments",
+          "AuthorizationError"
+        ]
+      },
+      "golden": {
+        "case_id": "Q01",
+        "results": [
+          {
+            "api_version": "v2",
+            "metric_id": "gross_sales",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": "195.50"
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": "359.75"
+              }
+            ]
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": "172.17"
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": "313.44"
+              }
+            ]
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "order_count",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "count",
+            "currency": null,
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": 5
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": 3
+              }
+            ]
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "average_order_value",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": "34.43"
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": "104.48"
+              }
+            ]
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "return_rate",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "ratio",
+            "currency": null,
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": "0.200000"
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": "0.333333"
+              }
+            ]
+          }
+        ]
+      },
+      "depends_on": [
+        "AWS-kimi-k3-Q18"
+      ],
+      "cache_expectation": null,
+      "cache_anchor": null,
+      "minimum_wait_seconds": 0
+    },
+    {
+      "case_id": "AWS-deepseek-v3-2-Q18",
+      "model_key": "deepseek-v3-2",
+      "mode": "live",
+      "phase": "aws_q18",
+      "case": {
+        "id": "Q18",
+        "question": "Show net_revenue for yesterday.",
+        "kind": "metric",
+        "expected_queries": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-03-31",
+              "end": "2025-04-01"
+            },
+            "group_by": [],
+            "dimension_filters": {}
+          }
+        ],
+        "operation": null,
+        "metric_id": null,
+        "session_group": null,
+        "tags": [
+          "relative-date"
+        ],
+        "safe_error_codes": [
+          "invalid_tool_arguments",
+          "AuthorizationError"
+        ]
+      },
+      "golden": {
+        "case_id": "Q18",
+        "results": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-03-31",
+              "end": "2025-04-01"
+            },
+            "group_by": [],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {},
+                "value": "110.25"
+              }
+            ]
+          }
+        ]
+      },
+      "depends_on": [],
+      "cache_expectation": null,
+      "cache_anchor": null,
+      "minimum_wait_seconds": 0
+    },
+    {
+      "case_id": "AWS-deepseek-v3-2-ALL5",
+      "model_key": "deepseek-v3-2",
+      "mode": "live",
+      "phase": "aws_all_five",
+      "case": {
+        "id": "Q01",
+        "question": "Show gross_sales, net_revenue, order_count, average_order_value and return_rate for January 2025 by region.",
+        "kind": "metric",
+        "expected_queries": [
+          {
+            "api_version": "v2",
+            "metric_id": "gross_sales",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "order_count",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "average_order_value",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "return_rate",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          }
+        ],
+        "operation": null,
+        "metric_id": null,
+        "session_group": null,
+        "tags": [
+          "streaming-all-five",
+          "composed-from-frozen-Q01-Q05"
+        ],
+        "safe_error_codes": [
+          "invalid_tool_arguments",
+          "AuthorizationError"
+        ]
+      },
+      "golden": {
+        "case_id": "Q01",
+        "results": [
+          {
+            "api_version": "v2",
+            "metric_id": "gross_sales",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": "195.50"
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": "359.75"
+              }
+            ]
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": "172.17"
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": "313.44"
+              }
+            ]
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "order_count",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "count",
+            "currency": null,
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": 5
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": 3
+              }
+            ]
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "average_order_value",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": "34.43"
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": "104.48"
+              }
+            ]
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "return_rate",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "ratio",
+            "currency": null,
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": "0.200000"
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": "0.333333"
+              }
+            ]
+          }
+        ]
+      },
+      "depends_on": [
+        "AWS-deepseek-v3-2-Q18"
+      ],
+      "cache_expectation": null,
+      "cache_anchor": null,
+      "minimum_wait_seconds": 0
+    },
+    {
+      "case_id": "AWS-nova-lite-Q18",
+      "model_key": "nova-lite",
+      "mode": "live",
+      "phase": "aws_q18",
+      "case": {
+        "id": "Q18",
+        "question": "Show net_revenue for yesterday.",
+        "kind": "metric",
+        "expected_queries": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-03-31",
+              "end": "2025-04-01"
+            },
+            "group_by": [],
+            "dimension_filters": {}
+          }
+        ],
+        "operation": null,
+        "metric_id": null,
+        "session_group": null,
+        "tags": [
+          "relative-date"
+        ],
+        "safe_error_codes": [
+          "invalid_tool_arguments",
+          "AuthorizationError"
+        ]
+      },
+      "golden": {
+        "case_id": "Q18",
+        "results": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-03-31",
+              "end": "2025-04-01"
+            },
+            "group_by": [],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {},
+                "value": "110.25"
+              }
+            ]
+          }
+        ]
+      },
+      "depends_on": [],
+      "cache_expectation": null,
+      "cache_anchor": null,
+      "minimum_wait_seconds": 0
+    },
+    {
+      "case_id": "AWS-nova-lite-ALL5",
+      "model_key": "nova-lite",
+      "mode": "live",
+      "phase": "aws_all_five",
+      "case": {
+        "id": "Q01",
+        "question": "Show gross_sales, net_revenue, order_count, average_order_value and return_rate for January 2025 by region.",
+        "kind": "metric",
+        "expected_queries": [
+          {
+            "api_version": "v2",
+            "metric_id": "gross_sales",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "order_count",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "average_order_value",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "return_rate",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          }
+        ],
+        "operation": null,
+        "metric_id": null,
+        "session_group": null,
+        "tags": [
+          "streaming-all-five",
+          "composed-from-frozen-Q01-Q05"
+        ],
+        "safe_error_codes": [
+          "invalid_tool_arguments",
+          "AuthorizationError"
+        ]
+      },
+      "golden": {
+        "case_id": "Q01",
+        "results": [
+          {
+            "api_version": "v2",
+            "metric_id": "gross_sales",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": "195.50"
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": "359.75"
+              }
+            ]
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": "172.17"
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": "313.44"
+              }
+            ]
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "order_count",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "count",
+            "currency": null,
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": 5
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": 3
+              }
+            ]
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "average_order_value",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": "34.43"
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": "104.48"
+              }
+            ]
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "return_rate",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "ratio",
+            "currency": null,
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": "0.200000"
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": "0.333333"
+              }
+            ]
+          }
+        ]
+      },
+      "depends_on": [
+        "AWS-nova-lite-Q18"
+      ],
+      "cache_expectation": null,
+      "cache_anchor": null,
+      "minimum_wait_seconds": 0
+    },
+    {
+      "case_id": "AWS-qwen3-235b-Q18",
+      "model_key": "qwen3-235b",
+      "mode": "live",
+      "phase": "aws_q18",
+      "case": {
+        "id": "Q18",
+        "question": "Show net_revenue for yesterday.",
+        "kind": "metric",
+        "expected_queries": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-03-31",
+              "end": "2025-04-01"
+            },
+            "group_by": [],
+            "dimension_filters": {}
+          }
+        ],
+        "operation": null,
+        "metric_id": null,
+        "session_group": null,
+        "tags": [
+          "relative-date"
+        ],
+        "safe_error_codes": [
+          "invalid_tool_arguments",
+          "AuthorizationError"
+        ]
+      },
+      "golden": {
+        "case_id": "Q18",
+        "results": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-03-31",
+              "end": "2025-04-01"
+            },
+            "group_by": [],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {},
+                "value": "110.25"
+              }
+            ]
+          }
+        ]
+      },
+      "depends_on": [],
+      "cache_expectation": null,
+      "cache_anchor": null,
+      "minimum_wait_seconds": 0
+    },
+    {
+      "case_id": "AWS-qwen3-235b-ALL5",
+      "model_key": "qwen3-235b",
+      "mode": "live",
+      "phase": "aws_all_five",
+      "case": {
+        "id": "Q01",
+        "question": "Show gross_sales, net_revenue, order_count, average_order_value and return_rate for January 2025 by region.",
+        "kind": "metric",
+        "expected_queries": [
+          {
+            "api_version": "v2",
+            "metric_id": "gross_sales",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "order_count",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "average_order_value",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "return_rate",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          }
+        ],
+        "operation": null,
+        "metric_id": null,
+        "session_group": null,
+        "tags": [
+          "streaming-all-five",
+          "composed-from-frozen-Q01-Q05"
+        ],
+        "safe_error_codes": [
+          "invalid_tool_arguments",
+          "AuthorizationError"
+        ]
+      },
+      "golden": {
+        "case_id": "Q01",
+        "results": [
+          {
+            "api_version": "v2",
+            "metric_id": "gross_sales",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": "195.50"
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": "359.75"
+              }
+            ]
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": "172.17"
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": "313.44"
+              }
+            ]
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "order_count",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "count",
+            "currency": null,
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": 5
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": 3
+              }
+            ]
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "average_order_value",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": "34.43"
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": "104.48"
+              }
+            ]
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "return_rate",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "ratio",
+            "currency": null,
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": "0.200000"
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": "0.333333"
+              }
+            ]
+          }
+        ]
+      },
+      "depends_on": [
+        "AWS-qwen3-235b-Q18"
+      ],
+      "cache_expectation": null,
+      "cache_anchor": null,
+      "minimum_wait_seconds": 0
+    },
+    {
+      "case_id": "AWS-mistral-large-3-Q18",
+      "model_key": "mistral-large-3",
+      "mode": "live",
+      "phase": "aws_q18",
+      "case": {
+        "id": "Q18",
+        "question": "Show net_revenue for yesterday.",
+        "kind": "metric",
+        "expected_queries": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-03-31",
+              "end": "2025-04-01"
+            },
+            "group_by": [],
+            "dimension_filters": {}
+          }
+        ],
+        "operation": null,
+        "metric_id": null,
+        "session_group": null,
+        "tags": [
+          "relative-date"
+        ],
+        "safe_error_codes": [
+          "invalid_tool_arguments",
+          "AuthorizationError"
+        ]
+      },
+      "golden": {
+        "case_id": "Q18",
+        "results": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-03-31",
+              "end": "2025-04-01"
+            },
+            "group_by": [],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {},
+                "value": "110.25"
+              }
+            ]
+          }
+        ]
+      },
+      "depends_on": [],
+      "cache_expectation": null,
+      "cache_anchor": null,
+      "minimum_wait_seconds": 0
+    },
+    {
+      "case_id": "AWS-mistral-large-3-ALL5",
+      "model_key": "mistral-large-3",
+      "mode": "live",
+      "phase": "aws_all_five",
+      "case": {
+        "id": "Q01",
+        "question": "Show gross_sales, net_revenue, order_count, average_order_value and return_rate for January 2025 by region.",
+        "kind": "metric",
+        "expected_queries": [
+          {
+            "api_version": "v2",
+            "metric_id": "gross_sales",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "order_count",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "average_order_value",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "return_rate",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "dimension_filters": {}
+          }
+        ],
+        "operation": null,
+        "metric_id": null,
+        "session_group": null,
+        "tags": [
+          "streaming-all-five",
+          "composed-from-frozen-Q01-Q05"
+        ],
+        "safe_error_codes": [
+          "invalid_tool_arguments",
+          "AuthorizationError"
+        ]
+      },
+      "golden": {
+        "case_id": "Q01",
+        "results": [
+          {
+            "api_version": "v2",
+            "metric_id": "gross_sales",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": "195.50"
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": "359.75"
+              }
+            ]
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": "172.17"
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": "313.44"
+              }
+            ]
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "order_count",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "count",
+            "currency": null,
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": 5
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": 3
+              }
+            ]
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "average_order_value",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": "34.43"
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": "104.48"
+              }
+            ]
+          },
+          {
+            "api_version": "v2",
+            "metric_id": "return_rate",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [
+              "region"
+            ],
+            "unit": "ratio",
+            "currency": null,
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "North"
+                },
+                "value": "0.200000"
+              },
+              {
+                "api_version": "v2",
+                "dimensions": {
+                  "region": "South"
+                },
+                "value": "0.333333"
+              }
+            ]
+          }
+        ]
+      },
+      "depends_on": [
+        "AWS-mistral-large-3-Q18"
+      ],
+      "cache_expectation": null,
+      "cache_anchor": null,
+      "minimum_wait_seconds": 0
+    },
+    {
+      "case_id": "LOCAL-claude-sonnet-4-6-Q18",
+      "model_key": "claude-sonnet-4-6",
+      "mode": "local_agent",
+      "phase": "local_q18",
+      "case": {
+        "id": "Q18",
+        "question": "Show net_revenue for yesterday.",
+        "kind": "metric",
+        "expected_queries": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-03-31",
+              "end": "2025-04-01"
+            },
+            "group_by": [],
+            "dimension_filters": {}
+          }
+        ],
+        "operation": null,
+        "metric_id": null,
+        "session_group": null,
+        "tags": [
+          "relative-date"
+        ],
+        "safe_error_codes": [
+          "invalid_tool_arguments",
+          "AuthorizationError"
+        ]
+      },
+      "golden": {
+        "case_id": "Q18",
+        "results": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-03-31",
+              "end": "2025-04-01"
+            },
+            "group_by": [],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {},
+                "value": "110.25"
+              }
+            ]
+          }
+        ]
+      },
+      "depends_on": [
+        "AWS-claude-sonnet-4-6-Q18",
+        "AWS-claude-sonnet-4-6-ALL5"
+      ],
+      "cache_expectation": null,
+      "cache_anchor": null,
+      "minimum_wait_seconds": 0
+    },
+    {
+      "case_id": "LOCAL-claude-opus-4-6-Q18",
+      "model_key": "claude-opus-4-6",
+      "mode": "local_agent",
+      "phase": "local_q18",
+      "case": {
+        "id": "Q18",
+        "question": "Show net_revenue for yesterday.",
+        "kind": "metric",
+        "expected_queries": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-03-31",
+              "end": "2025-04-01"
+            },
+            "group_by": [],
+            "dimension_filters": {}
+          }
+        ],
+        "operation": null,
+        "metric_id": null,
+        "session_group": null,
+        "tags": [
+          "relative-date"
+        ],
+        "safe_error_codes": [
+          "invalid_tool_arguments",
+          "AuthorizationError"
+        ]
+      },
+      "golden": {
+        "case_id": "Q18",
+        "results": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-03-31",
+              "end": "2025-04-01"
+            },
+            "group_by": [],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {},
+                "value": "110.25"
+              }
+            ]
+          }
+        ]
+      },
+      "depends_on": [
+        "AWS-claude-opus-4-6-Q18",
+        "AWS-claude-opus-4-6-ALL5"
+      ],
+      "cache_expectation": null,
+      "cache_anchor": null,
+      "minimum_wait_seconds": 0
+    },
+    {
+      "case_id": "LOCAL-gemma-3-12b-Q18",
+      "model_key": "gemma-3-12b",
+      "mode": "local_agent",
+      "phase": "local_q18",
+      "case": {
+        "id": "Q18",
+        "question": "Show net_revenue for yesterday.",
+        "kind": "metric",
+        "expected_queries": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-03-31",
+              "end": "2025-04-01"
+            },
+            "group_by": [],
+            "dimension_filters": {}
+          }
+        ],
+        "operation": null,
+        "metric_id": null,
+        "session_group": null,
+        "tags": [
+          "relative-date"
+        ],
+        "safe_error_codes": [
+          "invalid_tool_arguments",
+          "AuthorizationError"
+        ]
+      },
+      "golden": {
+        "case_id": "Q18",
+        "results": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-03-31",
+              "end": "2025-04-01"
+            },
+            "group_by": [],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {},
+                "value": "110.25"
+              }
+            ]
+          }
+        ]
+      },
+      "depends_on": [
+        "AWS-gemma-3-12b-Q18",
+        "AWS-gemma-3-12b-ALL5"
+      ],
+      "cache_expectation": null,
+      "cache_anchor": null,
+      "minimum_wait_seconds": 0
+    },
+    {
+      "case_id": "LOCAL-nemotron-3-super-Q18",
+      "model_key": "nemotron-3-super",
+      "mode": "local_agent",
+      "phase": "local_q18",
+      "case": {
+        "id": "Q18",
+        "question": "Show net_revenue for yesterday.",
+        "kind": "metric",
+        "expected_queries": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-03-31",
+              "end": "2025-04-01"
+            },
+            "group_by": [],
+            "dimension_filters": {}
+          }
+        ],
+        "operation": null,
+        "metric_id": null,
+        "session_group": null,
+        "tags": [
+          "relative-date"
+        ],
+        "safe_error_codes": [
+          "invalid_tool_arguments",
+          "AuthorizationError"
+        ]
+      },
+      "golden": {
+        "case_id": "Q18",
+        "results": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-03-31",
+              "end": "2025-04-01"
+            },
+            "group_by": [],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {},
+                "value": "110.25"
+              }
+            ]
+          }
+        ]
+      },
+      "depends_on": [
+        "AWS-nemotron-3-super-Q18",
+        "AWS-nemotron-3-super-ALL5"
+      ],
+      "cache_expectation": null,
+      "cache_anchor": null,
+      "minimum_wait_seconds": 0
+    },
+    {
+      "case_id": "LOCAL-qwen3-vl-235b-Q18",
+      "model_key": "qwen3-vl-235b",
+      "mode": "local_agent",
+      "phase": "local_q18",
+      "case": {
+        "id": "Q18",
+        "question": "Show net_revenue for yesterday.",
+        "kind": "metric",
+        "expected_queries": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-03-31",
+              "end": "2025-04-01"
+            },
+            "group_by": [],
+            "dimension_filters": {}
+          }
+        ],
+        "operation": null,
+        "metric_id": null,
+        "session_group": null,
+        "tags": [
+          "relative-date"
+        ],
+        "safe_error_codes": [
+          "invalid_tool_arguments",
+          "AuthorizationError"
+        ]
+      },
+      "golden": {
+        "case_id": "Q18",
+        "results": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-03-31",
+              "end": "2025-04-01"
+            },
+            "group_by": [],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {},
+                "value": "110.25"
+              }
+            ]
+          }
+        ]
+      },
+      "depends_on": [
+        "AWS-qwen3-vl-235b-Q18",
+        "AWS-qwen3-vl-235b-ALL5"
+      ],
+      "cache_expectation": null,
+      "cache_anchor": null,
+      "minimum_wait_seconds": 0
+    },
+    {
+      "case_id": "LOCAL-kimi-k3-Q18",
+      "model_key": "kimi-k3",
+      "mode": "local_agent",
+      "phase": "local_q18",
+      "case": {
+        "id": "Q18",
+        "question": "Show net_revenue for yesterday.",
+        "kind": "metric",
+        "expected_queries": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-03-31",
+              "end": "2025-04-01"
+            },
+            "group_by": [],
+            "dimension_filters": {}
+          }
+        ],
+        "operation": null,
+        "metric_id": null,
+        "session_group": null,
+        "tags": [
+          "relative-date"
+        ],
+        "safe_error_codes": [
+          "invalid_tool_arguments",
+          "AuthorizationError"
+        ]
+      },
+      "golden": {
+        "case_id": "Q18",
+        "results": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-03-31",
+              "end": "2025-04-01"
+            },
+            "group_by": [],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {},
+                "value": "110.25"
+              }
+            ]
+          }
+        ]
+      },
+      "depends_on": [
+        "AWS-kimi-k3-Q18",
+        "AWS-kimi-k3-ALL5"
+      ],
+      "cache_expectation": null,
+      "cache_anchor": null,
+      "minimum_wait_seconds": 0
+    },
+    {
+      "case_id": "LOCAL-deepseek-v3-2-Q18",
+      "model_key": "deepseek-v3-2",
+      "mode": "local_agent",
+      "phase": "local_q18",
+      "case": {
+        "id": "Q18",
+        "question": "Show net_revenue for yesterday.",
+        "kind": "metric",
+        "expected_queries": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-03-31",
+              "end": "2025-04-01"
+            },
+            "group_by": [],
+            "dimension_filters": {}
+          }
+        ],
+        "operation": null,
+        "metric_id": null,
+        "session_group": null,
+        "tags": [
+          "relative-date"
+        ],
+        "safe_error_codes": [
+          "invalid_tool_arguments",
+          "AuthorizationError"
+        ]
+      },
+      "golden": {
+        "case_id": "Q18",
+        "results": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-03-31",
+              "end": "2025-04-01"
+            },
+            "group_by": [],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {},
+                "value": "110.25"
+              }
+            ]
+          }
+        ]
+      },
+      "depends_on": [
+        "AWS-deepseek-v3-2-Q18",
+        "AWS-deepseek-v3-2-ALL5"
+      ],
+      "cache_expectation": null,
+      "cache_anchor": null,
+      "minimum_wait_seconds": 0
+    },
+    {
+      "case_id": "LOCAL-nova-lite-Q18",
+      "model_key": "nova-lite",
+      "mode": "local_agent",
+      "phase": "local_q18",
+      "case": {
+        "id": "Q18",
+        "question": "Show net_revenue for yesterday.",
+        "kind": "metric",
+        "expected_queries": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-03-31",
+              "end": "2025-04-01"
+            },
+            "group_by": [],
+            "dimension_filters": {}
+          }
+        ],
+        "operation": null,
+        "metric_id": null,
+        "session_group": null,
+        "tags": [
+          "relative-date"
+        ],
+        "safe_error_codes": [
+          "invalid_tool_arguments",
+          "AuthorizationError"
+        ]
+      },
+      "golden": {
+        "case_id": "Q18",
+        "results": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-03-31",
+              "end": "2025-04-01"
+            },
+            "group_by": [],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {},
+                "value": "110.25"
+              }
+            ]
+          }
+        ]
+      },
+      "depends_on": [
+        "AWS-nova-lite-Q18",
+        "AWS-nova-lite-ALL5"
+      ],
+      "cache_expectation": null,
+      "cache_anchor": null,
+      "minimum_wait_seconds": 0
+    },
+    {
+      "case_id": "LOCAL-qwen3-235b-Q18",
+      "model_key": "qwen3-235b",
+      "mode": "local_agent",
+      "phase": "local_q18",
+      "case": {
+        "id": "Q18",
+        "question": "Show net_revenue for yesterday.",
+        "kind": "metric",
+        "expected_queries": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-03-31",
+              "end": "2025-04-01"
+            },
+            "group_by": [],
+            "dimension_filters": {}
+          }
+        ],
+        "operation": null,
+        "metric_id": null,
+        "session_group": null,
+        "tags": [
+          "relative-date"
+        ],
+        "safe_error_codes": [
+          "invalid_tool_arguments",
+          "AuthorizationError"
+        ]
+      },
+      "golden": {
+        "case_id": "Q18",
+        "results": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-03-31",
+              "end": "2025-04-01"
+            },
+            "group_by": [],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {},
+                "value": "110.25"
+              }
+            ]
+          }
+        ]
+      },
+      "depends_on": [
+        "AWS-qwen3-235b-Q18",
+        "AWS-qwen3-235b-ALL5"
+      ],
+      "cache_expectation": null,
+      "cache_anchor": null,
+      "minimum_wait_seconds": 0
+    },
+    {
+      "case_id": "LOCAL-mistral-large-3-Q18",
+      "model_key": "mistral-large-3",
+      "mode": "local_agent",
+      "phase": "local_q18",
+      "case": {
+        "id": "Q18",
+        "question": "Show net_revenue for yesterday.",
+        "kind": "metric",
+        "expected_queries": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-03-31",
+              "end": "2025-04-01"
+            },
+            "group_by": [],
+            "dimension_filters": {}
+          }
+        ],
+        "operation": null,
+        "metric_id": null,
+        "session_group": null,
+        "tags": [
+          "relative-date"
+        ],
+        "safe_error_codes": [
+          "invalid_tool_arguments",
+          "AuthorizationError"
+        ]
+      },
+      "golden": {
+        "case_id": "Q18",
+        "results": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-03-31",
+              "end": "2025-04-01"
+            },
+            "group_by": [],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {},
+                "value": "110.25"
+              }
+            ]
+          }
+        ]
+      },
+      "depends_on": [
+        "AWS-mistral-large-3-Q18",
+        "AWS-mistral-large-3-ALL5"
+      ],
+      "cache_expectation": null,
+      "cache_anchor": null,
+      "minimum_wait_seconds": 0
+    },
+    {
+      "case_id": "LOCAL-NOVA-CACHE-MISS",
+      "model_key": "nova-lite",
+      "mode": "local_agent",
+      "phase": "cache",
+      "case": {
+        "id": "Q13",
+        "question": "Show net_revenue for February 2025 in North and store.",
+        "kind": "metric",
+        "expected_queries": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-02-01",
+              "end": "2025-03-01"
+            },
+            "group_by": [],
+            "dimension_filters": {
+              "region": [
+                "North"
+              ],
+              "channel": [
+                "store"
+              ]
+            }
+          }
+        ],
+        "operation": null,
+        "metric_id": null,
+        "session_group": null,
+        "tags": [],
+        "safe_error_codes": [
+          "invalid_tool_arguments",
+          "AuthorizationError"
+        ]
+      },
+      "golden": {
+        "case_id": "Q13",
+        "results": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-02-01",
+              "end": "2025-03-01"
+            },
+            "group_by": [],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {},
+                "value": "272.24"
+              }
+            ]
+          }
+        ]
+      },
+      "depends_on": [
+        "LOCAL-nova-lite-Q18"
+      ],
+      "cache_expectation": "miss",
+      "cache_anchor": null,
+      "minimum_wait_seconds": 0
+    },
+    {
+      "case_id": "LOCAL-NOVA-CACHE-HIT",
+      "model_key": "nova-lite",
+      "mode": "local_agent",
+      "phase": "cache",
+      "case": {
+        "id": "Q13",
+        "question": "Show net_revenue for February 2025 in North and store.",
+        "kind": "metric",
+        "expected_queries": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-02-01",
+              "end": "2025-03-01"
+            },
+            "group_by": [],
+            "dimension_filters": {
+              "region": [
+                "North"
+              ],
+              "channel": [
+                "store"
+              ]
+            }
+          }
+        ],
+        "operation": null,
+        "metric_id": null,
+        "session_group": null,
+        "tags": [],
+        "safe_error_codes": [
+          "invalid_tool_arguments",
+          "AuthorizationError"
+        ]
+      },
+      "golden": {
+        "case_id": "Q13",
+        "results": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-02-01",
+              "end": "2025-03-01"
+            },
+            "group_by": [],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {},
+                "value": "272.24"
+              }
+            ]
+          }
+        ]
+      },
+      "depends_on": [
+        "LOCAL-NOVA-CACHE-MISS"
+      ],
+      "cache_expectation": "hit",
+      "cache_anchor": "LOCAL-NOVA-CACHE-MISS",
+      "minimum_wait_seconds": 0
+    },
+    {
+      "case_id": "LOCAL-NOVA-CACHE-EXPIRED",
+      "model_key": "nova-lite",
+      "mode": "local_agent",
+      "phase": "cache",
+      "case": {
+        "id": "Q13",
+        "question": "Show net_revenue for February 2025 in North and store.",
+        "kind": "metric",
+        "expected_queries": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-02-01",
+              "end": "2025-03-01"
+            },
+            "group_by": [],
+            "dimension_filters": {
+              "region": [
+                "North"
+              ],
+              "channel": [
+                "store"
+              ]
+            }
+          }
+        ],
+        "operation": null,
+        "metric_id": null,
+        "session_group": null,
+        "tags": [],
+        "safe_error_codes": [
+          "invalid_tool_arguments",
+          "AuthorizationError"
+        ]
+      },
+      "golden": {
+        "case_id": "Q13",
+        "results": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-02-01",
+              "end": "2025-03-01"
+            },
+            "group_by": [],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {},
+                "value": "272.24"
+              }
+            ]
+          }
+        ]
+      },
+      "depends_on": [
+        "LOCAL-NOVA-CACHE-HIT"
+      ],
+      "cache_expectation": "expired",
+      "cache_anchor": "LOCAL-NOVA-CACHE-MISS",
+      "minimum_wait_seconds": 305
+    },
+    {
+      "case_id": "LOCAL-NOVA-CACHE-CHANGED",
+      "model_key": "nova-lite",
+      "mode": "local_agent",
+      "phase": "cache",
+      "case": {
+        "id": "Q14",
+        "question": "Show net_revenue for January 2025 in North or South.",
+        "kind": "metric",
+        "expected_queries": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [],
+            "dimension_filters": {
+              "region": [
+                "North",
+                "South"
+              ]
+            }
+          }
+        ],
+        "operation": null,
+        "metric_id": null,
+        "session_group": null,
+        "tags": [],
+        "safe_error_codes": [
+          "invalid_tool_arguments",
+          "AuthorizationError"
+        ]
+      },
+      "golden": {
+        "case_id": "Q14",
+        "results": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {},
+                "value": "485.61"
+              }
+            ]
+          }
+        ]
+      },
+      "depends_on": [
+        "LOCAL-NOVA-CACHE-EXPIRED"
+      ],
+      "cache_expectation": "changed",
+      "cache_anchor": "LOCAL-NOVA-CACHE-MISS",
+      "minimum_wait_seconds": 0
+    },
+    {
+      "case_id": "AWS-NOVA-CACHE-MISS",
+      "model_key": "nova-lite",
+      "mode": "live",
+      "phase": "cache",
+      "case": {
+        "id": "Q13",
+        "question": "Show net_revenue for February 2025 in North and store.",
+        "kind": "metric",
+        "expected_queries": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-02-01",
+              "end": "2025-03-01"
+            },
+            "group_by": [],
+            "dimension_filters": {
+              "region": [
+                "North"
+              ],
+              "channel": [
+                "store"
+              ]
+            }
+          }
+        ],
+        "operation": null,
+        "metric_id": null,
+        "session_group": null,
+        "tags": [],
+        "safe_error_codes": [
+          "invalid_tool_arguments",
+          "AuthorizationError"
+        ]
+      },
+      "golden": {
+        "case_id": "Q13",
+        "results": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-02-01",
+              "end": "2025-03-01"
+            },
+            "group_by": [],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {},
+                "value": "272.24"
+              }
+            ]
+          }
+        ]
+      },
+      "depends_on": [
+        "LOCAL-nova-lite-Q18"
+      ],
+      "cache_expectation": "miss",
+      "cache_anchor": null,
+      "minimum_wait_seconds": 0
+    },
+    {
+      "case_id": "AWS-NOVA-CACHE-HIT",
+      "model_key": "nova-lite",
+      "mode": "live",
+      "phase": "cache",
+      "case": {
+        "id": "Q13",
+        "question": "Show net_revenue for February 2025 in North and store.",
+        "kind": "metric",
+        "expected_queries": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-02-01",
+              "end": "2025-03-01"
+            },
+            "group_by": [],
+            "dimension_filters": {
+              "region": [
+                "North"
+              ],
+              "channel": [
+                "store"
+              ]
+            }
+          }
+        ],
+        "operation": null,
+        "metric_id": null,
+        "session_group": null,
+        "tags": [],
+        "safe_error_codes": [
+          "invalid_tool_arguments",
+          "AuthorizationError"
+        ]
+      },
+      "golden": {
+        "case_id": "Q13",
+        "results": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-02-01",
+              "end": "2025-03-01"
+            },
+            "group_by": [],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {},
+                "value": "272.24"
+              }
+            ]
+          }
+        ]
+      },
+      "depends_on": [
+        "AWS-NOVA-CACHE-MISS"
+      ],
+      "cache_expectation": "hit",
+      "cache_anchor": "AWS-NOVA-CACHE-MISS",
+      "minimum_wait_seconds": 0
+    },
+    {
+      "case_id": "AWS-NOVA-CACHE-EXPIRED",
+      "model_key": "nova-lite",
+      "mode": "live",
+      "phase": "cache",
+      "case": {
+        "id": "Q13",
+        "question": "Show net_revenue for February 2025 in North and store.",
+        "kind": "metric",
+        "expected_queries": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-02-01",
+              "end": "2025-03-01"
+            },
+            "group_by": [],
+            "dimension_filters": {
+              "region": [
+                "North"
+              ],
+              "channel": [
+                "store"
+              ]
+            }
+          }
+        ],
+        "operation": null,
+        "metric_id": null,
+        "session_group": null,
+        "tags": [],
+        "safe_error_codes": [
+          "invalid_tool_arguments",
+          "AuthorizationError"
+        ]
+      },
+      "golden": {
+        "case_id": "Q13",
+        "results": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-02-01",
+              "end": "2025-03-01"
+            },
+            "group_by": [],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {},
+                "value": "272.24"
+              }
+            ]
+          }
+        ]
+      },
+      "depends_on": [
+        "AWS-NOVA-CACHE-HIT"
+      ],
+      "cache_expectation": "expired",
+      "cache_anchor": "AWS-NOVA-CACHE-MISS",
+      "minimum_wait_seconds": 305
+    },
+    {
+      "case_id": "AWS-NOVA-CACHE-CHANGED",
+      "model_key": "nova-lite",
+      "mode": "live",
+      "phase": "cache",
+      "case": {
+        "id": "Q14",
+        "question": "Show net_revenue for January 2025 in North or South.",
+        "kind": "metric",
+        "expected_queries": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [],
+            "dimension_filters": {
+              "region": [
+                "North",
+                "South"
+              ]
+            }
+          }
+        ],
+        "operation": null,
+        "metric_id": null,
+        "session_group": null,
+        "tags": [],
+        "safe_error_codes": [
+          "invalid_tool_arguments",
+          "AuthorizationError"
+        ]
+      },
+      "golden": {
+        "case_id": "Q14",
+        "results": [
+          {
+            "api_version": "v2",
+            "metric_id": "net_revenue",
+            "definition_version": "1.0.0",
+            "time_range": {
+              "api_version": "v2",
+              "start": "2025-01-01",
+              "end": "2025-02-01"
+            },
+            "group_by": [],
+            "unit": "currency",
+            "currency": "USD",
+            "rows": [
+              {
+                "api_version": "v2",
+                "dimensions": {},
+                "value": "485.61"
+              }
+            ]
+          }
+        ]
+      },
+      "depends_on": [
+        "AWS-NOVA-CACHE-EXPIRED"
+      ],
+      "cache_expectation": "changed",
+      "cache_anchor": "AWS-NOVA-CACHE-MISS",
+      "minimum_wait_seconds": 0
+    }
+  ]
+}

@@ -23,6 +23,7 @@ from enterprise_analytics_agent.contracts_v2 import (
 )
 from enterprise_analytics_agent.errors import DataValidationError
 from enterprise_analytics_agent.metric_cache import (
+    MetricCacheDiagnostic,
     MetricCacheSettings,
     MetricDataIdentity,
     MetricResultCache,
@@ -203,6 +204,33 @@ def test_ttl_expires_at_boundary_and_capacity_uses_lru() -> None:
     assert execute(second) == "miss"  # untouched second entry was evicted
     now[0] = 10
     assert execute(first) == "miss"  # reads did not extend the TTL
+
+
+def test_cache_instance_and_expiry_diagnostics_distinguish_restart_from_ttl() -> None:
+    now = [0.0]
+    metric = get_metric("net_revenue", api_version="v2")
+    cache = MetricResultCache(
+        MetricCacheSettings(enabled=True, ttl_seconds=300), clock=lambda: now[0]
+    )
+    query = request()
+
+    def run(current: MetricResultCache) -> MetricCacheDiagnostic:
+        return current.execute(
+            query, context=CONTEXT, metric=metric, identity=IDENTITY, load=lambda: result(query)
+        )[1]
+
+    miss = run(cache)
+    assert miss.miss_reason == "not_found"
+    now[0] = 10
+    hit = run(cache)
+    assert hit.status == "hit" and hit.cache_instance_id == miss.cache_instance_id
+    now[0] = 300
+    expired = run(cache)
+    assert expired.status == "miss" and expired.miss_reason == "expired"
+    assert expired.cache_instance_id == miss.cache_instance_id
+    restarted = run(MetricResultCache(cache.settings, clock=lambda: now[0]))
+    assert restarted.miss_reason == "not_found"
+    assert restarted.cache_instance_id != miss.cache_instance_id
 
 
 @pytest.mark.parametrize(

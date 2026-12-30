@@ -18,7 +18,9 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from enterprise_analytics_agent.adapters.bedrock_model_catalog import get_model
 from enterprise_analytics_agent.hosting.config import RuntimeSettings
+from enterprise_analytics_agent.metric_cache import MetricCacheSettings
 from enterprise_analytics_agent.ui.models import UiError
+from enterprise_analytics_agent.ui.runtime_sessions import RuntimeSessionReuseSettings
 from enterprise_analytics_agent.ui.streaming_health import accepted_model, request_failures
 
 
@@ -28,6 +30,28 @@ class StreamTarget(BaseModel):
     runtime_name: Annotated[str, Field(pattern=r"^enterprise_analytics_stream_[a-z0-9_]+$")]
     settings: RuntimeSettings
     template_sha256: Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
+    metric_cache: MetricCacheSettings | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
+
+    def environment_variables(self) -> dict[str, str]:
+        """Exact deployment-owned settings; never augmented by browser arguments."""
+        environment = {"ANALYTICS_RUNTIME_CONFIG": self.settings.model_dump_json()}
+        if self.metric_cache is not None:
+            environment["ANALYTICS_METRIC_CACHE"] = self.metric_cache.model_dump_json()
+        return environment
+
+    @property
+    def configuration_sha256(self) -> str:
+        # Keep the sealed historical settings-only digests byte-for-byte intact.
+        # New cache deployments bind both their settings and explicit cache config.
+        content: object = self.settings.model_dump(mode="json")
+        if self.metric_cache is not None:
+            content = {
+                "runtime": self.settings.model_dump(mode="json"),
+                "metric_cache": self.metric_cache.model_dump(mode="json"),
+            }
+        return hashlib.sha256(json.dumps(content, sort_keys=True).encode()).hexdigest()
 
     @model_validator(mode="after")
     def reviewed_scope(self) -> Self:
@@ -95,6 +119,12 @@ class StreamingReview(BaseModel):
     maximum_attempts: Annotated[int, Field(strict=True, ge=2, le=40)] = 40
     ordinary_limit: Annotated[int, Field(strict=True, ge=0, le=38)] = 38
     recover_requests: bool = Field(default=False, exclude_if=lambda value: value is False)
+    runtime_session_reuse: RuntimeSessionReuseSettings | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
+    validation_plan_sha256: Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")] | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
     # Omission, rather than serialized null, preserves every existing v1 digest.
     parent: StreamingParent | None = Field(default=None, exclude_if=lambda value: value is None)
     artifact_sha256: Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
@@ -109,6 +139,24 @@ class StreamingReview(BaseModel):
 
     @model_validator(mode="after")
     def immutable_scope(self) -> Self:
+        if self.validation_plan_sha256 is not None and (
+            self.runtime_session_reuse is None
+            or self.schema_version != "bedrock-model-workbench-v1"
+            or (self.maximum_attempts, self.ordinary_limit) != (40, 38)
+        ):
+            raise ValueError("The fixed validation plan requires the new cache/reuse 40/38 scope")
+        if self.runtime_session_reuse is not None and (
+            self.schema_version != "bedrock-model-workbench-v1"
+            or any(
+                target.metric_cache is None or not target.metric_cache.enabled
+                for target in self.targets
+            )
+        ):
+            raise ValueError("Runtime session reuse requires a new cache-enabled workbench review.")
+        if any(target.metric_cache is not None for target in self.targets) and (
+            self.schema_version != "bedrock-model-workbench-v1"
+        ):
+            raise ValueError("Cache configuration requires a fresh reviewed workbench scope.")
         if self.recover_requests and self.schema_version != "bedrock-model-workbench-v1":
             raise ValueError("Request recovery is available only in a fresh workbench review.")
         if self.schema_version == "bedrock-model-stream-v1":
@@ -175,10 +223,7 @@ class StreamingReleases(BaseModel):
                 raise UiError("A model release points to a different runtime.")
             if record.template_sha256 != target.template_sha256:
                 raise UiError("A streaming release differs from the reviewed template checksum.")
-            digest = hashlib.sha256(
-                json.dumps(target.settings.model_dump(mode="json"), sort_keys=True).encode()
-            ).hexdigest()
-            if record.configuration_sha256 != digest:
+            if record.configuration_sha256 != target.configuration_sha256:
                 raise UiError("A streaming release configuration checksum differs.")
 
 

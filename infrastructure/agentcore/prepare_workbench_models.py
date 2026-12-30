@@ -20,7 +20,13 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from enterprise_analytics_agent.adapters.bedrock_model_catalog import get_model
 from enterprise_analytics_agent.adapters.model_stream_ui import source_digest
+from enterprise_analytics_agent.metric_cache import MetricCacheSettings
 from enterprise_analytics_agent.ui.model_streams import StreamingReview
+from enterprise_analytics_agent.ui.runtime_sessions import RuntimeSessionReuseSettings
+from enterprise_analytics_agent.ui.validation_campaign import (
+    ValidationPlan,
+    validate_deployment_allocation,
+)
 from infrastructure.cdk.streaming_app import (
     ACCOUNT,
     PREFIX,
@@ -55,7 +61,13 @@ class ModelSelection(BaseModel):
 
 
 def configuration(
-    baseline: StreamingDeploymentConfig, selection: ModelSelection, artifact_sha256: str
+    baseline: StreamingDeploymentConfig,
+    selection: ModelSelection,
+    artifact_sha256: str,
+    *,
+    metric_cache: MetricCacheSettings | None = None,
+    idle_session_timeout_seconds: int | None = None,
+    max_lifetime_seconds: int | None = None,
 ) -> StreamingDeploymentConfig:
     """Preserve retail scope/callers; derive exact model grants without AWS discovery."""
     raw = baseline.model_dump(mode="json")
@@ -65,7 +77,14 @@ def configuration(
         artifact_version_id=None,
         retained_artifact_keys=[baseline.artifact_key],
     )
+    if metric_cache is not None:
+        raw["metric_cache"] = metric_cache.model_dump(mode="json")
+    if idle_session_timeout_seconds is not None:
+        raw["idle_session_timeout_seconds"] = idle_session_timeout_seconds
+    if max_lifetime_seconds is not None:
+        raw["max_lifetime_seconds"] = max_lifetime_seconds
     models = []
+    old_models = {model.key: model for model in baseline.models}
     for key in selection.keys:
         model = get_model(key)
         if model.transport == "mantle_chat":
@@ -83,6 +102,15 @@ def configuration(
             regions = ("us-east-1", "us-east-2", "us-west-2")
         for region in regions:
             resources.extend(model.foundation_model_arns(region))
+        previous = old_models.get(key)
+        retained: tuple[str, ...] = ()
+        if previous is not None:
+            prior_reads = (
+                baseline.retained_artifact_keys
+                if previous.retained_artifact_keys is None
+                else previous.retained_artifact_keys
+            )
+            retained = tuple(dict.fromkeys((baseline.artifact_key, *prior_reads)))
         models.append(
             {
                 "key": key,
@@ -90,6 +118,7 @@ def configuration(
                 "settings": settings,
                 "transport": model.transport,
                 "model_resource_arns": resources,
+                "retained_artifact_keys": retained,
             }
         )
     raw["models"] = models
@@ -97,7 +126,11 @@ def configuration(
 
 
 def permission_additions(
-    root: Path, baseline: StreamingDeploymentConfig, candidate: StreamingDeploymentConfig
+    root: Path,
+    baseline: StreamingDeploymentConfig,
+    candidate: StreamingDeploymentConfig,
+    *,
+    query_role_trust_baseline: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Additions only; do not replace existing grants or query-role trust."""
     old = {model.key for model in baseline.models}
@@ -138,8 +171,59 @@ def permission_additions(
         statement["Sid"] = "AdditionalModels" + original["Sid"]
         statement["Resource"] = resources
         statements.append(statement)
+    policies = {
+        "roles": {
+            "Version": "2012-10-17",
+            "Statement": [
+                s
+                for s in statements
+                if s["Sid"]
+                in {
+                    "AdditionalModelsTenStreamingRuntimeRoles",
+                    "AdditionalModelsPassOnlyTenStreamingRuntimeRoles",
+                }
+            ],
+        },
+        "agentcore": {
+            "Version": "2012-10-17",
+            "Statement": [
+                s
+                for s in statements
+                if s["Sid"]
+                not in {
+                    "AdditionalModelsTenStreamingRuntimeRoles",
+                    "AdditionalModelsPassOnlyTenStreamingRuntimeRoles",
+                    "AdditionalModelsReadOnlyReviewedStreamingCode",
+                }
+            ],
+        },
+        "code": {
+            "Version": "2012-10-17",
+            "Statement": [
+                s for s in statements if s["Sid"] == "AdditionalModelsReadOnlyReviewedStreamingCode"
+            ],
+        },
+    }
+    if any(
+        len((json.dumps(policy, indent=2) + "\n").encode()) > 6144 for policy in policies.values()
+    ):
+        raise ValueError(
+            "Split CloudFormation permission additions exceed a 6,144-byte policy file"
+        )
+    if query_role_trust_baseline is not None and (
+        not isinstance(query_role_trust_baseline, dict)
+        or query_role_trust_baseline.get("Version") != "2012-10-17"
+        or not isinstance(query_role_trust_baseline.get("Statement"), list)
+        or not query_role_trust_baseline["Statement"]
+    ):
+        raise ValueError("The preserved administrator trust baseline must be a complete policy")
     return {
-        "cloudformation_execution_additions": {"Version": "2012-10-17", "Statement": statements},
+        "cloudformation_execution_addition_policies": policies,
+        **(
+            {"query_role_trust_baseline": deepcopy(query_role_trust_baseline)}
+            if query_role_trust_baseline is not None
+            else {}
+        ),
         "query_role_trust_additions": {
             "Version": "2012-10-17",
             "Statement": (
@@ -147,8 +231,13 @@ def permission_additions(
                     {
                         "Sid": "AllowAdditionalReviewedStreamingRuntimes",
                         "Effect": "Allow",
-                        "Principal": {"AWS": roles},
+                        # Account principal + exact role-ARN condition can be
+                        # approved before these six role resources exist. IAM
+                        # evaluates aws:PrincipalArn as the role ARN, not its STS
+                        # session ARN; no other account role matches this list.
+                        "Principal": {"AWS": f"arn:aws:iam::{ACCOUNT}:root"},
                         "Action": "sts:AssumeRole",
+                        "Condition": {"ArnEquals": {"aws:PrincipalArn": roles}},
                     }
                 ]
                 if roles
@@ -195,7 +284,18 @@ def verify_archive(root: Path, artifact: Path) -> str:
 
 
 def prepare(
-    root: Path, artifact: Path, output: Path, *, campaign_id: str, expires_at: datetime
+    root: Path,
+    artifact: Path,
+    output: Path,
+    *,
+    campaign_id: str,
+    expires_at: datetime,
+    metric_cache: MetricCacheSettings | None = None,
+    idle_session_timeout_seconds: int | None = None,
+    max_lifetime_seconds: int | None = None,
+    runtime_session_reuse: RuntimeSessionReuseSettings | None = None,
+    validation_plan: ValidationPlan | None = None,
+    query_role_trust_baseline: dict[str, Any] | None = None,
 ) -> StreamingReview:
     root = root.resolve()
     if re.fullmatch(r"bedrock-stream-[a-z0-9-]{1,48}", campaign_id) is None:
@@ -213,7 +313,27 @@ def prepare(
             raise ValueError("A historical campaign cannot be reused")
     selection = ModelSelection.model_validate_json((root / SELECTION).read_bytes())
     baseline = StreamingDeploymentConfig.model_validate_json((root / BASELINE).read_bytes())
-    config = configuration(baseline, selection, verify_archive(root, artifact))
+    config = configuration(
+        baseline,
+        selection,
+        verify_archive(root, artifact),
+        metric_cache=metric_cache,
+        idle_session_timeout_seconds=idle_session_timeout_seconds,
+        max_lifetime_seconds=max_lifetime_seconds,
+    )
+    if runtime_session_reuse is not None and (
+        runtime_session_reuse.idle_seconds >= config.idle_session_timeout_seconds
+        or runtime_session_reuse.max_lifetime_seconds >= config.max_lifetime_seconds
+    ):
+        raise ValueError("Session reuse must rotate before the reviewed Runtime lifecycle limits")
+    if runtime_session_reuse is not None and (
+        config.metric_cache is None or not config.metric_cache.enabled
+    ):
+        raise ValueError("Reviewed session reuse requires the deployed metric cache to be enabled")
+    if validation_plan is not None and runtime_session_reuse is None:
+        raise ValueError("Validation-only cache preparation requires reviewed session reuse")
+    if validation_plan is not None:
+        validate_deployment_allocation(validation_plan, set(selection.keys))
     assembly = output / "assembly"
     app = App(outdir=str(assembly), analytics_reporting=False)
     for model in config.models:
@@ -237,6 +357,11 @@ def prepare(
                 "template_sha256": hashlib.sha256(
                     json.dumps(template, sort_keys=True).encode()
                 ).hexdigest(),
+                **(
+                    {"metric_cache": config.metric_cache.model_dump(mode="json")}
+                    if config.metric_cache is not None
+                    else {}
+                ),
             }
         )
     review = StreamingReview.model_validate(
@@ -254,15 +379,42 @@ def prepare(
                 "99e9115edc990decf5b15e5de1ad693772e3bd03ec6767b880ebbdd4135b8797"
             ),
             "targets": targets,
+            **(
+                {"runtime_session_reuse": runtime_session_reuse.model_dump(mode="json")}
+                if runtime_session_reuse is not None
+                else {}
+            ),
+            **(
+                {"validation_plan_sha256": validation_plan.sha256}
+                if validation_plan is not None
+                else {}
+            ),
         }
+    )
+    permissions = permission_additions(
+        root, baseline, config, query_role_trust_baseline=query_role_trust_baseline
     )
     documents = {
         "deployment.proposed.json": config.model_dump(mode="json"),
         "review.proposed.json": review.model_dump(mode="json"),
-        "permissions.additions.proposed.json": permission_additions(root, baseline, config),
+        "permissions.additions.proposed.json": permissions,
+        **{
+            f"permissions.{name}.additions.proposed.json": policy
+            for name, policy in permissions["cloudformation_execution_addition_policies"].items()
+        },
+        **(
+            {"validation-plan.proposed.json": validation_plan.model_dump(mode="json")}
+            if validation_plan is not None
+            else {}
+        ),
         "readiness.json": {
             "status": "offline-proposal",
             "review_sha256": review.sha256,
+            **(
+                {"validation_plan_sha256": validation_plan.sha256}
+                if validation_plan is not None
+                else {}
+            ),
             "new_models": [
                 m.key for m in config.models if m.key not in {v.key for v in baseline.models}
             ],
@@ -291,6 +443,16 @@ def main() -> None:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--campaign-id", required=True)
     parser.add_argument("--expires-at", type=datetime.fromisoformat, required=True)
+    parser.add_argument(
+        "--metric-cache-config",
+        type=Path,
+        help="Trusted optional MetricCacheSettings JSON; omitted preserves historical default-off",
+    )
+    parser.add_argument("--idle-session-timeout-seconds", type=int)
+    parser.add_argument("--max-lifetime-seconds", type=int)
+    parser.add_argument("--runtime-session-reuse-config", type=Path)
+    parser.add_argument("--validation-plan", type=Path)
+    parser.add_argument("--query-role-trust-baseline", type=Path)
     args = parser.parse_args()
     review = prepare(
         Path.cwd(),
@@ -298,6 +460,30 @@ def main() -> None:
         args.output.absolute(),
         campaign_id=args.campaign_id,
         expires_at=args.expires_at,
+        metric_cache=(
+            MetricCacheSettings.model_validate_json(args.metric_cache_config.read_bytes())
+            if args.metric_cache_config is not None
+            else None
+        ),
+        idle_session_timeout_seconds=args.idle_session_timeout_seconds,
+        max_lifetime_seconds=args.max_lifetime_seconds,
+        runtime_session_reuse=(
+            RuntimeSessionReuseSettings.model_validate_json(
+                args.runtime_session_reuse_config.read_bytes()
+            )
+            if args.runtime_session_reuse_config is not None
+            else None
+        ),
+        validation_plan=(
+            ValidationPlan.model_validate_json(args.validation_plan.read_bytes())
+            if args.validation_plan is not None
+            else None
+        ),
+        query_role_trust_baseline=(
+            json.loads(args.query_role_trust_baseline.read_bytes())
+            if args.query_role_trust_baseline is not None
+            else None
+        ),
     )
     print(
         json.dumps(

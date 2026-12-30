@@ -1,6 +1,5 @@
 """Authored streaming review, exact approval and durable budgets without AWS calls."""
 
-import hashlib
 import json
 from datetime import UTC, datetime
 from pathlib import Path
@@ -106,9 +105,7 @@ def complete(
 
 
 def releases(review: StreamingReview) -> StreamingReleases:
-    configuration = hashlib.sha256(
-        json.dumps(review.targets[0].settings.model_dump(mode="json"), sort_keys=True).encode()
-    ).hexdigest()
+    configuration = review.targets[0].configuration_sha256
     return StreamingReleases(
         review_sha256=review.sha256,
         artifact_version_id="authored-returned-object-version",

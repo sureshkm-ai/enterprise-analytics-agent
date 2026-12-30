@@ -7,6 +7,7 @@ import os
 import re
 import time
 from collections.abc import Callable, Iterator
+from contextlib import nullcontext
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -42,11 +43,17 @@ from enterprise_analytics_agent.ui.model_streams import (
     verify_approval,
 )
 from enterprise_analytics_agent.ui.models import AskRequest, UiError, UiResult
+from enterprise_analytics_agent.ui.runtime_sessions import (
+    RuntimeSessionBinding,
+    RuntimeSessionChoice,
+    RuntimeSessionManager,
+)
 from enterprise_analytics_agent.ui.shared import SharedReview
 from enterprise_analytics_agent.ui.streaming_health import (
     TRANSPORT_ERRORS,
     acceptance_failure_message,
 )
+from enterprise_analytics_agent.ui.validation_campaign import ValidationCampaign
 from enterprise_analytics_agent.ui.workbench_repair import (
     OperatorRepair,
     verify_operator_repair,
@@ -167,9 +174,7 @@ def verify_target(
         != release.runtime_arn + "/runtime-endpoint/DEFAULT"
     ):
         raise UiError("Streaming Runtime/DEFAULT identity, readiness or version differs.")
-    if runtime.get("environmentVariables") != {
-        "ANALYTICS_RUNTIME_CONFIG": target.settings.model_dump_json()
-    }:
+    if runtime.get("environmentVariables") != target.environment_variables():
         raise UiError("The streaming runtime's fixed trusted settings differ.")
     artifact = runtime["agentRuntimeArtifact"]["codeConfiguration"]
     if artifact != {
@@ -234,6 +239,12 @@ def verify_target(
         "maxLifetime": life["MaxLifetime"],
     }:
         raise UiError("Streaming runtime lifecycle differs from the reviewed template.")
+    reuse = review.runtime_session_reuse
+    if reuse is not None and (
+        reuse.idle_seconds >= life["IdleRuntimeSessionTimeout"]
+        or reuse.max_lifetime_seconds >= life["MaxLifetime"]
+    ):
+        raise UiError("Reviewed session reuse exceeds the verified Runtime lifecycle limits.")
     policies = [
         resource
         for resource in resources.values()
@@ -442,6 +453,8 @@ class StreamingQuestions:
         model_testing: bool = False,
         operator_repair: OperatorRepair | None = None,
         metric_cache: MetricResultCache | None = None,
+        runtime_sessions: RuntimeSessionManager | None = None,
+        validation_campaign: ValidationCampaign | None = None,
     ) -> None:
         if model_testing and review.schema_version != "bedrock-model-workbench-v1":
             raise UiError(
@@ -470,6 +483,30 @@ class StreamingQuestions:
         self.model_testing = model_testing
         self.operator_repair = operator_repair
         self.metric_cache = metric_cache
+        self.validation_campaign = validation_campaign
+        if review.validation_plan_sha256 is not None:
+            if (
+                validation_campaign is None
+                or validation_campaign.review_sha256 != review.sha256
+                or validation_campaign.plan_sha256 != review.validation_plan_sha256
+                or {case.model_key for case in validation_campaign.plan.cases}
+                - {target.model_key for target in review.targets}
+                or metric_cache is None
+                or metric_cache.settings != self.target.metric_cache
+            ):
+                raise UiError("The fixed validation plan/cache configuration differs from review")
+        elif validation_campaign is not None:
+            raise UiError("A validation campaign must be explicitly bound by the new review")
+        if (
+            runtime_sessions is not None
+            and runtime_sessions.settings != review.runtime_session_reuse
+        ):
+            raise UiError("Runtime session reuse differs from the reviewed configuration.")
+        self.runtime_sessions = runtime_sessions or (
+            RuntimeSessionManager(review.runtime_session_reuse)
+            if review.runtime_session_reuse is not None
+            else None
+        )
         self.ledger = StreamingLedger(root, review, recover_requests=operator_repair is not None)
         if operator_repair is not None:
             verify_retained_attempts(self.ledger, operator_repair)
@@ -553,12 +590,24 @@ class StreamingQuestions:
                 "A new submission is a separate billable attempt. "
                 "Nothing was retried automatically."
             )
+        validation_question = (
+            self.validation_campaign.next_question(self.target.model_key, mode)
+            if self.validation_campaign is not None
+            else None
+        )
+        validation_done = self.validation_campaign is not None and validation_question is None
         return {
-            "enabled": not state["blocked"]
+            "enabled": not validation_done
+            and not state["blocked"]
             and not model_blocked
             and (accepted or self.model_testing)
             and not source_error,
-            "error": source_error
+            "error": (
+                "Reviewed validation is complete; no manual allowance is authorized."
+                if validation_done
+                else ""
+            )
+            or source_error
             or acceptance_error
             or (
                 f"The previous response was interrupted. Wait {waiting}s before a new question; "
@@ -593,6 +642,8 @@ class StreamingQuestions:
                 "BILLABLE: up to five planning calls plus one verified presentation stream."
             ),
             "word_streaming": True,
+            "validation_only": self.validation_campaign is not None,
+            "validation_next_question": validation_question,
             "metric_cache_enabled": (
                 bool(self.metric_cache and self.metric_cache.settings.enabled)
                 if mode == "local_agent"
@@ -626,7 +677,7 @@ class StreamingQuestions:
         try:
             return self._ask_with_events(request, emit, context)
         except Exception as exc:
-            if self.operator_repair is None:
+            if self.operator_repair is None and self.review.runtime_session_reuse is None:
                 raise
             saved = self._save_error(request, exc, context)
             if isinstance(exc, UiError):
@@ -683,6 +734,8 @@ class StreamingQuestions:
         if not self.operator and not self.model_testing and not self._accepted():
             raise UiError("This model has not passed its deployed acceptance gates.")
         self._verify_inputs()
+        if self.validation_campaign is not None:
+            self.validation_campaign.select(request, self.target.model_key)
         # Reject a paused model before spending time on AWS preflight reads.
         state = self.ledger.summary()
         blocked_models = state.get("blocked_models", [])
@@ -696,6 +749,11 @@ class StreamingQuestions:
             reads = pool.view(time.monotonic() + 180, "model-stream-preflight")
             identity = reads.client("sts", config=READ_CONFIG).get_caller_identity()
             verify_developer_identity(identity)
+            session_binding = (
+                self._runtime_session_binding(identity)
+                if request.mode == "live" and self.runtime_sessions is not None
+                else None
+            )
             proof = verify_target(reads, self.review, self.releases, self.target, self.release)
             old = SharedReview.model_validate_json(
                 (self.root / "evaluations/ui-shared/interactive-02.proposed.json").read_bytes()
@@ -708,79 +766,144 @@ class StreamingQuestions:
             with self.ledger.attempt(
                 str(request.request_id), self.target.model_key, mode=request.mode
             ) as record:
-                if request.mode == "local_agent":
-                    context["phase"] = "local Bedrock execution"
-                    result = self._local(pool.session, request, emit, record)
-                else:
-                    context["phase"] = "Runtime client setup"
-                    client = pool.session.client("bedrock-agentcore", config=INVOKE_CONFIG)
-                    session_id = str(uuid4())
-                    context.update(
-                        runtime_session_id=session_id, runtime_arn=self.release.runtime_arn
-                    )
-                    record({"event": "reserved", "operation": "InvokeAgentRuntime", "number": 1})
-                    try:
-                        context["phase"] = "Runtime invocation / first response"
-                        response = client.invoke_agent_runtime(
-                            agentRuntimeArn=self.release.runtime_arn,
-                            qualifier="DEFAULT",
-                            runtimeSessionId=session_id,
-                            contentType="application/json",
-                            accept="text/event-stream",
-                            payload=AgentRequest(question=request.question)
-                            .model_dump_json()
-                            .encode(),
-                        )
-                        body = response["response"]
-                        context["phase"] = "Runtime response stream"
-                        metadata = response.get("ResponseMetadata", {})
-                        if isinstance(metadata, dict) and isinstance(
-                            metadata.get("RequestId"), str
-                        ):
-                            context["aws_request_id"] = metadata["RequestId"]
-                        content_type = response.get("contentType")
-                        if (
-                            response.get("statusCode", 200) != 200
-                            or not isinstance(content_type, str)
-                            or content_type.split(";", 1)[0] != "text/event-stream"
-                        ):
-                            try:
-                                body.close()
-                            except Exception:
-                                pass
-                            raise UiError("Runtime did not return the reviewed stream protocol.")
-                        result = read_runtime_stream(body, self.target, emit)
-                    except BaseException as exc:
-                        aws_errors: list[dict[str, object]] = []
-                        report_aws_failure(
-                            exc,
-                            operation="InvokeAgentRuntime",
-                            number=1,
-                            diagnostic=aws_errors.append,
-                        )
-                        aws_error = aws_errors[0].get("aws_error", {}) if aws_errors else {}
-                        record(
-                            {
-                                "event": "failed",
-                                "operation": "InvokeAgentRuntime",
-                                "number": 1,
-                                "error_type": type(exc).__name__,
-                                **(
-                                    {"error_code": aws_error["Code"]}
-                                    if isinstance(aws_error, dict) and "Code" in aws_error
-                                    else {}
-                                ),
-                            }
-                        )
-                        raise
-                    record({"event": "returned", "operation": "InvokeAgentRuntime", "number": 1})
-                if result.presentation_status == "fallback" or result.response.status == "error":
-                    record({"event": "question_failed"})
-                result = result.model_copy(
-                    update={"elapsed_ms": int((time.monotonic() - started) * 1000)}
+                case_scope = (
+                    self.validation_campaign.attempt(request, self.target.model_key)
+                    if self.validation_campaign is not None
+                    else nullcontext(None)
                 )
+                with case_scope as validation:
+                    if request.mode == "local_agent":
+                        context["phase"] = "local Bedrock execution"
+                        result = self._local(pool.session, request, emit, record)
+                    else:
+                        result = self._remote(
+                            pool.session, request, emit, record, context, session_binding
+                        )
+                    if (
+                        result.presentation_status == "fallback"
+                        or result.response.status == "error"
+                    ):
+                        record({"event": "question_failed"})
+                    result = result.model_copy(
+                        update={"elapsed_ms": int((time.monotonic() - started) * 1000)}
+                    )
+                    if validation is not None and not validation.finish(
+                        result, self.target.settings
+                    ):
+                        record({"event": "question_failed"})
             with (self.ledger.directory / f"result-{request.request_id}.json").open("x") as out:
                 out.write(result.model_dump_json(indent=2) + "\n")
+            return result
+
+    def _runtime_session_binding(self, identity: dict[str, Any]) -> RuntimeSessionBinding:
+        values = [identity.get(name) for name in ("Account", "Arn", "UserId")]
+        if any(not isinstance(value, str) or not value.strip() for value in values):
+            raise UiError("Runtime session reuse requires the complete authenticated AWS identity.")
+        return RuntimeSessionBinding(
+            caller_account=str(values[0]),
+            caller_arn=str(values[1]),
+            caller_user_id=str(values[2]),
+            authorization=self.target.settings.authorization_context(),
+            campaign_id=self.review.campaign_id,
+            review_sha256=self.review.sha256,
+            model_key=self.target.model_key,
+            runtime_arn=self.release.runtime_arn,
+            runtime_version=self.release.runtime_version,
+            artifact_sha256=self.review.artifact_sha256,
+            artifact_version_id=self.releases.artifact_version_id,
+            configuration_sha256=self.target.configuration_sha256,
+        )
+
+    def _remote(
+        self,
+        session: Any,
+        request: AskRequest,
+        emit: Callable[[dict[str, object]], None],
+        record: Callable[[dict[str, object]], None],
+        context: dict[str, object],
+        binding: RuntimeSessionBinding | None,
+    ) -> UiResult:
+        context["phase"] = "Runtime client setup"
+        client = session.client("bedrock-agentcore", config=INVOKE_CONFIG)
+        lease = (
+            self.runtime_sessions.lease(binding, minimum_remaining_seconds=300)
+            if self.runtime_sessions is not None and binding is not None
+            else nullcontext(RuntimeSessionChoice(str(uuid4()), "", False, 0.0))
+        )
+        with lease as choice:
+            session_id = choice.session_id
+            evidence = choice.diagnostic() if binding is not None else None
+            context.update(runtime_session_id=session_id, runtime_arn=self.release.runtime_arn)
+            record(
+                {
+                    "event": "reserved",
+                    "operation": "InvokeAgentRuntime",
+                    "number": 1,
+                    **({"runtime_session": evidence} if evidence is not None else {}),
+                }
+            )
+            try:
+                context["phase"] = "Runtime invocation / first response"
+                response = client.invoke_agent_runtime(
+                    agentRuntimeArn=self.release.runtime_arn,
+                    qualifier="DEFAULT",
+                    runtimeSessionId=session_id,
+                    contentType="application/json",
+                    accept="text/event-stream",
+                    payload=AgentRequest(question=request.question).model_dump_json().encode(),
+                )
+                body = response["response"]
+                context["phase"] = "Runtime response stream"
+                metadata = response.get("ResponseMetadata", {})
+                if isinstance(metadata, dict) and isinstance(metadata.get("RequestId"), str):
+                    context["aws_request_id"] = metadata["RequestId"]
+                content_type = response.get("contentType")
+                reported = response.get("runtimeSessionId")
+                if (
+                    response.get("statusCode", 200) != 200
+                    or not isinstance(content_type, str)
+                    or content_type.split(";", 1)[0] != "text/event-stream"
+                    or ("runtimeSessionId" in response and reported != session_id)
+                ):
+                    try:
+                        body.close()
+                    except Exception:
+                        pass
+                    raise UiError("Runtime did not return the reviewed stream protocol or session.")
+                result = read_runtime_stream(body, self.target, emit)
+                if evidence is not None:
+                    evidence["session_id_confirmed"] = reported == session_id
+                    result = result.model_copy(
+                        update={"metadata": [*result.metadata, {"runtime_session": evidence}]}
+                    )
+            except BaseException as exc:
+                aws_errors: list[dict[str, object]] = []
+                report_aws_failure(
+                    exc, operation="InvokeAgentRuntime", number=1, diagnostic=aws_errors.append
+                )
+                aws_error = aws_errors[0].get("aws_error", {}) if aws_errors else {}
+                record(
+                    {
+                        "event": "failed",
+                        "operation": "InvokeAgentRuntime",
+                        "number": 1,
+                        "error_type": type(exc).__name__,
+                        **(
+                            {"error_code": aws_error["Code"]}
+                            if isinstance(aws_error, dict) and "Code" in aws_error
+                            else {}
+                        ),
+                    }
+                )
+                raise
+            record(
+                {
+                    "event": "returned",
+                    "operation": "InvokeAgentRuntime",
+                    "number": 1,
+                    **({"runtime_session": evidence} if evidence is not None else {}),
+                }
+            )
             return result
 
     def _local(

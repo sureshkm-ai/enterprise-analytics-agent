@@ -1,0 +1,14 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AdditionalModelsReadOnlyReviewedStreamingCode",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:GetObjectVersion"
+      ],
+      "Resource": "arn:aws:s3:::enterprise-analytics-dev-453711491609-us-west-2-agent-code/releases/e7709ae5cb7f16fda858518e70a0597584f934e096f20aac8d3faca54f0e9b44/agent.zip"
+    }
+  ]
+}

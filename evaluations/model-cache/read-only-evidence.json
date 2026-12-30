@@ -1,0 +1,90 @@
+{
+  "schema_version": "model-cache-read-only-evidence-v1",
+  "profile": "analytics-dev",
+  "account": "453711491609",
+  "region": "us-west-2",
+  "evidence_directory": "artifacts/model-cache-deployment/20261230T011455Z",
+  "fresh_report": "artifacts/model-cache-deployment/20261230T011455Z/fresh-read-only-03/report.json",
+  "fresh_report_sha256": "46fa87bad70762e0aeb660185d0eef60da3b814af26ad12832189fa66cea2412",
+  "existing_targets": {
+    "nova-lite": {
+      "model_key": "nova-lite",
+      "runtime_version": "4",
+      "template_sha256": "43211fefe205a3ba6d9ed3d1c56c0e9c8b6d3c85e9f02bc639a5fc1116d61527",
+      "observed_at": "2026-12-30T01:31:35.824339+00:00"
+    },
+    "claude-sonnet-5-5": {
+      "model_key": "claude-sonnet-5-5",
+      "runtime_version": "4",
+      "template_sha256": "c30db62bf3df1c0feab7c9f389a0c18f364614184bffb2e982b40ba8dcc51dcf",
+      "observed_at": "2026-12-30T01:31:37.429998+00:00"
+    },
+    "claude-opus-5-5": {
+      "model_key": "claude-opus-5-5",
+      "runtime_version": "4",
+      "template_sha256": "89a003119da11686c3291f73925f889a531752a8f61e0048b83066e9a7107c9e",
+      "observed_at": "2026-12-30T01:31:39.414902+00:00"
+    },
+    "gpt-6-astra": {
+      "model_key": "gpt-6-astra",
+      "runtime_version": "4",
+      "template_sha256": "cb56dd9e54291eeb5a694f2e2159525ee2fe1537bfb1c948b11dcf29316f84e6",
+      "observed_at": "2026-12-30T01:31:41.100339+00:00"
+    },
+    "gpt-6-1-sol": {
+      "model_key": "gpt-6-1-sol",
+      "runtime_version": "4",
+      "template_sha256": "4bec353cad55872df1279aadd92acf33be530d5c88739d07b04b2925f9c799ab",
+      "observed_at": "2026-12-30T01:31:43.405391+00:00"
+    },
+    "gemma-4-31b": {
+      "model_key": "gemma-4-31b",
+      "runtime_version": "4",
+      "template_sha256": "e90a817e40f5b69077ceaa84222f83b815a2a4bd451a124455d06af83208f2a7",
+      "observed_at": "2026-12-30T01:31:45.573717+00:00"
+    },
+    "llama-4-maverick": {
+      "model_key": "llama-4-maverick",
+      "runtime_version": "4",
+      "template_sha256": "4c863184fce51ab2963b5dd2b87e266fe3885fcea3f9235ea7365afdd8618e59",
+      "observed_at": "2026-12-30T01:31:47.671365+00:00"
+    },
+    "deepseek-v3-2": {
+      "model_key": "deepseek-v3-2",
+      "runtime_version": "4",
+      "template_sha256": "c83fdc139369b259b8b8ee885f4faa65459a346b69fa7a2cc2a65c54631fd719",
+      "observed_at": "2026-12-30T01:31:49.768937+00:00"
+    },
+    "qwen3-235b": {
+      "model_key": "qwen3-235b",
+      "runtime_version": "4",
+      "template_sha256": "a997b037006cc982bf879789df79d5da17b0c2ebfbf6e7628800d4e0bacb995b",
+      "observed_at": "2026-12-30T01:31:51.581607+00:00"
+    },
+    "mistral-large-3": {
+      "model_key": "mistral-large-3",
+      "runtime_version": "4",
+      "template_sha256": "5902e8e054535ea7ced16a13fc586f312f5e94e80c6d7deee5dc27c51bae074d",
+      "observed_at": "2026-12-30T01:31:53.364901+00:00"
+    }
+  },
+  "new_stacks_absent": [
+    "claude-sonnet-4-6",
+    "claude-opus-4-6",
+    "gemma-3-12b",
+    "nemotron-3-super",
+    "qwen3-vl-235b",
+    "kimi-k3"
+  ],
+  "canonical_manifest_sha256": "99e9115edc990decf5b15e5de1ad693772e3bd03ec6767b880ebbdd4135b8797",
+  "legacy_checkpoint_file": "artifacts/model-cache-deployment/20261230T011455Z/legacy-v15-fresh-proof.json",
+  "query_source_proof_file": "artifacts/model-cache-deployment/20261230T011455Z/query-source-workgroup-proof.json",
+  "scan_cutoff_bytes": 10485760,
+  "mutations": 0,
+  "athena_queries": 0,
+  "runtime_invocations": 0,
+  "model_invocations": 0,
+  "future_workload_effective_access_verified": false,
+  "administrator_trust_baseline_source": "artifacts/bedrock-streaming/operations/20261112T200119Z/query-trust-after.user-supplied.json",
+  "administrator_trust_baseline_observation": "historical user-supplied administrator readback; requires fresh administrator report"
+}

@@ -1,6 +1,144 @@
 # Progress
 
-## Current task — validated metric cache integrated and verified offline (December 29, 2026)
+## Current task — model/cache deployment preparation (December 29–30, 2026)
+
+Branch **feat/model-cache-deployment** starts from current main
+**ac817951ff0d19e008753dbe189d42b573c03a09**. Fetch/history and GitHub confirm
+PR #14 merged into the model branch at **a3eaf06bcff533793f46f96404935efd5d265f83**
+on December 29 at 22:38:35Z; PR #13 then merged into main at 22:46:56Z.
+[Main CI 52630509520](https://github.com/sureshkm-ai/enterprise-analytics-agent/actions/runs/52630509520)
+passed for that exact merge. No later main commit was present at inspection.
+Earlier cache/model PR dependencies are resolved; historical entries below retain
+what was known at their original checkpoints.
+
+Authorized scope is implementation/offline verification/GitHub preparation plus
+read-only AWS inspection using **analytics-dev / 453711491609 / us-west-2**.
+Deployment, uploads, IAM changes and billable calls remain paused pending one
+concrete approval after preparation. All November campaigns remain expired.
+See [the deployment proposal](model-cache-deployment.md).
+
+Implemented optional cache settings through deployment/CDK/review/release/exact
+live verification, preserving omitted historical hashes; enabled/300s/128 is the
+proposal. Added bounded server-owned session reuse with fresh STS/scope/campaign/
+model/release binding, no conversation history and no browser session-ID input.
+Runtime idle/lifetime 600/1800 and app reuse 540/1740 permit real 300s TTL proof.
+Cache-instance and expired-entry diagnostics distinguish restart from expiration.
+Fixed-case durable validation claims bind all 38 ordinary slots to independent
+expected requests/results and browser evidence; they are not a manual allowance.
+The mixed controller handles six creations/four updates with exact template/
+parameter and Runtime proofs, owned-process supervision and original restoration.
+Administrator collection/validation compares effective coverage and preserves
+existing trust without inferring missing grants from denied developer inspection.
+
+Fresh read-only evidence: **artifacts/model-cache-deployment/20261230T011455Z/**,
+complete **fresh-read-only-03/report.json**, zero failures. Initial expired SSO and
+two partial local-inspection failures remain historical; after the owner's login,
+STS confirmed the existing developer principal. All ten old streaming targets
+matched exact READY v4 bindings, six new stacks and matching Runtimes were absent,
+and legacy-v15 proof passed. Canonical S3/Glue retail-v1 publication is unchanged.
+The real assumed-query-role wrapper verified source identity and Athena
+**GetWorkGroup** confirmed **10,485,760 bytes** scan cutoff; no Athena SQL ran.
+All ten developer model-availability checks passed; four ACTIVE profiles retain
+exact west2/east1/east2 US routing. These are prerequisites, not workload inference
+or live model/cache acceptance. Developer IAM inspection was not repeated.
+
+Actual verification in enterprise-analytics Python **3.12.16** / Poetry **2.3.1**:
+
+- Baseline `poetry check --lock` passed; baseline `poetry run pytest`: **2,315 passed,
+  85 deselected, zero selected skips**, 85.30s.
+- Final integrated `poetry run pytest`: **2,570 passed, 85 deselected, zero selected
+  skips**, 86.52s, log `/private/tmp/model-cache-deployment-final.log`. The first
+  integrated run exposed 7 checkpoint-fixture errors and 17 stricter-pin fixture
+  setup errors; all were corrected without dropping operation coverage. The final
+  suite includes separate coverage-inventory assertions for every read boundary.
+- `poetry check --lock`, `poetry run ruff check .`,
+  `poetry run ruff format --check .` (**246 files**),
+  `poetry run mypy src tests` (**192 source files**),
+  `node --check src/enterprise_analytics_agent/ui/assets/app.js` and
+  `git diff --check`: passed. Earlier lint/type failures in new fixtures were fixed.
+- Three CI-equivalent offline syntheses passed in separate `verification/`
+  directories under the task evidence path: data layer, AgentCore foundation and
+  historical streaming replacement. **10/10 historical template hashes** matched.
+- Documentation checks passed: 9 changed/new Markdown files, **182 local links**,
+  **31 shell blocks**, balanced fences and shell syntax. All **2,542 pre-existing
+  artifact/evaluation files** matched the initial SHA-256 inventory. New evidence
+  and proposed validation files are separate; historical bytes remain unchanged.
+
+Source checkpoint **4b46da9eab6f22d5435bd16e32f2aaf52be91407** is pushed and
+passed [push CI 52660700885](https://github.com/sureshkm-ai/enterprise-analytics-agent/actions/runs/52660700885):
+**2,570 passed, 85 deselected**, 128.77s, plus lint/format/types/three syntheses.
+Only after that success, two fresh offline ARM64 builds matched exactly:
+**e7709ae5cb7f16fda858518e70a0597584f934e096f20aac8d3faca54f0e9b44**,
+**39,351,163 bytes**, under task `candidate/` and `reproducibility/`. No older ZIP
+was reused. All ten proposed targets synthesized; all four restoration templates
+exactly reproduce the captured originals. Separate execution assemblies remove
+only an unreferenced CDK feature-report manifest entry; raw syntheses/templates/
+assets are retained unchanged, with normalization proof. The first unapproved
+freeze failure is retained under `freeze-failed-01/`.
+
+The final read-only operator preflight caught a narrow validation issue: Nova's
+availability response identifies `amazon.nova-lite-v1` when queried for
+`amazon.nova-lite-v1:0`; its ACTIVE profile still binds all three exact `:0` model
+ARNs. This is a local identity-comparison error, not an AWS denial or evidence of
+missing permissions. Retained `final-read-only-preflight/` diagnostics and the
+original availability response establish the behavior. The operator now accepts
+only this proven Nova :0 alias while requiring exact profile/versioned destinations;
+wrong models/versions still fail. Each bounded redacted raw response is retained
+before validation. Auditing all ten retained responses also established the exact
+versionless alias for `qwen.qwen3-235b-a22b-2507-v1:0`; the other eight IDs match
+exactly. The finite two-entry alias table preserves both versioned inference IDs
+and role ARNs, with no general version stripping. Seventeen realistic regressions
+cover both aliases, wrong versions/models and diagnostic preservation. Final
+current `poetry run pytest`: **2,587 passed, 85 deselected, zero selected skips**,
+86.26s (`/private/tmp/model-cache-deployment-final-verified.log`). The preceding
+Nova-only run was 2,580 passed in 86.40s. Lockfile, Ruff, format (**246 files**),
+mypy (**192 files**) and diff checks passed.
+The agent source/ZIP and CDK code are unchanged. Operator commit
+**5cc57238682833825547384cdb774e2c9dc258e2** is pushed and passed
+[push CI 52664063844](https://github.com/sureshkm-ai/enterprise-analytics-agent/actions/runs/52664063844).
+The earlier unapproved plan/release/audit remain under `freeze-failed-02/`.
+After this CI success, final offline freeze/typed validation passed with **98
+critical execution pins** and a separate **2,884-file** audit; all **2,542**
+pre-existing artifact/evaluation files remain unchanged. The first local refreeze
+attempt lacked the JSII temporary-cache override and failed on sandbox cache access;
+rerunning with the documented override passed. No artifact bytes were rebuilt or
+changed for the operator-only correction.
+
+Final review **04c048a7946c2944564b85b01525859b4d0f7c076a3d7805290785c5933123ef**;
+preparation **0544b71945e932fa1b3257256ff977490b2d821b9cec666fe63287cea31932fa**.
+Campaign **bedrock-stream-model-cache-20261230-01**, expiry **2027-01-04T23:59Z**,
+**0/40 used**, 38 fixed ordinary cases, protected cleanup 1, unavailable reserve 1.
+No ledger/claim is created by verification. The exact frozen proposal passed fresh
+read-only operator preflight at **2026-12-30T02:42:22.590769+00:00**: ten selected target/model
+checks and source identity passed. The explicit **administrator_ready=false**
+records the missing current administrator report; mutation remains blocked.
+See [final preflight index](../evaluations/model-cache/preflight.read-only.json).
+The earlier corrected-operator diagnostic draft also passed; final evidence uses
+the actual frozen plan, not the draft. A separate fresh STS/GetWorkGroup check at
+**2026-12-30T02:44:29.582556+00:00** verified ENABLED/enforced output,
+SSE_S3/expected owner and the unchanged **10,485,760-byte** cutoff, with no SQL.
+These reads establish no new live acceptance. Final metadata documentation checks
+passed: **9 Markdown files, 192 local links, 38 shell blocks** with balanced fences/
+`bash -n`, **15 JSON files** parsed, and `git diff --check`. All 2,542 historical
+files were checked again unchanged; no new question ledger or deployment claim
+exists. The final metadata commit/PR CI will be reported in the handoff, separately
+from the source/operator CI recorded above.
+
+No new campaign ledger/claim, upload, resource mutation, Athena query or model/
+Runtime invocation has run. Source and operator/preparation CI are separate from
+the merged main CI above. Administrator evidence and explicit execution approval
+remain required; inspection denial is not a reason to add duplicate grants.
+
+**Exact next task:** review and approve [the completed deployment/admin/live proposal](model-cache-deployment.md)
+with its exact final review/preparation hashes, or leave execution stopped. Obtain
+current administrator evidence for the narrowly scoped additions/preserved trust;
+apply only proven missing capabilities and preserve existing grants. After exact
+approval and fresh preflight, execute once, judge the real browser cases and follow
+mandatory failure restoration. Keep the follow-up PR unmerged. M1–M5 remain complete for the agreed development
+proof of concept; new model/cache live acceptance and production readiness remain
+unverified.
+
+## Historical cache implementation — integrated and verified offline (December 29, 2026)
 
 Delivery branch: **feat/validated-metric-cache**. Fetched origin and inspected clean
 local/remote heads: cache **ba52c47b8e80cf57dc7820892017383d8c41f459**, model branch
@@ -3411,14 +3549,26 @@ Historical milestone 2 branch creation was initially denied by the sandbox's rea
 
 Milestone 2 introduced no AWS credentials, calls, deployment, Athena adapter, or Bedrock/AgentCore integration. Milestone 2 used an application-controlled in-memory snapshot; there is no production policy service, FX, as-of history, streaming, or complete financial/cumulative physical-return ledger. Over-refunds can produce negative net revenue/AOV. Present optional return files are validated even when another metric is queried.
 
-## Exact next task
+## Historical client-repair next task — November 15 allowance now expired
 
-The repaired workbench is running at **http://127.0.0.1:8501/?mode=live** with
-Nova Lite, DeepSeek V3.2, Qwen3 235B and Mistral Large 3 enabled in both modes.
-Refresh an older page. The recorded counter remains **24/40**, leaving **14 ordinary
-questions** until November 15, 2026, 5:59 p.m. CST. New submissions are manual,
-separate paid attempts; nothing was retried. Keep unknown/correctness failures and
+At that repair checkpoint the workbench ran at **http://127.0.0.1:8501/?mode=live**
+with Nova Lite, DeepSeek V3.2, Qwen3 235B and Mistral Large 3 enabled in both modes.
+The recorded counter was **24/40**, leaving **14 ordinary questions** until
+November 15, 2026, 5:59 p.m. CST. Those questions were manual, separate paid
+attempts; nothing was retried. Keep unknown/correctness failures and
 all six failed-acceptance models paused. Preserve the original deployment, budget,
 protected cleanup/reserve, ledgers and evidence. The precise word-stream fallback
 causes for attempts 21/22 and the remote outcome of timed-out attempt24 remain
 unestablished; no demonstration invocation is authorized by this diagnostic task.
+
+
+## Exact next task — current deployment follow-up
+
+Preparation is complete and verified offline/read-only. Obtain the owner's one exact
+execution approval and a passing current administrator report described in
+[the deployment proposal](model-cache-deployment.md). Then run its single approved
+mixed deployment and 38 fixed UI evaluations, retaining the protected cleanup slot
+and unavailable reserve. No expired campaign is reopened and no ordinary manual
+question allowance is implied. Until then keep deployments, uploads, IAM changes,
+Athena queries and model/Runtime invocations paused. Preserve all completed
+milestones, historical artifacts/goldens/ledgers/claims and current AWS resources.

@@ -14,7 +14,7 @@ result metadata/types are rejected before storage.
 | --- | --- | --- |
 | Offline playground | `--metric-cache --metric-cache-ttl 300 --metric-cache-capacity 128` | One cache in the Workbench process; generated samples and deterministic planner, no AWS. |
 | Local Bedrock + DuckDB | Same flags with a separately approved shared/streaming release | Process cache reaches `StreamingQuestions._local` and `SharedQuestions` → `LocalBedrockQuestions`, surviving per-question adapters. Source/publication and allowance gates still run. |
-| AWS AgentCore + Athena | Trusted Runtime environment `ANALYTICS_METRIC_CACHE='{"enabled":true,"ttl_seconds":60,"capacity":256}'` | One cache per Runtime process across per-invocation factories. Local UI flags cannot change this independent setting. Returned diagnostics establish actual reuse. |
+| AWS AgentCore + Athena | Optional reviewed deployment configuration `metric_cache`, emitted as `ANALYTICS_METRIC_CACHE` | One cache per Runtime process/session across per-invocation factories. Local UI flags cannot change this independent setting. Exact live verification rejects drift. |
 
 Defaults are disabled, TTL 60 seconds, capacity 256 entries. TTL must be positive
 and finite; capacity is an integer from 1 to 10,000. Monotonic TTL starts after
@@ -22,12 +22,23 @@ successful execution; overflow evicts least recently used entries. Changing Runt
 cache settings replaces its cache; disabling drops entries. Restarts and separate
 workers do not share entries. Capacity bounds entries, not total response bytes.
 
-Verification is offline. No deployed environment, IAM, archive, review or source
-binding is changed. The model implementation in
-[PR #13](https://github.com/sureshkm-ai/enterprise-analytics-agent/pull/13) is retained,
-including model-specific transports and acceptance gates. November allowances
-are expired. Live modes need a new approved release and allowance; the commands
-below enable only the offline playground.
+The implementation is merged through PRs #13/#14; its verification is offline.
+The [new deployment proposal](model-cache-deployment.md) prepares enabled caching
+with TTL 300 seconds and capacity 128, preserving model transports and acceptance
+gates. No deployed setting has been changed by preparation. Omitted cache settings
+preserve historical defaults and hashes. November allowances are expired. Live
+modes need the new approved release and allowance; the commands below enable only
+the offline playground.
+
+AWS uses isolated Runtime sessions, so fresh-session-per-question behavior cannot
+prove later cache reuse. The opt-in workbench affinity map binds freshly verified
+caller/account/UserId, authorization, campaign, model and actual artifact/version/
+configuration to a server-owned session. It has bounded capacity, idle/lifetime
+rotation and exclusive active leases; questions retain no conversation history.
+The proposed Runtime idle/lifetime are 600/1,800 seconds and app reuse bounds are
+540/1,740 seconds. Changed bindings and execution failures retire mappings.
+Browser payloads cannot supply a session ID. This application association does
+not claim AWS V2 user pinning. See the official [session documentation](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html).
 
 ## Keys, authorization and source invalidation
 
@@ -66,6 +77,10 @@ age, source version and original query provenance. Hits add no invented new quer
 to `diagnostics.athena`. Original query IDs, scanned bytes and timings stay in the
 cache record's `source_provenance`; do not count them as current scans. The UI shows
 a concise indicator and full Execution evidence, without changing numeric text.
+An internal `cache_instance_id` identifies the actual constructed cache, and
+`miss_reason=expired` distinguishes an expired existing entry from a cold process.
+Live reuse/TTL acceptance requires the same instance and confirmed hashed Runtime
+session identity; a new process reporting a miss does not prove TTL expiration.
 
 Only typed, metadata-validated responses are serialized, then revalidated on read.
 Mutating returned rows/dimensions/provenance cannot alter stored entries. Exact

@@ -51,6 +51,11 @@ def main() -> int:
         "--streaming-approval", type=Path, help="Explicit approval record for that scope"
     )
     parser.add_argument(
+        "--streaming-validation-plan",
+        type=Path,
+        help="Exact review-bound validation cases; grants no ordinary manual questions",
+    )
+    parser.add_argument(
         "--streaming-operator-repair",
         type=Path,
         help="Exact client-only repair binding; preserves the deployed archive and existing budget",
@@ -72,6 +77,8 @@ def main() -> int:
     streaming = any((args.streaming_review, args.streaming_releases, args.streaming_approval))
     if args.streaming_operator_repair and not streaming:
         parser.error("--streaming-operator-repair requires the existing streaming configuration")
+    if args.streaming_validation_plan and not streaming:
+        parser.error("--streaming-validation-plan requires a new streaming configuration")
     accepted_runtime = any((args.accepted_runtime_review, args.accepted_runtime_approval))
     if args.model_testing and not streaming:
         parser.error("--model-testing requires the streaming review, releases and approval")
@@ -160,6 +167,31 @@ def main() -> int:
                     else None
                 )
                 choices = []
+                from enterprise_analytics_agent.ui.runtime_sessions import RuntimeSessionManager
+                from enterprise_analytics_agent.ui.validation_campaign import ValidationCampaign
+
+                if bool(stream_review.validation_plan_sha256) != bool(
+                    args.streaming_validation_plan
+                ):
+                    raise UiError("The new review requires its exact validation plan, or no plan")
+                validation_campaign = (
+                    ValidationCampaign(
+                        root,
+                        campaign_id=stream_review.campaign_id,
+                        review_sha256=stream_review.sha256,
+                        plan_path=args.streaming_validation_plan,
+                        plan_sha256=stream_review.validation_plan_sha256,
+                        ordinary_limit=stream_review.ordinary_limit,
+                    )
+                    if stream_review.validation_plan_sha256 is not None
+                    else None
+                )
+
+                runtime_sessions = (
+                    RuntimeSessionManager(stream_review.runtime_session_reuse)
+                    if stream_review.runtime_session_reuse is not None
+                    else None
+                )
                 for target in stream_review.targets:
                     backend = StreamingQuestions(
                         root,
@@ -171,6 +203,8 @@ def main() -> int:
                         model_testing=args.model_testing,
                         operator_repair=operator_repair,
                         metric_cache=metric_cache,
+                        runtime_sessions=runtime_sessions,
+                        validation_campaign=validation_campaign,
                     )
                     model = get_model(target.model_key)
                     choices.append(

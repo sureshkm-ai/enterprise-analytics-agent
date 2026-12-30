@@ -1,9 +1,28 @@
 # Analytics Workbench
 
+## Current model/cache deployment preparation
+
+The model expansion and cache merged through PRs #13/#14 into main
+`ac817951ff0d19e008753dbe189d42b573c03a09`. Follow
+[the deployment proposal](model-cache-deployment.md) for the new release, reviewed
+AWS cache environment, bounded Runtime session reuse and exact startup bindings.
+Preparation makes no deployment or billable call and does not activate the new
+models. The new 40-attempt proposal contains 38 fixed validation cases, protected
+cleanup 1 and an unavailable reserve 1; it authorizes no arbitrary manual questions.
+Execution remains paused until the exact proposal is approved and prerequisites
+pass. All November allowances and their launch examples below are historical.
+
 The [validated metric cache](metric-result-cache.md) is off by default. To demonstrate
-miss → hit without AWS, run `poetry run python -m enterprise_analytics_agent.ui
---port 8511 --metric-cache --metric-cache-ttl 300 --metric-cache-capacity 128` as
-one command, then repeat a metric question in Offline playground. The same flags
+miss → hit without AWS, run this from the repository root, then repeat a metric
+question in Offline playground:
+
+```sh
+conda activate enterprise-analytics
+poetry run python -m enterprise_analytics_agent.ui --port 8511 \
+  --metric-cache --metric-cache-ttl 300 --metric-cache-capacity 128
+```
+
+The same flags
 also configure a process-lifetime cache for separately approved Local Bedrock
 execution in both shared and streaming runners. AWS caching uses the deployed
 `ANALYTICS_METRIC_CACHE` environment independently; a local flag cannot enable it.
@@ -32,11 +51,13 @@ The catalog, v2 contracts, question guard and semantic tools remain shared.
 
 ## Historical workbench acceptance: four streaming models
 
-Open **http://127.0.0.1:8501/?mode=live**. The current server exposes **Amazon Nova
-Lite, DeepSeek V3.2, Qwen3 235B and Mistral Large 3** in both **Local agent** and
-**AWS AgentCore** modes. Select a model, enter a question and submit it. The input
-clears immediately, and real provider words stream into a readable answer while
-exact semantic values remain available in the result details/download.
+At the November 13 checkpoint, the server at
+**http://127.0.0.1:8501/?mode=live** exposed **Amazon Nova Lite, DeepSeek V3.2,
+Qwen3 235B and Mistral Large 3** in both **Local agent** and **AWS AgentCore** modes.
+Actual browser checks selected models, submitted questions, observed immediate
+composer clearing and readable provider words, and retained exact semantic values
+in the result details/download. These observations are historical acceptance,
+not current execution permission or fresh Runtime readiness.
 
 The approved execution reached **partial model acceptance**: the 15 AWS cases
 produced **9 passes and 6 failures**, with both required cases passing for each of

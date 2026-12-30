@@ -25,9 +25,13 @@ passed for the merge. The new branch is `feat/model-cache-deployment`.
    operation-created stacks, followed by the protected legacy smoke. Record actual
    source/release/cache/query/accounting and browser evidence; leave the PR unmerged.
 
-**Exact next task:** finish verified preparation and the approval-ready release.
-No deployment, upload, IAM change, Athena query or billable question has run in
-this follow-up. Historical November budgets remain expired.
+**Exact next task:** obtain the owner's exact execution approval and current
+administrator evidence for [the frozen proposal](model-cache-deployment.md).
+Preparation passed 2,587 offline tests, quality checks, separate syntheses and
+fresh read-only preflight; source/operator CI passed. The new 40-attempt campaign
+is unused, expiring January 4, 2027 at 23:59 UTC. No deployment, upload, IAM change,
+Athena query or billable question has run in this follow-up. Historical November
+budgets remain expired.
 
 ## Historical completed follow-up: validated metric-result cache
 

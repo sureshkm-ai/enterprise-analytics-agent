@@ -1,0 +1,27 @@
+{
+  "status": "offline-proposal",
+  "review_sha256": "04c048a7946c2944564b85b01525859b4d0f7c076a3d7805290785c5933123ef",
+  "validation_plan_sha256": "1704ad39884be68dc3d2903c97408e9e2c8f3131d1140d4d4f1dbd1ef0521a13",
+  "new_models": [
+    "claude-sonnet-4-6",
+    "claude-opus-4-6",
+    "gemma-3-12b",
+    "nemotron-3-super",
+    "qwen3-vl-235b",
+    "kimi-k3"
+  ],
+  "existing_models": [
+    "deepseek-v3-2",
+    "nova-lite",
+    "qwen3-235b",
+    "mistral-large-3"
+  ],
+  "required_before_activation": [
+    "Fresh original-checkout runtime/template/policy/publication evidence",
+    "Confirm US inference-profile destination model ARNs",
+    "Review additive IAM and query-role trust; preserve existing grants",
+    "Explicit deployment and fresh 40-attempt approval with the proposed expiry",
+    "Bind actual upload VersionId and exact Runtime/DEFAULT releases",
+    "Run independent Q18/all-five acceptance; enable only passing models"
+  ]
+}

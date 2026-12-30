@@ -1,0 +1,46 @@
+{
+  "schema_version": "model-cache-final-read-only-preflight-v1",
+  "profile": "analytics-dev",
+  "account": "453711491609",
+  "region": "us-west-2",
+  "observed_at": "2026-12-30T02:42:22.590769+00:00",
+  "preparation_sha256": "0544b71945e932fa1b3257256ff977490b2d821b9cec666fe63287cea31932fa",
+  "review_sha256": "04c048a7946c2944564b85b01525859b4d0f7c076a3d7805290785c5933123ef",
+  "report_path": "artifacts/model-cache-deployment/20261230T011455Z/approved-proposal-read-only-preflight/preflight.json",
+  "report_sha256": "dfeb9eaa9ec5f7ebff036f6939d8bb3371d6dd4a151bf501374bbc2f42c74a13",
+  "command_scope": "read-only preparation; directory name does not imply execution approval",
+  "read_only_checks_passed": true,
+  "selected_targets_verified": 10,
+  "model_availability_and_routing_verified": 10,
+  "source_identity": {
+    "backend": "athena",
+    "source": "s3://enterprise-analytics-dev-453711491609-us-west-2-data",
+    "data_version": "retail-v1",
+    "fingerprint": "67bb375fe7de826cbef47d6ccba05c5da3c0e332ab709d6604aa6ed4d390ff8e"
+  },
+  "administrator_ready": false,
+  "administrator_validation": {
+    "passed": false,
+    "reasons": [
+      "Current administrator evidence is not available"
+    ],
+    "effective_workload_access_verified": false
+  },
+  "execution_approved": false,
+  "workload_inference_verified": false,
+  "aws_mutations": 0,
+  "athena_queries": 0,
+  "model_invocations": 0,
+  "runtime_invocations": 0,
+  "new_campaign_usage": 0,
+  "new_campaign_ledger_created": false,
+  "new_deployment_claim_created": false,
+  "workgroup_verification": {
+    "path": "artifacts/model-cache-deployment/20261230T011455Z/final-workgroup-read-only.json",
+    "sha256": "a68823cfb7da2fb65e1315134d35f3afcd7d3c1e5cea5d6b9d00521dc6879ca4",
+    "observed_at": "2026-12-30T02:44:29.582556+00:00",
+    "passed": true,
+    "scan_limit_bytes": 10485760,
+    "queries": 0
+  }
+}

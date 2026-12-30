@@ -1,0 +1,50 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AdditionalModelsTenStreamingRuntimeRoles",
+      "Effect": "Allow",
+      "Action": [
+        "iam:CreateRole",
+        "iam:DeleteRole",
+        "iam:GetRole",
+        "iam:TagRole",
+        "iam:UntagRole",
+        "iam:UpdateAssumeRolePolicy",
+        "iam:PutRolePolicy",
+        "iam:GetRolePolicy",
+        "iam:DeleteRolePolicy",
+        "iam:ListRolePolicies",
+        "iam:ListAttachedRolePolicies"
+      ],
+      "Resource": [
+        "arn:aws:iam::453711491609:role/enterprise-analytics-stream-claude-sonnet-4-6",
+        "arn:aws:iam::453711491609:role/enterprise-analytics-stream-claude-opus-4-6",
+        "arn:aws:iam::453711491609:role/enterprise-analytics-stream-gemma-3-12b",
+        "arn:aws:iam::453711491609:role/enterprise-analytics-stream-nemotron-3-super",
+        "arn:aws:iam::453711491609:role/enterprise-analytics-stream-qwen3-vl-235b",
+        "arn:aws:iam::453711491609:role/enterprise-analytics-stream-kimi-k3"
+      ]
+    },
+    {
+      "Sid": "AdditionalModelsPassOnlyTenStreamingRuntimeRoles",
+      "Effect": "Allow",
+      "Action": [
+        "iam:PassRole"
+      ],
+      "Resource": [
+        "arn:aws:iam::453711491609:role/enterprise-analytics-stream-claude-sonnet-4-6",
+        "arn:aws:iam::453711491609:role/enterprise-analytics-stream-claude-opus-4-6",
+        "arn:aws:iam::453711491609:role/enterprise-analytics-stream-gemma-3-12b",
+        "arn:aws:iam::453711491609:role/enterprise-analytics-stream-nemotron-3-super",
+        "arn:aws:iam::453711491609:role/enterprise-analytics-stream-qwen3-vl-235b",
+        "arn:aws:iam::453711491609:role/enterprise-analytics-stream-kimi-k3"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "iam:PassedToService": "bedrock-agentcore.amazonaws.com"
+        }
+      }
+    }
+  ]
+}

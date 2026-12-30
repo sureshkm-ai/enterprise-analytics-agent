@@ -6,7 +6,8 @@ This is the follow-up to merged PRs #13/#14, main
 [main CI](https://github.com/sureshkm-ai/enterprise-analytics-agent/actions/runs/52630509520)
 passed. The preparation branch is `feat/model-cache-deployment`. Source CI, the
 fresh reproducible archive, exact review/preparation hashes and deployable commands
-are frozen in the release-record section after preparation checks pass. Earlier
+are frozen in the release-record section below. Current preparation is verified;
+execution remains gated on administrator evidence and owner approval. Earlier
 model/cache ZIPs and November approvals do not authorize this release.
 
 ## Target and fresh evidence
@@ -200,8 +201,10 @@ questions can be billed. No new provisioned capacity is proposed.
 Agent/package source commit: **4b46da9eab6f22d5435bd16e32f2aaf52be91407**,
 verified by [push CI 52660700885](https://github.com/sureshkm-ai/enterprise-analytics-agent/actions/runs/52660700885)
 (**2,570 passed, 85 deselected**, plus all quality/synthesis checks). The separate
-operator-only availability corrections and their CI are recorded in progress; it
-changes no agent source, dependency, model configuration or archive byte.
+operator-only availability correction is commit
+**5cc57238682833825547384cdb774e2c9dc258e2**, verified by
+[push CI 52664063844](https://github.com/sureshkm-ai/enterprise-analytics-agent/actions/runs/52664063844).
+It changes no agent source, dependency, model configuration or archive byte.
 
 - Fresh ZIP: **e7709ae5cb7f16fda858518e70a0597584f934e096f20aac8d3faca54f0e9b44**,
   **39,351,163 bytes**, `artifacts/model-cache-deployment/20261230T011455Z/candidate/agent.zip`.
@@ -211,7 +214,8 @@ changes no agent source, dependency, model configuration or archive byte.
   [review.proposed.json](../evaluations/model-cache/review.proposed.json).
 - Final preparation and exact file pins:
   [deployment.proposed.json](../evaluations/model-cache/deployment.proposed.json),
-  with the canonical preparation SHA in
+  with canonical preparation SHA
+  **0544b71945e932fa1b3257256ff977490b2d821b9cec666fe63287cea31932fa** in
   [release.proposed.json](../evaluations/model-cache/release.proposed.json).
 - Campaign: **bedrock-stream-model-cache-20261230-01**, maximum **40**, expiry
   **2027-01-04T23:59:00Z**. Start only with at least **10 hours** remaining for
@@ -247,6 +251,7 @@ From the original checkout, the offline check creates no AWS clients or ledger:
 
 ```sh
 conda activate enterprise-analytics
+export JSII_RUNTIME_PACKAGE_CACHE_ROOT=/private/tmp/model-cache-deploy-jsii
 poetry run python -m infrastructure.agentcore.model_cache_live \
   --plan evaluations/model-cache/deployment.proposed.json verify-offline
 ```
@@ -260,9 +265,28 @@ poetry run python -m infrastructure.agentcore.model_cache_live \
   --output artifacts/model-cache-deployment/20261230T011455Z/preflight-before-execution
 ```
 
-Read-only completion can report `administrator_ready=false`; that does not establish
-deployment readiness. Mutation always repeats preflight and blocks until a passing,
+The final frozen proposal passed fresh read-only preflight at
+**2026-12-30T02:42:22.590769+00:00**; [the evidence index](../evaluations/model-cache/preflight.read-only.json)
+binds its exact preparation/review and raw report hashes. It verifies all ten selected
+model/target checks, unchanged publication and cache identity; no query or invocation
+ran. `administrator_ready=false` explicitly records the remaining prerequisite and
+does not establish deployment readiness. Mutation always repeats preflight and blocks until a passing,
 current administrator report and exact execution approval are both available.
+
+Before the approved execution also recheck the existing workgroup read-only:
+
+```sh
+aws athena get-work-group --profile analytics-dev --region us-west-2 \
+  --work-group enterprise-analytics-dev \
+  --query 'WorkGroup.{state:State,enforced:Configuration.EnforceWorkGroupConfiguration,scan_limit:Configuration.BytesScannedCutoffPerQuery,result:Configuration.ResultConfiguration}'
+```
+
+Require ENABLED, enforced settings, scan limit **10485760**, the existing
+`...-results/queries/` output, expected owner **453711491609** and **SSE_S3**.
+The final preparation check at **2026-12-30T02:44:29.582556+00:00** passed these exact
+settings, recorded in `final-workgroup-read-only.json`; **no SQL query ran**.
+Stop on drift rather than changing the workgroup.
+
 
 For the administrator, in an approved CloudShell checkout of this proposal, inspect
 and apply only proven missing additions from

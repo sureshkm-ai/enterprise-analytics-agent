@@ -93,19 +93,48 @@ current `poetry run pytest`: **2,587 passed, 85 deselected, zero selected skips*
 86.26s (`/private/tmp/model-cache-deployment-final-verified.log`). The preceding
 Nova-only run was 2,580 passed in 86.40s. Lockfile, Ruff, format (**246 files**),
 mypy (**192 files**) and diff checks passed.
-The agent source/ZIP and CDK code are unchanged. Corrected operator pins/CI and
-fresh read-only preflight are required before the final release freeze; the earlier
-unapproved plan/release/audit are preserved under `freeze-failed-02/`.
+The agent source/ZIP and CDK code are unchanged. Operator commit
+**5cc57238682833825547384cdb774e2c9dc258e2** is pushed and passed
+[push CI 52664063844](https://github.com/sureshkm-ai/enterprise-analytics-agent/actions/runs/52664063844).
+The earlier unapproved plan/release/audit remain under `freeze-failed-02/`.
+After this CI success, final offline freeze/typed validation passed with **98
+critical execution pins** and a separate **2,884-file** audit; all **2,542**
+pre-existing artifact/evaluation files remain unchanged. The first local refreeze
+attempt lacked the JSII temporary-cache override and failed on sandbox cache access;
+rerunning with the documented override passed. No artifact bytes were rebuilt or
+changed for the operator-only correction.
+
+Final review **04c048a7946c2944564b85b01525859b4d0f7c076a3d7805290785c5933123ef**;
+preparation **0544b71945e932fa1b3257256ff977490b2d821b9cec666fe63287cea31932fa**.
+Campaign **bedrock-stream-model-cache-20261230-01**, expiry **2027-01-04T23:59Z**,
+**0/40 used**, 38 fixed ordinary cases, protected cleanup 1, unavailable reserve 1.
+No ledger/claim is created by verification. The exact frozen proposal passed fresh
+read-only operator preflight at **2026-12-30T02:42:22.590769+00:00**: ten selected target/model
+checks and source identity passed. The explicit **administrator_ready=false**
+records the missing current administrator report; mutation remains blocked.
+See [final preflight index](../evaluations/model-cache/preflight.read-only.json).
+The earlier corrected-operator diagnostic draft also passed; final evidence uses
+the actual frozen plan, not the draft. A separate fresh STS/GetWorkGroup check at
+**2026-12-30T02:44:29.582556+00:00** verified ENABLED/enforced output,
+SSE_S3/expected owner and the unchanged **10,485,760-byte** cutoff, with no SQL.
+These reads establish no new live acceptance. Final metadata documentation checks
+passed: **9 Markdown files, 192 local links, 38 shell blocks** with balanced fences/
+`bash -n`, **15 JSON files** parsed, and `git diff --check`. All 2,542 historical
+files were checked again unchanged; no new question ledger or deployment claim
+exists. The final metadata commit/PR CI will be reported in the handoff, separately
+from the source/operator CI recorded above.
 
 No new campaign ledger/claim, upload, resource mutation, Athena query or model/
 Runtime invocation has run. Source and operator/preparation CI are separate from
 the merged main CI above. Administrator evidence and explicit execution approval
 remain required; inspection denial is not a reason to add duplicate grants.
 
-**Exact next task:** finish full offline verification and exact-commit source CI,
-freeze a fresh reproducible ARM64 archive/configuration/assemblies and restoration
-records, then present one consolidated deployment/admin/live allowance proposal.
-Keep the follow-up PR unmerged. M1–M5 remain complete for the agreed development
+**Exact next task:** review and approve [the completed deployment/admin/live proposal](model-cache-deployment.md)
+with its exact final review/preparation hashes, or leave execution stopped. Obtain
+current administrator evidence for the narrowly scoped additions/preserved trust;
+apply only proven missing capabilities and preserve existing grants. After exact
+approval and fresh preflight, execute once, judge the real browser cases and follow
+mandatory failure restoration. Keep the follow-up PR unmerged. M1–M5 remain complete for the agreed development
 proof of concept; new model/cache live acceptance and production readiness remain
 unverified.
 
@@ -3531,3 +3560,15 @@ all six failed-acceptance models paused. Preserve the original deployment, budge
 protected cleanup/reserve, ledgers and evidence. The precise word-stream fallback
 causes for attempts 21/22 and the remote outcome of timed-out attempt24 remain
 unestablished; no demonstration invocation is authorized by this diagnostic task.
+
+
+## Exact next task — current deployment follow-up
+
+Preparation is complete and verified offline/read-only. Obtain the owner's one exact
+execution approval and a passing current administrator report described in
+[the deployment proposal](model-cache-deployment.md). Then run its single approved
+mixed deployment and 38 fixed UI evaluations, retaining the protected cleanup slot
+and unavailable reserve. No expired campaign is reopened and no ordinary manual
+question allowance is implied. Until then keep deployments, uploads, IAM changes,
+Athena queries and model/Runtime invocations paused. Preserve all completed
+milestones, historical artifacts/goldens/ledgers/claims and current AWS resources.

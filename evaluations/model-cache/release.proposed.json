@@ -1,0 +1,1621 @@
+{
+  "schema_version": "model-cache-release-proposal-v1",
+  "status": "offline-ready-awaiting-administrator-evidence-and-execution-approval",
+  "observed_at": "2026-12-30T02:41:32.022038+00:00",
+  "source_commit": "4b46da9eab6f22d5435bd16e32f2aaf52be91407",
+  "source_ci": {
+    "conclusion": "success",
+    "databaseId": 52660700885,
+    "headSha": "4b46da9eab6f22d5435bd16e32f2aaf52be91407",
+    "status": "completed",
+    "url": "https://github.com/sureshkm-ai/enterprise-analytics-agent/actions/runs/52660700885"
+  },
+  "operator_commit": "5cc57238682833825547384cdb774e2c9dc258e2",
+  "operator_ci": {
+    "conclusion": "success",
+    "databaseId": 52664063844,
+    "headSha": "5cc57238682833825547384cdb774e2c9dc258e2",
+    "status": "completed",
+    "url": "https://github.com/sureshkm-ai/enterprise-analytics-agent/actions/runs/52664063844"
+  },
+  "review_path": "evaluations/model-cache/review.proposed.json",
+  "review_sha256": "04c048a7946c2944564b85b01525859b4d0f7c076a3d7805290785c5933123ef",
+  "preparation_path": "evaluations/model-cache/deployment.proposed.json",
+  "preparation_sha256": "0544b71945e932fa1b3257256ff977490b2d821b9cec666fe63287cea31932fa",
+  "plan_file_sha256": "2b571dd0ca8428e58ec9fe4dfaef4c1f26214f3d420a807767d7716c2472a486",
+  "candidate": {
+    "path": "artifacts/model-cache-deployment/20261230T011455Z/candidate/agent.zip",
+    "sha256": "e7709ae5cb7f16fda858518e70a0597584f934e096f20aac8d3faca54f0e9b44",
+    "bytes": 39351163,
+    "s3_key": "releases/e7709ae5cb7f16fda858518e70a0597584f934e096f20aac8d3faca54f0e9b44/agent.zip",
+    "s3_version_id": null,
+    "uploaded": false
+  },
+  "baseline_artifact": {
+    "path": "artifacts/bedrock-streaming/workbench-fix/candidate/agent.zip",
+    "sha256": "f2755c33d5bbbef44d834628b974c1c71b7313374c9e7835b4b7ce66238a2a6a",
+    "s3_key": "releases/f2755c33d5bbbef44d834628b974c1c71b7313374c9e7835b4b7ce66238a2a6a/agent.zip",
+    "s3_version_id": "xnQiGsnGRkgFV3ktJ2DfhUbOClx9gVEn"
+  },
+  "validation_plan_sha256": "1704ad39884be68dc3d2903c97408e9e2c8f3131d1140d4d4f1dbd1ef0521a13",
+  "campaign_id": "bedrock-stream-model-cache-20261230-01",
+  "expires_at": "2027-01-04T23:59:00+00:00",
+  "budget": {
+    "maximum_attempts": 40,
+    "ordinary_fixed_cases": 38,
+    "aws_acceptance": 20,
+    "local_browser_q18": 10,
+    "cache": 8,
+    "protected_cleanup": 1,
+    "unavailable_reserve": 1,
+    "consumed": 0
+  },
+  "changes": [
+    {
+      "model_key": "claude-sonnet-4-6",
+      "operation": "create",
+      "baseline_stack_id": null
+    },
+    {
+      "model_key": "claude-opus-4-6",
+      "operation": "create",
+      "baseline_stack_id": null
+    },
+    {
+      "model_key": "gemma-3-12b",
+      "operation": "create",
+      "baseline_stack_id": null
+    },
+    {
+      "model_key": "nemotron-3-super",
+      "operation": "create",
+      "baseline_stack_id": null
+    },
+    {
+      "model_key": "qwen3-vl-235b",
+      "operation": "create",
+      "baseline_stack_id": null
+    },
+    {
+      "model_key": "kimi-k3",
+      "operation": "create",
+      "baseline_stack_id": null
+    },
+    {
+      "model_key": "deepseek-v3-2",
+      "operation": "update",
+      "baseline_stack_id": "arn:aws:cloudformation:us-west-2:453711491609:stack/enterprise-analytics-stream-deepseek-v3-2/e3af8fd0-ded5-11f1-8f0c-02b52acd1095"
+    },
+    {
+      "model_key": "nova-lite",
+      "operation": "update",
+      "baseline_stack_id": "arn:aws:cloudformation:us-west-2:453711491609:stack/enterprise-analytics-stream-nova-lite/8b487290-ded4-11f1-b2cf-0ae4036e3efb"
+    },
+    {
+      "model_key": "qwen3-235b",
+      "operation": "update",
+      "baseline_stack_id": "arn:aws:cloudformation:us-west-2:453711491609:stack/enterprise-analytics-stream-qwen3-235b/14dbc1f0-ded6-11f1-a3b9-06ae8ffd08cb"
+    },
+    {
+      "model_key": "mistral-large-3",
+      "operation": "update",
+      "baseline_stack_id": "arn:aws:cloudformation:us-west-2:453711491609:stack/enterprise-analytics-stream-mistral-large-3/45f97520-ded6-11f1-ada7-0686589fd99d"
+    }
+  ],
+  "template_diff_proof": [
+    {
+      "model_key": "claude-sonnet-4-6",
+      "operation": "create",
+      "resource_counts": {
+        "AWS::IAM::Role": 1,
+        "AWS::IAM::Policy": 1,
+        "AWS::BedrockAgentCore::Runtime": 1,
+        "AWS::BedrockAgentCore::ResourcePolicy": 2
+      }
+    },
+    {
+      "model_key": "claude-opus-4-6",
+      "operation": "create",
+      "resource_counts": {
+        "AWS::IAM::Role": 1,
+        "AWS::IAM::Policy": 1,
+        "AWS::BedrockAgentCore::Runtime": 1,
+        "AWS::BedrockAgentCore::ResourcePolicy": 2
+      }
+    },
+    {
+      "model_key": "gemma-3-12b",
+      "operation": "create",
+      "resource_counts": {
+        "AWS::IAM::Role": 1,
+        "AWS::IAM::Policy": 1,
+        "AWS::BedrockAgentCore::Runtime": 1,
+        "AWS::BedrockAgentCore::ResourcePolicy": 2
+      }
+    },
+    {
+      "model_key": "nemotron-3-super",
+      "operation": "create",
+      "resource_counts": {
+        "AWS::IAM::Role": 1,
+        "AWS::IAM::Policy": 1,
+        "AWS::BedrockAgentCore::Runtime": 1,
+        "AWS::BedrockAgentCore::ResourcePolicy": 2
+      }
+    },
+    {
+      "model_key": "qwen3-vl-235b",
+      "operation": "create",
+      "resource_counts": {
+        "AWS::IAM::Role": 1,
+        "AWS::IAM::Policy": 1,
+        "AWS::BedrockAgentCore::Runtime": 1,
+        "AWS::BedrockAgentCore::ResourcePolicy": 2
+      }
+    },
+    {
+      "model_key": "kimi-k3",
+      "operation": "create",
+      "resource_counts": {
+        "AWS::IAM::Role": 1,
+        "AWS::IAM::Policy": 1,
+        "AWS::BedrockAgentCore::Runtime": 1,
+        "AWS::BedrockAgentCore::ResourcePolicy": 2
+      }
+    },
+    {
+      "model_key": "deepseek-v3-2",
+      "only_reviewed_changes": true,
+      "source_code_permissions_preserved": [
+        {
+          "statement": 1,
+          "preserved_reads": [
+            "arn:aws:s3:::enterprise-analytics-dev-453711491609-us-west-2-agent-code/releases/c136a3931e2af31d6453c54910ddc9e839ef03e69a6f2ddebb35b3eb7cfdc306/agent.zip",
+            "arn:aws:s3:::enterprise-analytics-dev-453711491609-us-west-2-agent-code/releases/f2755c33d5bbbef44d834628b974c1c71b7313374c9e7835b4b7ce66238a2a6a/agent.zip"
+          ],
+          "added_read": [
+            "arn:aws:s3:::enterprise-analytics-dev-453711491609-us-west-2-agent-code/releases/e7709ae5cb7f16fda858518e70a0597584f934e096f20aac8d3faca54f0e9b44/agent.zip"
+          ]
+        }
+      ],
+      "raw_changes": [
+        {
+          "path": [
+            "Outputs",
+            "ArtifactSHA256",
+            "Value"
+          ],
+          "before": "f2755c33d5bbbef44d834628b974c1c71b7313374c9e7835b4b7ce66238a2a6a",
+          "after": "e7709ae5cb7f16fda858518e70a0597584f934e096f20aac8d3faca54f0e9b44"
+        },
+        {
+          "path": [
+            "Resources",
+            "RuntimePermissionsA5C20CF1",
+            "Properties",
+            "PolicyDocument",
+            "Statement",
+            "1",
+            "Resource"
+          ],
+          "before": [
+            "arn:aws:s3:::enterprise-analytics-dev-453711491609-us-west-2-agent-code/releases/f2755c33d5bbbef44d834628b974c1c71b7313374c9e7835b4b7ce66238a2a6a/agent.zip",
+            "arn:aws:s3:::enterprise-analytics-dev-453711491609-us-west-2-agent-code/releases/c136a3931e2af31d6453c54910ddc9e839ef03e69a6f2ddebb35b3eb7cfdc306/agent.zip"
+          ],
+          "after": [
+            "arn:aws:s3:::enterprise-analytics-dev-453711491609-us-west-2-agent-code/releases/e7709ae5cb7f16fda858518e70a0597584f934e096f20aac8d3faca54f0e9b44/agent.zip",
+            "arn:aws:s3:::enterprise-analytics-dev-453711491609-us-west-2-agent-code/releases/f2755c33d5bbbef44d834628b974c1c71b7313374c9e7835b4b7ce66238a2a6a/agent.zip",
+            "arn:aws:s3:::enterprise-analytics-dev-453711491609-us-west-2-agent-code/releases/c136a3931e2af31d6453c54910ddc9e839ef03e69a6f2ddebb35b3eb7cfdc306/agent.zip"
+          ]
+        },
+        {
+          "path": [
+            "Resources",
+            "StreamingRuntime",
+            "Properties",
+            "AgentRuntimeArtifact",
+            "CodeConfiguration",
+            "Code",
+            "S3",
+            "Prefix"
+          ],
+          "before": "releases/f2755c33d5bbbef44d834628b974c1c71b7313374c9e7835b4b7ce66238a2a6a/agent.zip",
+          "after": "releases/e7709ae5cb7f16fda858518e70a0597584f934e096f20aac8d3faca54f0e9b44/agent.zip"
+        },
+        {
+          "path": [
+            "Resources",
+            "StreamingRuntime",
+            "Properties",
+            "EnvironmentVariables",
+            "ANALYTICS_METRIC_CACHE"
+          ],
+          "before": null,
+          "after": "{\"enabled\":true,\"ttl_seconds\":300.0,\"capacity\":128}"
+        },
+        {
+          "path": [
+            "Resources",
+            "StreamingRuntime",
+            "Properties",
+            "LifecycleConfiguration",
+            "IdleRuntimeSessionTimeout"
+          ],
+          "before": 300,
+          "after": 600
+        },
+        {
+          "path": [
+            "Resources",
+            "StreamingRuntime",
+            "Properties",
+            "LifecycleConfiguration",
+            "MaxLifetime"
+          ],
+          "before": 900,
+          "after": 1800
+        }
+      ]
+    },
+    {
+      "model_key": "nova-lite",
+      "only_reviewed_changes": true,
+      "source_code_permissions_preserved": [
+        {
+          "statement": 1,
+          "preserved_reads": [
+            "arn:aws:s3:::enterprise-analytics-dev-453711491609-us-west-2-agent-code/releases/c136a3931e2af31d6453c54910ddc9e839ef03e69a6f2ddebb35b3eb7cfdc306/agent.zip",
+            "arn:aws:s3:::enterprise-analytics-dev-453711491609-us-west-2-agent-code/releases/f2755c33d5bbbef44d834628b974c1c71b7313374c9e7835b4b7ce66238a2a6a/agent.zip"
+          ],
+          "added_read": [
+            "arn:aws:s3:::enterprise-analytics-dev-453711491609-us-west-2-agent-code/releases/e7709ae5cb7f16fda858518e70a0597584f934e096f20aac8d3faca54f0e9b44/agent.zip"
+          ]
+        }
+      ],
+      "raw_changes": [
+        {
+          "path": [
+            "Outputs",
+            "ArtifactSHA256",
+            "Value"
+          ],
+          "before": "f2755c33d5bbbef44d834628b974c1c71b7313374c9e7835b4b7ce66238a2a6a",
+          "after": "e7709ae5cb7f16fda858518e70a0597584f934e096f20aac8d3faca54f0e9b44"
+        },
+        {
+          "path": [
+            "Resources",
+            "RuntimePermissionsA5C20CF1",
+            "Properties",
+            "PolicyDocument",
+            "Statement",
+            "1",
+            "Resource"
+          ],
+          "before": [
+            "arn:aws:s3:::enterprise-analytics-dev-453711491609-us-west-2-agent-code/releases/f2755c33d5bbbef44d834628b974c1c71b7313374c9e7835b4b7ce66238a2a6a/agent.zip",
+            "arn:aws:s3:::enterprise-analytics-dev-453711491609-us-west-2-agent-code/releases/c136a3931e2af31d6453c54910ddc9e839ef03e69a6f2ddebb35b3eb7cfdc306/agent.zip"
+          ],
+          "after": [
+            "arn:aws:s3:::enterprise-analytics-dev-453711491609-us-west-2-agent-code/releases/e7709ae5cb7f16fda858518e70a0597584f934e096f20aac8d3faca54f0e9b44/agent.zip",
+            "arn:aws:s3:::enterprise-analytics-dev-453711491609-us-west-2-agent-code/releases/f2755c33d5bbbef44d834628b974c1c71b7313374c9e7835b4b7ce66238a2a6a/agent.zip",
+            "arn:aws:s3:::enterprise-analytics-dev-453711491609-us-west-2-agent-code/releases/c136a3931e2af31d6453c54910ddc9e839ef03e69a6f2ddebb35b3eb7cfdc306/agent.zip"
+          ]
+        },
+        {
+          "path": [
+            "Resources",
+            "RuntimePermissionsA5C20CF1",
+            "Properties",
+            "PolicyDocument",
+            "Statement",
+            "3",
+            "Resource",
+            "1"
+          ],
+          "before": "arn:aws:bedrock:us-west-2::foundation-model/amazon.nova-lite-v1:0",
+          "after": "arn:aws:bedrock:us-east-1::foundation-model/amazon.nova-lite-v1:0"
+        },
+        {
+          "path": [
+            "Resources",
+            "RuntimePermissionsA5C20CF1",
+            "Properties",
+            "PolicyDocument",
+            "Statement",
+            "3",
+            "Resource",
+            "2"
+          ],
+          "before": "arn:aws:bedrock:us-east-1::foundation-model/amazon.nova-lite-v1:0",
+          "after": "arn:aws:bedrock:us-east-2::foundation-model/amazon.nova-lite-v1:0"
+        },
+        {
+          "path": [
+            "Resources",
+            "RuntimePermissionsA5C20CF1",
+            "Properties",
+            "PolicyDocument",
+            "Statement",
+            "3",
+            "Resource",
+            "3"
+          ],
+          "before": "arn:aws:bedrock:us-east-2::foundation-model/amazon.nova-lite-v1:0",
+          "after": "arn:aws:bedrock:us-west-2::foundation-model/amazon.nova-lite-v1:0"
+        },
+        {
+          "path": [
+            "Resources",
+            "StreamingRuntime",
+            "Properties",
+            "AgentRuntimeArtifact",
+            "CodeConfiguration",
+            "Code",
+            "S3",
+            "Prefix"
+          ],
+          "before": "releases/f2755c33d5bbbef44d834628b974c1c71b7313374c9e7835b4b7ce66238a2a6a/agent.zip",
+          "after": "releases/e7709ae5cb7f16fda858518e70a0597584f934e096f20aac8d3faca54f0e9b44/agent.zip"
+        },
+        {
+          "path": [
+            "Resources",
+            "StreamingRuntime",
+            "Properties",
+            "EnvironmentVariables",
+            "ANALYTICS_METRIC_CACHE"
+          ],
+          "before": null,
+          "after": "{\"enabled\":true,\"ttl_seconds\":300.0,\"capacity\":128}"
+        },
+        {
+          "path": [
+            "Resources",
+            "StreamingRuntime",
+            "Properties",
+            "LifecycleConfiguration",
+            "IdleRuntimeSessionTimeout"
+          ],
+          "before": 300,
+          "after": 600
+        },
+        {
+          "path": [
+            "Resources",
+            "StreamingRuntime",
+            "Properties",
+            "LifecycleConfiguration",
+            "MaxLifetime"
+          ],
+          "before": 900,
+          "after": 1800
+        }
+      ]
+    },
+    {
+      "model_key": "qwen3-235b",
+      "only_reviewed_changes": true,
+      "source_code_permissions_preserved": [
+        {
+          "statement": 1,
+          "preserved_reads": [
+            "arn:aws:s3:::enterprise-analytics-dev-453711491609-us-west-2-agent-code/releases/c136a3931e2af31d6453c54910ddc9e839ef03e69a6f2ddebb35b3eb7cfdc306/agent.zip",
+            "arn:aws:s3:::enterprise-analytics-dev-453711491609-us-west-2-agent-code/releases/f2755c33d5bbbef44d834628b974c1c71b7313374c9e7835b4b7ce66238a2a6a/agent.zip"
+          ],
+          "added_read": [
+            "arn:aws:s3:::enterprise-analytics-dev-453711491609-us-west-2-agent-code/releases/e7709ae5cb7f16fda858518e70a0597584f934e096f20aac8d3faca54f0e9b44/agent.zip"
+          ]
+        }
+      ],
+      "raw_changes": [
+        {
+          "path": [
+            "Outputs",
+            "ArtifactSHA256",
+            "Value"
+          ],
+          "before": "f2755c33d5bbbef44d834628b974c1c71b7313374c9e7835b4b7ce66238a2a6a",
+          "after": "e7709ae5cb7f16fda858518e70a0597584f934e096f20aac8d3faca54f0e9b44"
+        },
+        {
+          "path": [
+            "Resources",
+            "RuntimePermissionsA5C20CF1",
+            "Properties",
+            "PolicyDocument",
+            "Statement",
+            "1",
+            "Resource"
+          ],
+          "before": [
+            "arn:aws:s3:::enterprise-analytics-dev-453711491609-us-west-2-agent-code/releases/f2755c33d5bbbef44d834628b974c1c71b7313374c9e7835b4b7ce66238a2a6a/agent.zip",
+            "arn:aws:s3:::enterprise-analytics-dev-453711491609-us-west-2-agent-code/releases/c136a3931e2af31d6453c54910ddc9e839ef03e69a6f2ddebb35b3eb7cfdc306/agent.zip"
+          ],
+          "after": [
+            "arn:aws:s3:::enterprise-analytics-dev-453711491609-us-west-2-agent-code/releases/e7709ae5cb7f16fda858518e70a0597584f934e096f20aac8d3faca54f0e9b44/agent.zip",
+            "arn:aws:s3:::enterprise-analytics-dev-453711491609-us-west-2-agent-code/releases/f2755c33d5bbbef44d834628b974c1c71b7313374c9e7835b4b7ce66238a2a6a/agent.zip",
+            "arn:aws:s3:::enterprise-analytics-dev-453711491609-us-west-2-agent-code/releases/c136a3931e2af31d6453c54910ddc9e839ef03e69a6f2ddebb35b3eb7cfdc306/agent.zip"
+          ]
+        },
+        {
+          "path": [
+            "Resources",
+            "StreamingRuntime",
+            "Properties",
+            "AgentRuntimeArtifact",
+            "CodeConfiguration",
+            "Code",
+            "S3",
+            "Prefix"
+          ],
+          "before": "releases/f2755c33d5bbbef44d834628b974c1c71b7313374c9e7835b4b7ce66238a2a6a/agent.zip",
+          "after": "releases/e7709ae5cb7f16fda858518e70a0597584f934e096f20aac8d3faca54f0e9b44/agent.zip"
+        },
+        {
+          "path": [
+            "Resources",
+            "StreamingRuntime",
+            "Properties",
+            "EnvironmentVariables",
+            "ANALYTICS_METRIC_CACHE"
+          ],
+          "before": null,
+          "after": "{\"enabled\":true,\"ttl_seconds\":300.0,\"capacity\":128}"
+        },
+        {
+          "path": [
+            "Resources",
+            "StreamingRuntime",
+            "Properties",
+            "LifecycleConfiguration",
+            "IdleRuntimeSessionTimeout"
+          ],
+          "before": 300,
+          "after": 600
+        },
+        {
+          "path": [
+            "Resources",
+            "StreamingRuntime",
+            "Properties",
+            "LifecycleConfiguration",
+            "MaxLifetime"
+          ],
+          "before": 900,
+          "after": 1800
+        }
+      ]
+    },
+    {
+      "model_key": "mistral-large-3",
+      "only_reviewed_changes": true,
+      "source_code_permissions_preserved": [
+        {
+          "statement": 1,
+          "preserved_reads": [
+            "arn:aws:s3:::enterprise-analytics-dev-453711491609-us-west-2-agent-code/releases/c136a3931e2af31d6453c54910ddc9e839ef03e69a6f2ddebb35b3eb7cfdc306/agent.zip",
+            "arn:aws:s3:::enterprise-analytics-dev-453711491609-us-west-2-agent-code/releases/f2755c33d5bbbef44d834628b974c1c71b7313374c9e7835b4b7ce66238a2a6a/agent.zip"
+          ],
+          "added_read": [
+            "arn:aws:s3:::enterprise-analytics-dev-453711491609-us-west-2-agent-code/releases/e7709ae5cb7f16fda858518e70a0597584f934e096f20aac8d3faca54f0e9b44/agent.zip"
+          ]
+        }
+      ],
+      "raw_changes": [
+        {
+          "path": [
+            "Outputs",
+            "ArtifactSHA256",
+            "Value"
+          ],
+          "before": "f2755c33d5bbbef44d834628b974c1c71b7313374c9e7835b4b7ce66238a2a6a",
+          "after": "e7709ae5cb7f16fda858518e70a0597584f934e096f20aac8d3faca54f0e9b44"
+        },
+        {
+          "path": [
+            "Resources",
+            "RuntimePermissionsA5C20CF1",
+            "Properties",
+            "PolicyDocument",
+            "Statement",
+            "1",
+            "Resource"
+          ],
+          "before": [
+            "arn:aws:s3:::enterprise-analytics-dev-453711491609-us-west-2-agent-code/releases/f2755c33d5bbbef44d834628b974c1c71b7313374c9e7835b4b7ce66238a2a6a/agent.zip",
+            "arn:aws:s3:::enterprise-analytics-dev-453711491609-us-west-2-agent-code/releases/c136a3931e2af31d6453c54910ddc9e839ef03e69a6f2ddebb35b3eb7cfdc306/agent.zip"
+          ],
+          "after": [
+            "arn:aws:s3:::enterprise-analytics-dev-453711491609-us-west-2-agent-code/releases/e7709ae5cb7f16fda858518e70a0597584f934e096f20aac8d3faca54f0e9b44/agent.zip",
+            "arn:aws:s3:::enterprise-analytics-dev-453711491609-us-west-2-agent-code/releases/f2755c33d5bbbef44d834628b974c1c71b7313374c9e7835b4b7ce66238a2a6a/agent.zip",
+            "arn:aws:s3:::enterprise-analytics-dev-453711491609-us-west-2-agent-code/releases/c136a3931e2af31d6453c54910ddc9e839ef03e69a6f2ddebb35b3eb7cfdc306/agent.zip"
+          ]
+        },
+        {
+          "path": [
+            "Resources",
+            "StreamingRuntime",
+            "Properties",
+            "AgentRuntimeArtifact",
+            "CodeConfiguration",
+            "Code",
+            "S3",
+            "Prefix"
+          ],
+          "before": "releases/f2755c33d5bbbef44d834628b974c1c71b7313374c9e7835b4b7ce66238a2a6a/agent.zip",
+          "after": "releases/e7709ae5cb7f16fda858518e70a0597584f934e096f20aac8d3faca54f0e9b44/agent.zip"
+        },
+        {
+          "path": [
+            "Resources",
+            "StreamingRuntime",
+            "Properties",
+            "EnvironmentVariables",
+            "ANALYTICS_METRIC_CACHE"
+          ],
+          "before": null,
+          "after": "{\"enabled\":true,\"ttl_seconds\":300.0,\"capacity\":128}"
+        },
+        {
+          "path": [
+            "Resources",
+            "StreamingRuntime",
+            "Properties",
+            "LifecycleConfiguration",
+            "IdleRuntimeSessionTimeout"
+          ],
+          "before": 300,
+          "after": 600
+        },
+        {
+          "path": [
+            "Resources",
+            "StreamingRuntime",
+            "Properties",
+            "LifecycleConfiguration",
+            "MaxLifetime"
+          ],
+          "before": 900,
+          "after": 1800
+        }
+      ]
+    }
+  ],
+  "assembly_normalization": [
+    {
+      "raw_path": "artifacts/model-cache-deployment/20261230T011455Z/proposal/assembly",
+      "execution_path": "artifacts/model-cache-deployment/20261230T011455Z/proposal/assembly.execution",
+      "raw_manifest_sha256": "26f7d7e3274a5cf9ac74f87558cefc3170a93ab612000a86023b5bc65602e36a",
+      "execution_manifest_sha256": "cb3f1c279bb6cf5dc2dab994b4e39f06daba4d3d4f88a3afba4c5f580e62734e",
+      "removed_unreferenced_artifacts": {
+        "aws-cdk-lib/feature-flag-report": {
+          "type": "cdk:feature-flag-report",
+          "properties": {
+            "module": "aws-cdk-lib",
+            "flags": {
+              "@aws-cdk/aws-signer:signingProfileNamePassedToCfn": {
+                "recommendedValue": true,
+                "explanation": "Pass signingProfileName to CfnSigningProfile"
+              },
+              "@aws-cdk/core:newStyleStackSynthesis": {
+                "recommendedValue": true,
+                "explanation": "Switch to new stack synthesis method which enables CI/CD",
+                "unconfiguredBehavesLike": {
+                  "v2": true
+                }
+              },
+              "@aws-cdk/core:stackRelativeExports": {
+                "recommendedValue": true,
+                "explanation": "Name exports based on the construct paths relative to the stack, rather than the global construct path",
+                "unconfiguredBehavesLike": {
+                  "v2": true
+                }
+              },
+              "@aws-cdk/aws-ecs-patterns:secGroupsDisablesImplicitOpenListener": {
+                "recommendedValue": true,
+                "explanation": "Disable implicit openListener when custom security groups are provided"
+              },
+              "@aws-cdk/aws-rds:lowercaseDbIdentifier": {
+                "recommendedValue": true,
+                "explanation": "Force lowercasing of RDS Cluster names in CDK",
+                "unconfiguredBehavesLike": {
+                  "v2": true
+                }
+              },
+              "@aws-cdk/aws-apigateway:usagePlanKeyOrderInsensitiveId": {
+                "recommendedValue": true,
+                "explanation": "Allow adding/removing multiple UsagePlanKeys independently",
+                "unconfiguredBehavesLike": {
+                  "v2": true
+                }
+              },
+              "@aws-cdk/aws-lambda:recognizeVersionProps": {
+                "recommendedValue": true,
+                "explanation": "Enable this feature flag to opt in to the updated logical id calculation for Lambda Version created using the  `fn.currentVersion`.",
+                "unconfiguredBehavesLike": {
+                  "v2": true
+                }
+              },
+              "@aws-cdk/aws-lambda:recognizeLayerVersion": {
+                "recommendedValue": true,
+                "explanation": "Enable this feature flag to opt in to the updated logical id calculation for Lambda Version created using the `fn.currentVersion`."
+              },
+              "@aws-cdk/aws-cloudfront:defaultSecurityPolicyTLSv1.2_2021": {
+                "recommendedValue": true,
+                "explanation": "Enable this feature flag to have cloudfront distributions use the security policy TLSv1.2_2021 by default.",
+                "unconfiguredBehavesLike": {
+                  "v2": true
+                }
+              },
+              "@aws-cdk/core:checkSecretUsage": {
+                "recommendedValue": true,
+                "explanation": "Enable this flag to make it impossible to accidentally use SecretValues in unsafe locations"
+              },
+              "@aws-cdk/core:target-partitions": {
+                "recommendedValue": [
+                  "aws",
+                  "aws-cn"
+                ],
+                "explanation": "What regions to include in lookup tables of environment agnostic stacks"
+              },
+              "@aws-cdk-containers/ecs-service-extensions:enableDefaultLogDriver": {
+                "recommendedValue": true,
+                "explanation": "ECS extensions will automatically add an `awslogs` driver if no logging is specified"
+              },
+              "@aws-cdk/aws-ec2:uniqueImdsv2TemplateName": {
+                "recommendedValue": true,
+                "explanation": "Enable this feature flag to have Launch Templates generated by the `InstanceRequireImdsv2Aspect` use unique names."
+              },
+              "@aws-cdk/aws-ecs:arnFormatIncludesClusterName": {
+                "recommendedValue": true,
+                "explanation": "ARN format used by ECS. In the new ARN format, the cluster name is part of the resource ID."
+              },
+              "@aws-cdk/aws-iam:minimizePolicies": {
+                "recommendedValue": true,
+                "explanation": "Minimize IAM policies by combining Statements"
+              },
+              "@aws-cdk/core:validateSnapshotRemovalPolicy": {
+                "recommendedValue": true,
+                "explanation": "Error on snapshot removal policies on resources that do not support it."
+              },
+              "@aws-cdk/aws-codepipeline:crossAccountKeyAliasStackSafeResourceName": {
+                "recommendedValue": true,
+                "explanation": "Generate key aliases that include the stack name"
+              },
+              "@aws-cdk/aws-s3:createDefaultLoggingPolicy": {
+                "recommendedValue": true,
+                "explanation": "Enable this feature flag to create an S3 bucket policy by default in cases where an AWS service would automatically create the Policy if one does not exist."
+              },
+              "@aws-cdk/aws-sns-subscriptions:restrictSqsDescryption": {
+                "recommendedValue": true,
+                "explanation": "Restrict KMS key policy for encrypted Queues a bit more"
+              },
+              "@aws-cdk/aws-apigateway:disableCloudWatchRole": {
+                "recommendedValue": true,
+                "explanation": "Make default CloudWatch Role behavior safe for multiple API Gateways in one environment"
+              },
+              "@aws-cdk/core:enablePartitionLiterals": {
+                "recommendedValue": true,
+                "explanation": "Make ARNs concrete if AWS partition is known"
+              },
+              "@aws-cdk/aws-events:eventsTargetQueueSameAccount": {
+                "recommendedValue": true,
+                "explanation": "Event Rules may only push to encrypted SQS queues in the same account"
+              },
+              "@aws-cdk/aws-ecs:disableExplicitDeploymentControllerForCircuitBreaker": {
+                "recommendedValue": true,
+                "explanation": "Avoid setting the \"ECS\" deployment controller when adding a circuit breaker"
+              },
+              "@aws-cdk/aws-iam:importedRoleStackSafeDefaultPolicyName": {
+                "recommendedValue": true,
+                "explanation": "Enable this feature to create default policy names for imported roles that depend on the stack the role is in."
+              },
+              "@aws-cdk/aws-s3:serverAccessLogsUseBucketPolicy": {
+                "recommendedValue": true,
+                "explanation": "Use S3 Bucket Policy instead of ACLs for Server Access Logging"
+              },
+              "@aws-cdk/aws-route53-patters:useCertificate": {
+                "recommendedValue": true,
+                "explanation": "Use the official `Certificate` resource instead of `DnsValidatedCertificate`"
+              },
+              "@aws-cdk/customresources:installLatestAwsSdkDefault": {
+                "recommendedValue": false,
+                "explanation": "Whether to install the latest SDK by default in AwsCustomResource"
+              },
+              "@aws-cdk/aws-rds:databaseProxyUniqueResourceName": {
+                "recommendedValue": true,
+                "explanation": "Use unique resource name for Database Proxy"
+              },
+              "@aws-cdk/aws-codedeploy:removeAlarmsFromDeploymentGroup": {
+                "recommendedValue": true,
+                "explanation": "Remove CloudWatch alarms from deployment group"
+              },
+              "@aws-cdk/aws-apigateway:authorizerChangeDeploymentLogicalId": {
+                "recommendedValue": true,
+                "explanation": "Include authorizer configuration in the calculation of the API deployment logical ID."
+              },
+              "@aws-cdk/aws-ec2:launchTemplateDefaultUserData": {
+                "recommendedValue": true,
+                "explanation": "Define user data for a launch template by default when a machine image is provided."
+              },
+              "@aws-cdk/aws-secretsmanager:useAttachedSecretResourcePolicyForSecretTargetAttachments": {
+                "recommendedValue": true,
+                "explanation": "SecretTargetAttachments uses the ResourcePolicy of the attached Secret."
+              },
+              "@aws-cdk/aws-redshift:columnId": {
+                "recommendedValue": true,
+                "explanation": "Whether to use an ID to track Redshift column changes"
+              },
+              "@aws-cdk/aws-stepfunctions-tasks:enableEmrServicePolicyV2": {
+                "recommendedValue": true,
+                "explanation": "Enable AmazonEMRServicePolicy_v2 managed policies"
+              },
+              "@aws-cdk/aws-ec2:restrictDefaultSecurityGroup": {
+                "recommendedValue": true,
+                "explanation": "Restrict access to the VPC default security group"
+              },
+              "@aws-cdk/aws-apigateway:requestValidatorUniqueId": {
+                "recommendedValue": true,
+                "explanation": "Generate a unique id for each RequestValidator added to a method"
+              },
+              "@aws-cdk/aws-kms:aliasNameRef": {
+                "recommendedValue": true,
+                "explanation": "KMS Alias name and keyArn will have implicit reference to KMS Key"
+              },
+              "@aws-cdk/aws-kms:applyImportedAliasPermissionsToPrincipal": {
+                "recommendedValue": true,
+                "explanation": "Enable grant methods on Aliases imported by name to use kms:ResourceAliases condition"
+              },
+              "@aws-cdk/aws-autoscaling:generateLaunchTemplateInsteadOfLaunchConfig": {
+                "recommendedValue": true,
+                "explanation": "Generate a launch template when creating an AutoScalingGroup"
+              },
+              "@aws-cdk/core:includePrefixInUniqueNameGeneration": {
+                "recommendedValue": true,
+                "explanation": "Include the stack prefix in the stack name generation process"
+              },
+              "@aws-cdk/aws-efs:denyAnonymousAccess": {
+                "recommendedValue": true,
+                "explanation": "EFS denies anonymous clients accesses"
+              },
+              "@aws-cdk/aws-opensearchservice:enableOpensearchMultiAzWithStandby": {
+                "recommendedValue": true,
+                "explanation": "Enables support for Multi-AZ with Standby deployment for opensearch domains"
+              },
+              "@aws-cdk/aws-lambda-nodejs:useLatestRuntimeVersion": {
+                "recommendedValue": true,
+                "explanation": "Enables aws-lambda-nodejs.Function to use the latest available NodeJs runtime as the default"
+              },
+              "@aws-cdk/aws-efs:mountTargetOrderInsensitiveLogicalId": {
+                "recommendedValue": true,
+                "explanation": "When enabled, mount targets will have a stable logicalId that is linked to the associated subnet."
+              },
+              "@aws-cdk/aws-rds:auroraClusterChangeScopeOfInstanceParameterGroupWithEachParameters": {
+                "recommendedValue": true,
+                "explanation": "When enabled, a scope of InstanceParameterGroup for AuroraClusterInstance with each parameters will change."
+              },
+              "@aws-cdk/aws-appsync:useArnForSourceApiAssociationIdentifier": {
+                "recommendedValue": true,
+                "explanation": "When enabled, will always use the arn for identifiers for CfnSourceApiAssociation in the GraphqlApi construct rather than id."
+              },
+              "@aws-cdk/aws-rds:preventRenderingDeprecatedCredentials": {
+                "recommendedValue": true,
+                "explanation": "When enabled, creating an RDS database cluster from a snapshot will only render credentials for snapshot credentials."
+              },
+              "@aws-cdk/aws-codepipeline-actions:useNewDefaultBranchForCodeCommitSource": {
+                "recommendedValue": true,
+                "explanation": "When enabled, the CodeCommit source action is using the default branch name 'main'."
+              },
+              "@aws-cdk/aws-cloudwatch-actions:changeLambdaPermissionLogicalIdForLambdaAction": {
+                "recommendedValue": true,
+                "explanation": "When enabled, the logical ID of a Lambda permission for a Lambda action includes an alarm ID."
+              },
+              "@aws-cdk/aws-codepipeline:crossAccountKeysDefaultValueToFalse": {
+                "recommendedValue": true,
+                "explanation": "Enables Pipeline to set the default value for crossAccountKeys to false."
+              },
+              "@aws-cdk/aws-codepipeline:defaultPipelineTypeToV2": {
+                "recommendedValue": true,
+                "explanation": "Enables Pipeline to set the default pipeline type to V2."
+              },
+              "@aws-cdk/aws-kms:reduceCrossAccountRegionPolicyScope": {
+                "recommendedValue": true,
+                "explanation": "When enabled, IAM Policy created from KMS key grant will reduce the resource scope to this key only."
+              },
+              "@aws-cdk/pipelines:reduceAssetRoleTrustScope": {
+                "recommendedValue": true,
+                "explanation": "Remove the root account principal from PipelineAssetsFileRole trust policy",
+                "unconfiguredBehavesLike": {
+                  "v2": true
+                }
+              },
+              "@aws-cdk/aws-eks:nodegroupNameAttribute": {
+                "recommendedValue": true,
+                "explanation": "When enabled, nodegroupName attribute of the provisioned EKS NodeGroup will not have the cluster name prefix."
+              },
+              "@aws-cdk/aws-eks:useNativeOidcProvider": {
+                "recommendedValue": true,
+                "explanation": "When enabled, EKS V2 clusters will use the native OIDC provider resource AWS::IAM::OIDCProvider instead of creating the OIDCProvider with a custom resource (iam.OpenIDConnectProvider)."
+              },
+              "@aws-cdk/aws-ec2:ebsDefaultGp3Volume": {
+                "recommendedValue": true,
+                "explanation": "When enabled, the default volume type of the EBS volume will be GP3"
+              },
+              "@aws-cdk/aws-ecs:removeDefaultDeploymentAlarm": {
+                "recommendedValue": true,
+                "explanation": "When enabled, remove default deployment alarm settings"
+              },
+              "@aws-cdk/custom-resources:logApiResponseDataPropertyTrueDefault": {
+                "recommendedValue": false,
+                "explanation": "When enabled, the custom resource used for `AwsCustomResource` will configure the `logApiResponseData` property as true by default"
+              },
+              "@aws-cdk/aws-s3:keepNotificationInImportedBucket": {
+                "recommendedValue": false,
+                "explanation": "When enabled, Adding notifications to a bucket in the current stack will not remove notification from imported stack."
+              },
+              "@aws-cdk/aws-stepfunctions-tasks:useNewS3UriParametersForBedrockInvokeModelTask": {
+                "recommendedValue": true,
+                "explanation": "When enabled, use new props for S3 URI field in task definition of state machine for bedrock invoke model.",
+                "unconfiguredBehavesLike": {
+                  "v2": true
+                }
+              },
+              "@aws-cdk/core:explicitStackTags": {
+                "recommendedValue": true,
+                "explanation": "When enabled, stack tags need to be assigned explicitly on a Stack."
+              },
+              "@aws-cdk/aws-ecs:reduceEc2FargateCloudWatchPermissions": {
+                "recommendedValue": true,
+                "explanation": "When enabled, we will only grant the necessary permissions when users specify cloudwatch log group through logConfiguration"
+              },
+              "@aws-cdk/aws-dynamodb:resourcePolicyPerReplica": {
+                "recommendedValue": true,
+                "explanation": "When enabled will allow you to specify a resource policy per replica, and not copy the source table policy to all replicas"
+              },
+              "@aws-cdk/aws-ec2:ec2SumTImeoutEnabled": {
+                "recommendedValue": true,
+                "explanation": "When enabled, initOptions.timeout and resourceSignalTimeout values will be summed together."
+              },
+              "@aws-cdk/aws-appsync:appSyncGraphQLAPIScopeLambdaPermission": {
+                "recommendedValue": true,
+                "explanation": "When enabled, a Lambda authorizer Permission created when using GraphqlApi will be properly scoped with a SourceArn."
+              },
+              "@aws-cdk/aws-rds:setCorrectValueForDatabaseInstanceReadReplicaInstanceResourceId": {
+                "recommendedValue": true,
+                "explanation": "When enabled, the value of property `instanceResourceId` in construct `DatabaseInstanceReadReplica` will be set to the correct value which is `DbiResourceId` instead of currently `DbInstanceArn`"
+              },
+              "@aws-cdk/core:cfnIncludeRejectComplexResourceUpdateCreatePolicyIntrinsics": {
+                "recommendedValue": true,
+                "explanation": "When enabled, CFN templates added with `cfn-include` will error if the template contains Resource Update or Create policies with CFN Intrinsics that include non-primitive values."
+              },
+              "@aws-cdk/aws-lambda-nodejs:sdkV3ExcludeSmithyPackages": {
+                "recommendedValue": true,
+                "explanation": "When enabled, both `@aws-sdk` and `@smithy` packages will be excluded from the Lambda Node.js 18.x runtime to prevent version mismatches in bundled applications."
+              },
+              "@aws-cdk/aws-stepfunctions-tasks:fixRunEcsTaskPolicy": {
+                "recommendedValue": true,
+                "explanation": "When enabled, the resource of IAM Run Ecs policy generated by SFN EcsRunTask will reference the definition, instead of constructing ARN."
+              },
+              "@aws-cdk/aws-ec2:bastionHostUseAmazonLinux2023ByDefault": {
+                "recommendedValue": true,
+                "explanation": "When enabled, the BastionHost construct will use the latest Amazon Linux 2023 AMI, instead of Amazon Linux 2."
+              },
+              "@aws-cdk/core:aspectStabilization": {
+                "recommendedValue": true,
+                "explanation": "When enabled, a stabilization loop will be run when invoking Aspects during synthesis.",
+                "unconfiguredBehavesLike": {
+                  "v2": true
+                }
+              },
+              "@aws-cdk/aws-route53-targets:userPoolDomainNameMethodWithoutCustomResource": {
+                "recommendedValue": true,
+                "explanation": "When enabled, use a new method for DNS Name of user pool domain target without creating a custom resource."
+              },
+              "@aws-cdk/aws-elasticloadbalancingV2:albDualstackWithoutPublicIpv4SecurityGroupRulesDefault": {
+                "recommendedValue": true,
+                "explanation": "When enabled, the default security group ingress rules will allow IPv6 ingress from anywhere"
+              },
+              "@aws-cdk/aws-iam:oidcRejectUnauthorizedConnections": {
+                "recommendedValue": true,
+                "explanation": "When enabled, the default behaviour of OIDC provider will reject unauthorized connections"
+              },
+              "@aws-cdk/core:enableAdditionalMetadataCollection": {
+                "recommendedValue": true,
+                "explanation": "When enabled, CDK will expand the scope of usage data collected to better inform CDK development and improve communication for security concerns and emerging issues."
+              },
+              "@aws-cdk/aws-lambda:createNewPoliciesWithAddToRolePolicy": {
+                "recommendedValue": false,
+                "explanation": "[Deprecated] When enabled, Lambda will create new inline policies with AddToRolePolicy instead of adding to the Default Policy Statement"
+              },
+              "@aws-cdk/aws-s3:setUniqueReplicationRoleName": {
+                "recommendedValue": true,
+                "explanation": "When enabled, CDK will automatically generate a unique role name that is used for s3 object replication."
+              },
+              "@aws-cdk/pipelines:reduceStageRoleTrustScope": {
+                "recommendedValue": true,
+                "explanation": "Remove the root account principal from Stage addActions trust policy",
+                "unconfiguredBehavesLike": {
+                  "v2": true
+                }
+              },
+              "@aws-cdk/aws-events:requireEventBusPolicySid": {
+                "recommendedValue": true,
+                "explanation": "When enabled, grantPutEventsTo() will use resource policies with Statement IDs for service principals."
+              },
+              "@aws-cdk/core:aspectPrioritiesMutating": {
+                "recommendedValue": true,
+                "explanation": "When set to true, Aspects added by the construct library on your behalf will be given a priority of MUTATING."
+              },
+              "@aws-cdk/aws-dynamodb:retainTableReplica": {
+                "recommendedValue": true,
+                "explanation": "When enabled, table replica will be default to the removal policy of source table unless specified otherwise."
+              },
+              "@aws-cdk/cognito:logUserPoolClientSecretValue": {
+                "recommendedValue": false,
+                "explanation": "When disabled, the value of the user pool client secret will not be logged in the custom resource lambda function logs."
+              },
+              "@aws-cdk/pipelines:reduceCrossAccountActionRoleTrustScope": {
+                "recommendedValue": true,
+                "explanation": "When enabled, scopes down the trust policy for the cross-account action role",
+                "unconfiguredBehavesLike": {
+                  "v2": true
+                }
+              },
+              "@aws-cdk/aws-stepfunctions:useDistributedMapResultWriterV2": {
+                "recommendedValue": true,
+                "explanation": "When enabled, the resultWriterV2 property of DistributedMap will be used insted of resultWriter"
+              },
+              "@aws-cdk/s3-notifications:addS3TrustKeyPolicyForSnsSubscriptions": {
+                "recommendedValue": true,
+                "explanation": "Add an S3 trust policy to a KMS key resource policy for SNS subscriptions."
+              },
+              "@aws-cdk/aws-ec2:requirePrivateSubnetsForEgressOnlyInternetGateway": {
+                "recommendedValue": true,
+                "explanation": "When enabled, the EgressOnlyGateway resource is only created if private subnets are defined in the dual-stack VPC."
+              },
+              "@aws-cdk/aws-ec2-alpha:useResourceIdForVpcV2Migration": {
+                "recommendedValue": false,
+                "explanation": "When enabled, use resource IDs for VPC V2 migration"
+              },
+              "@aws-cdk/aws-s3:publicAccessBlockedByDefault": {
+                "recommendedValue": true,
+                "explanation": "When enabled, setting any combination of options for BlockPublicAccess will automatically set true for any options not defined."
+              },
+              "@aws-cdk/aws-lambda:useCdkManagedLogGroup": {
+                "recommendedValue": true,
+                "explanation": "When enabled, CDK creates and manages loggroup for the lambda function"
+              },
+              "@aws-cdk/aws-elasticloadbalancingv2:networkLoadBalancerWithSecurityGroupByDefault": {
+                "recommendedValue": true,
+                "explanation": "When enabled, Network Load Balancer will be created with a security group by default."
+              },
+              "@aws-cdk/aws-stepfunctions-tasks:httpInvokeDynamicJsonPathEndpoint": {
+                "recommendedValue": true,
+                "explanation": "When enabled, allows using a dynamic apiEndpoint with JSONPath format in HttpInvoke tasks.",
+                "unconfiguredBehavesLike": {
+                  "v2": true
+                }
+              },
+              "@aws-cdk/aws-ecs-patterns:uniqueTargetGroupId": {
+                "recommendedValue": true,
+                "explanation": "When enabled, ECS patterns will generate unique target group IDs to prevent conflicts during load balancer replacement"
+              },
+              "@aws-cdk/aws-route53-patterns:useDistribution": {
+                "recommendedValue": true,
+                "explanation": "Use the `Distribution` resource instead of `CloudFrontWebDistribution`"
+              },
+              "@aws-cdk/aws-cloudfront:defaultFunctionRuntimeV2_0": {
+                "recommendedValue": true,
+                "explanation": "Use cloudfront-js-2.0 as the default runtime for CloudFront Functions"
+              },
+              "@aws-cdk/aws-elasticloadbalancingv2:usePostQuantumTlsPolicy": {
+                "recommendedValue": true,
+                "explanation": "When enabled, HTTPS/TLS listeners use post-quantum TLS policy by default"
+              },
+              "@aws-cdk/core:automaticL1Traits": {
+                "recommendedValue": true,
+                "explanation": "Automatically use the default L1 traits for L1 constructs`",
+                "unconfiguredBehavesLike": {
+                  "v2": true
+                }
+              },
+              "@aws-cdk/aws-batch:defaultToAL2023": {
+                "recommendedValue": true,
+                "explanation": "Use AL2023 as the default imageType for EC2 Batch compute environments instead of the deprecated AL2"
+              },
+              "@aws-cdk/aws-eks:defaultToAL2023": {
+                "recommendedValue": true,
+                "explanation": "Use AL2023 as the default AMI type for EKS managed node groups using non-GPU instance types instead of the deprecated AL2"
+              },
+              "@aws-cdk/core:annotationsInValidationReport": {
+                "recommendedValue": true,
+                "explanation": "Include construct annotations (warnings and errors) in the policy validation report"
+              },
+              "@aws-cdk/core:defaultCrossStackReferences": {
+                "recommendedValue": "weak",
+                "explanation": "Controls whether cross-stack references are strong, weak, or both",
+                "unconfiguredBehavesLike": {
+                  "v2": "strong"
+                }
+              },
+              "@aws-cdk/core:validateAgainstDefaultRules": {
+                "recommendedValue": true,
+                "explanation": "Treat CloudFormation Validate findings as errors"
+              },
+              "@aws-cdk/aws-ecs:removeEmptyLoadBalancers": {
+                "recommendedValue": true,
+                "explanation": "Render an empty `LoadBalancers` array on an ECS service that has no target groups"
+              },
+              "@aws-cdk/aws-cloudfront:defaultViewerProtocolPolicyRedirectToHttps": {
+                "recommendedValue": true,
+                "explanation": "Default Distribution cache behaviors to redirect HTTP viewer requests to HTTPS"
+              },
+              "@aws-cdk/aws-apigateway:logGroupDestinationArnWithoutWildcard": {
+                "recommendedValue": true,
+                "explanation": "Render the API Gateway access log destination ARN without the trailing `:*`"
+              },
+              "@aws-cdk/aws-stepfunctions-tasks:evaluateExpressionDedicatedFunction": {
+                "recommendedValue": true,
+                "explanation": "When enabled, each EvaluateExpression task gets its own Lambda function",
+                "unconfiguredBehavesLike": {
+                  "v2": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "no_stack_dependency_on_removed_entry": true,
+      "all_other_file_bytes_unchanged": true,
+      "file_inventory_count": 34
+    },
+    {
+      "raw_path": "artifacts/model-cache-deployment/20261230T011455Z/restoration",
+      "execution_path": "artifacts/model-cache-deployment/20261230T011455Z/restoration.execution",
+      "raw_manifest_sha256": "80581ce56ec8cfff5ee579d9def243f0547aa86ac9b60faa739766a1cf7259ca",
+      "execution_manifest_sha256": "8ce715713fb366f5eae3eb0389a05bcb52aadb8b094f192b3a2b3e6aa8d9bd13",
+      "removed_unreferenced_artifacts": {
+        "aws-cdk-lib/feature-flag-report": {
+          "type": "cdk:feature-flag-report",
+          "properties": {
+            "module": "aws-cdk-lib",
+            "flags": {
+              "@aws-cdk/aws-signer:signingProfileNamePassedToCfn": {
+                "recommendedValue": true,
+                "explanation": "Pass signingProfileName to CfnSigningProfile"
+              },
+              "@aws-cdk/core:newStyleStackSynthesis": {
+                "recommendedValue": true,
+                "explanation": "Switch to new stack synthesis method which enables CI/CD",
+                "unconfiguredBehavesLike": {
+                  "v2": true
+                }
+              },
+              "@aws-cdk/core:stackRelativeExports": {
+                "recommendedValue": true,
+                "explanation": "Name exports based on the construct paths relative to the stack, rather than the global construct path",
+                "unconfiguredBehavesLike": {
+                  "v2": true
+                }
+              },
+              "@aws-cdk/aws-ecs-patterns:secGroupsDisablesImplicitOpenListener": {
+                "recommendedValue": true,
+                "explanation": "Disable implicit openListener when custom security groups are provided"
+              },
+              "@aws-cdk/aws-rds:lowercaseDbIdentifier": {
+                "recommendedValue": true,
+                "explanation": "Force lowercasing of RDS Cluster names in CDK",
+                "unconfiguredBehavesLike": {
+                  "v2": true
+                }
+              },
+              "@aws-cdk/aws-apigateway:usagePlanKeyOrderInsensitiveId": {
+                "recommendedValue": true,
+                "explanation": "Allow adding/removing multiple UsagePlanKeys independently",
+                "unconfiguredBehavesLike": {
+                  "v2": true
+                }
+              },
+              "@aws-cdk/aws-lambda:recognizeVersionProps": {
+                "recommendedValue": true,
+                "explanation": "Enable this feature flag to opt in to the updated logical id calculation for Lambda Version created using the  `fn.currentVersion`.",
+                "unconfiguredBehavesLike": {
+                  "v2": true
+                }
+              },
+              "@aws-cdk/aws-lambda:recognizeLayerVersion": {
+                "recommendedValue": true,
+                "explanation": "Enable this feature flag to opt in to the updated logical id calculation for Lambda Version created using the `fn.currentVersion`."
+              },
+              "@aws-cdk/aws-cloudfront:defaultSecurityPolicyTLSv1.2_2021": {
+                "recommendedValue": true,
+                "explanation": "Enable this feature flag to have cloudfront distributions use the security policy TLSv1.2_2021 by default.",
+                "unconfiguredBehavesLike": {
+                  "v2": true
+                }
+              },
+              "@aws-cdk/core:checkSecretUsage": {
+                "recommendedValue": true,
+                "explanation": "Enable this flag to make it impossible to accidentally use SecretValues in unsafe locations"
+              },
+              "@aws-cdk/core:target-partitions": {
+                "recommendedValue": [
+                  "aws",
+                  "aws-cn"
+                ],
+                "explanation": "What regions to include in lookup tables of environment agnostic stacks"
+              },
+              "@aws-cdk-containers/ecs-service-extensions:enableDefaultLogDriver": {
+                "recommendedValue": true,
+                "explanation": "ECS extensions will automatically add an `awslogs` driver if no logging is specified"
+              },
+              "@aws-cdk/aws-ec2:uniqueImdsv2TemplateName": {
+                "recommendedValue": true,
+                "explanation": "Enable this feature flag to have Launch Templates generated by the `InstanceRequireImdsv2Aspect` use unique names."
+              },
+              "@aws-cdk/aws-ecs:arnFormatIncludesClusterName": {
+                "recommendedValue": true,
+                "explanation": "ARN format used by ECS. In the new ARN format, the cluster name is part of the resource ID."
+              },
+              "@aws-cdk/aws-iam:minimizePolicies": {
+                "recommendedValue": true,
+                "explanation": "Minimize IAM policies by combining Statements"
+              },
+              "@aws-cdk/core:validateSnapshotRemovalPolicy": {
+                "recommendedValue": true,
+                "explanation": "Error on snapshot removal policies on resources that do not support it."
+              },
+              "@aws-cdk/aws-codepipeline:crossAccountKeyAliasStackSafeResourceName": {
+                "recommendedValue": true,
+                "explanation": "Generate key aliases that include the stack name"
+              },
+              "@aws-cdk/aws-s3:createDefaultLoggingPolicy": {
+                "recommendedValue": true,
+                "explanation": "Enable this feature flag to create an S3 bucket policy by default in cases where an AWS service would automatically create the Policy if one does not exist."
+              },
+              "@aws-cdk/aws-sns-subscriptions:restrictSqsDescryption": {
+                "recommendedValue": true,
+                "explanation": "Restrict KMS key policy for encrypted Queues a bit more"
+              },
+              "@aws-cdk/aws-apigateway:disableCloudWatchRole": {
+                "recommendedValue": true,
+                "explanation": "Make default CloudWatch Role behavior safe for multiple API Gateways in one environment"
+              },
+              "@aws-cdk/core:enablePartitionLiterals": {
+                "recommendedValue": true,
+                "explanation": "Make ARNs concrete if AWS partition is known"
+              },
+              "@aws-cdk/aws-events:eventsTargetQueueSameAccount": {
+                "recommendedValue": true,
+                "explanation": "Event Rules may only push to encrypted SQS queues in the same account"
+              },
+              "@aws-cdk/aws-ecs:disableExplicitDeploymentControllerForCircuitBreaker": {
+                "recommendedValue": true,
+                "explanation": "Avoid setting the \"ECS\" deployment controller when adding a circuit breaker"
+              },
+              "@aws-cdk/aws-iam:importedRoleStackSafeDefaultPolicyName": {
+                "recommendedValue": true,
+                "explanation": "Enable this feature to create default policy names for imported roles that depend on the stack the role is in."
+              },
+              "@aws-cdk/aws-s3:serverAccessLogsUseBucketPolicy": {
+                "recommendedValue": true,
+                "explanation": "Use S3 Bucket Policy instead of ACLs for Server Access Logging"
+              },
+              "@aws-cdk/aws-route53-patters:useCertificate": {
+                "recommendedValue": true,
+                "explanation": "Use the official `Certificate` resource instead of `DnsValidatedCertificate`"
+              },
+              "@aws-cdk/customresources:installLatestAwsSdkDefault": {
+                "recommendedValue": false,
+                "explanation": "Whether to install the latest SDK by default in AwsCustomResource"
+              },
+              "@aws-cdk/aws-rds:databaseProxyUniqueResourceName": {
+                "recommendedValue": true,
+                "explanation": "Use unique resource name for Database Proxy"
+              },
+              "@aws-cdk/aws-codedeploy:removeAlarmsFromDeploymentGroup": {
+                "recommendedValue": true,
+                "explanation": "Remove CloudWatch alarms from deployment group"
+              },
+              "@aws-cdk/aws-apigateway:authorizerChangeDeploymentLogicalId": {
+                "recommendedValue": true,
+                "explanation": "Include authorizer configuration in the calculation of the API deployment logical ID."
+              },
+              "@aws-cdk/aws-ec2:launchTemplateDefaultUserData": {
+                "recommendedValue": true,
+                "explanation": "Define user data for a launch template by default when a machine image is provided."
+              },
+              "@aws-cdk/aws-secretsmanager:useAttachedSecretResourcePolicyForSecretTargetAttachments": {
+                "recommendedValue": true,
+                "explanation": "SecretTargetAttachments uses the ResourcePolicy of the attached Secret."
+              },
+              "@aws-cdk/aws-redshift:columnId": {
+                "recommendedValue": true,
+                "explanation": "Whether to use an ID to track Redshift column changes"
+              },
+              "@aws-cdk/aws-stepfunctions-tasks:enableEmrServicePolicyV2": {
+                "recommendedValue": true,
+                "explanation": "Enable AmazonEMRServicePolicy_v2 managed policies"
+              },
+              "@aws-cdk/aws-ec2:restrictDefaultSecurityGroup": {
+                "recommendedValue": true,
+                "explanation": "Restrict access to the VPC default security group"
+              },
+              "@aws-cdk/aws-apigateway:requestValidatorUniqueId": {
+                "recommendedValue": true,
+                "explanation": "Generate a unique id for each RequestValidator added to a method"
+              },
+              "@aws-cdk/aws-kms:aliasNameRef": {
+                "recommendedValue": true,
+                "explanation": "KMS Alias name and keyArn will have implicit reference to KMS Key"
+              },
+              "@aws-cdk/aws-kms:applyImportedAliasPermissionsToPrincipal": {
+                "recommendedValue": true,
+                "explanation": "Enable grant methods on Aliases imported by name to use kms:ResourceAliases condition"
+              },
+              "@aws-cdk/aws-autoscaling:generateLaunchTemplateInsteadOfLaunchConfig": {
+                "recommendedValue": true,
+                "explanation": "Generate a launch template when creating an AutoScalingGroup"
+              },
+              "@aws-cdk/core:includePrefixInUniqueNameGeneration": {
+                "recommendedValue": true,
+                "explanation": "Include the stack prefix in the stack name generation process"
+              },
+              "@aws-cdk/aws-efs:denyAnonymousAccess": {
+                "recommendedValue": true,
+                "explanation": "EFS denies anonymous clients accesses"
+              },
+              "@aws-cdk/aws-opensearchservice:enableOpensearchMultiAzWithStandby": {
+                "recommendedValue": true,
+                "explanation": "Enables support for Multi-AZ with Standby deployment for opensearch domains"
+              },
+              "@aws-cdk/aws-lambda-nodejs:useLatestRuntimeVersion": {
+                "recommendedValue": true,
+                "explanation": "Enables aws-lambda-nodejs.Function to use the latest available NodeJs runtime as the default"
+              },
+              "@aws-cdk/aws-efs:mountTargetOrderInsensitiveLogicalId": {
+                "recommendedValue": true,
+                "explanation": "When enabled, mount targets will have a stable logicalId that is linked to the associated subnet."
+              },
+              "@aws-cdk/aws-rds:auroraClusterChangeScopeOfInstanceParameterGroupWithEachParameters": {
+                "recommendedValue": true,
+                "explanation": "When enabled, a scope of InstanceParameterGroup for AuroraClusterInstance with each parameters will change."
+              },
+              "@aws-cdk/aws-appsync:useArnForSourceApiAssociationIdentifier": {
+                "recommendedValue": true,
+                "explanation": "When enabled, will always use the arn for identifiers for CfnSourceApiAssociation in the GraphqlApi construct rather than id."
+              },
+              "@aws-cdk/aws-rds:preventRenderingDeprecatedCredentials": {
+                "recommendedValue": true,
+                "explanation": "When enabled, creating an RDS database cluster from a snapshot will only render credentials for snapshot credentials."
+              },
+              "@aws-cdk/aws-codepipeline-actions:useNewDefaultBranchForCodeCommitSource": {
+                "recommendedValue": true,
+                "explanation": "When enabled, the CodeCommit source action is using the default branch name 'main'."
+              },
+              "@aws-cdk/aws-cloudwatch-actions:changeLambdaPermissionLogicalIdForLambdaAction": {
+                "recommendedValue": true,
+                "explanation": "When enabled, the logical ID of a Lambda permission for a Lambda action includes an alarm ID."
+              },
+              "@aws-cdk/aws-codepipeline:crossAccountKeysDefaultValueToFalse": {
+                "recommendedValue": true,
+                "explanation": "Enables Pipeline to set the default value for crossAccountKeys to false."
+              },
+              "@aws-cdk/aws-codepipeline:defaultPipelineTypeToV2": {
+                "recommendedValue": true,
+                "explanation": "Enables Pipeline to set the default pipeline type to V2."
+              },
+              "@aws-cdk/aws-kms:reduceCrossAccountRegionPolicyScope": {
+                "recommendedValue": true,
+                "explanation": "When enabled, IAM Policy created from KMS key grant will reduce the resource scope to this key only."
+              },
+              "@aws-cdk/pipelines:reduceAssetRoleTrustScope": {
+                "recommendedValue": true,
+                "explanation": "Remove the root account principal from PipelineAssetsFileRole trust policy",
+                "unconfiguredBehavesLike": {
+                  "v2": true
+                }
+              },
+              "@aws-cdk/aws-eks:nodegroupNameAttribute": {
+                "recommendedValue": true,
+                "explanation": "When enabled, nodegroupName attribute of the provisioned EKS NodeGroup will not have the cluster name prefix."
+              },
+              "@aws-cdk/aws-eks:useNativeOidcProvider": {
+                "recommendedValue": true,
+                "explanation": "When enabled, EKS V2 clusters will use the native OIDC provider resource AWS::IAM::OIDCProvider instead of creating the OIDCProvider with a custom resource (iam.OpenIDConnectProvider)."
+              },
+              "@aws-cdk/aws-ec2:ebsDefaultGp3Volume": {
+                "recommendedValue": true,
+                "explanation": "When enabled, the default volume type of the EBS volume will be GP3"
+              },
+              "@aws-cdk/aws-ecs:removeDefaultDeploymentAlarm": {
+                "recommendedValue": true,
+                "explanation": "When enabled, remove default deployment alarm settings"
+              },
+              "@aws-cdk/custom-resources:logApiResponseDataPropertyTrueDefault": {
+                "recommendedValue": false,
+                "explanation": "When enabled, the custom resource used for `AwsCustomResource` will configure the `logApiResponseData` property as true by default"
+              },
+              "@aws-cdk/aws-s3:keepNotificationInImportedBucket": {
+                "recommendedValue": false,
+                "explanation": "When enabled, Adding notifications to a bucket in the current stack will not remove notification from imported stack."
+              },
+              "@aws-cdk/aws-stepfunctions-tasks:useNewS3UriParametersForBedrockInvokeModelTask": {
+                "recommendedValue": true,
+                "explanation": "When enabled, use new props for S3 URI field in task definition of state machine for bedrock invoke model.",
+                "unconfiguredBehavesLike": {
+                  "v2": true
+                }
+              },
+              "@aws-cdk/core:explicitStackTags": {
+                "recommendedValue": true,
+                "explanation": "When enabled, stack tags need to be assigned explicitly on a Stack."
+              },
+              "@aws-cdk/aws-ecs:reduceEc2FargateCloudWatchPermissions": {
+                "recommendedValue": true,
+                "explanation": "When enabled, we will only grant the necessary permissions when users specify cloudwatch log group through logConfiguration"
+              },
+              "@aws-cdk/aws-dynamodb:resourcePolicyPerReplica": {
+                "recommendedValue": true,
+                "explanation": "When enabled will allow you to specify a resource policy per replica, and not copy the source table policy to all replicas"
+              },
+              "@aws-cdk/aws-ec2:ec2SumTImeoutEnabled": {
+                "recommendedValue": true,
+                "explanation": "When enabled, initOptions.timeout and resourceSignalTimeout values will be summed together."
+              },
+              "@aws-cdk/aws-appsync:appSyncGraphQLAPIScopeLambdaPermission": {
+                "recommendedValue": true,
+                "explanation": "When enabled, a Lambda authorizer Permission created when using GraphqlApi will be properly scoped with a SourceArn."
+              },
+              "@aws-cdk/aws-rds:setCorrectValueForDatabaseInstanceReadReplicaInstanceResourceId": {
+                "recommendedValue": true,
+                "explanation": "When enabled, the value of property `instanceResourceId` in construct `DatabaseInstanceReadReplica` will be set to the correct value which is `DbiResourceId` instead of currently `DbInstanceArn`"
+              },
+              "@aws-cdk/core:cfnIncludeRejectComplexResourceUpdateCreatePolicyIntrinsics": {
+                "recommendedValue": true,
+                "explanation": "When enabled, CFN templates added with `cfn-include` will error if the template contains Resource Update or Create policies with CFN Intrinsics that include non-primitive values."
+              },
+              "@aws-cdk/aws-lambda-nodejs:sdkV3ExcludeSmithyPackages": {
+                "recommendedValue": true,
+                "explanation": "When enabled, both `@aws-sdk` and `@smithy` packages will be excluded from the Lambda Node.js 18.x runtime to prevent version mismatches in bundled applications."
+              },
+              "@aws-cdk/aws-stepfunctions-tasks:fixRunEcsTaskPolicy": {
+                "recommendedValue": true,
+                "explanation": "When enabled, the resource of IAM Run Ecs policy generated by SFN EcsRunTask will reference the definition, instead of constructing ARN."
+              },
+              "@aws-cdk/aws-ec2:bastionHostUseAmazonLinux2023ByDefault": {
+                "recommendedValue": true,
+                "explanation": "When enabled, the BastionHost construct will use the latest Amazon Linux 2023 AMI, instead of Amazon Linux 2."
+              },
+              "@aws-cdk/core:aspectStabilization": {
+                "recommendedValue": true,
+                "explanation": "When enabled, a stabilization loop will be run when invoking Aspects during synthesis.",
+                "unconfiguredBehavesLike": {
+                  "v2": true
+                }
+              },
+              "@aws-cdk/aws-route53-targets:userPoolDomainNameMethodWithoutCustomResource": {
+                "recommendedValue": true,
+                "explanation": "When enabled, use a new method for DNS Name of user pool domain target without creating a custom resource."
+              },
+              "@aws-cdk/aws-elasticloadbalancingV2:albDualstackWithoutPublicIpv4SecurityGroupRulesDefault": {
+                "recommendedValue": true,
+                "explanation": "When enabled, the default security group ingress rules will allow IPv6 ingress from anywhere"
+              },
+              "@aws-cdk/aws-iam:oidcRejectUnauthorizedConnections": {
+                "recommendedValue": true,
+                "explanation": "When enabled, the default behaviour of OIDC provider will reject unauthorized connections"
+              },
+              "@aws-cdk/core:enableAdditionalMetadataCollection": {
+                "recommendedValue": true,
+                "explanation": "When enabled, CDK will expand the scope of usage data collected to better inform CDK development and improve communication for security concerns and emerging issues."
+              },
+              "@aws-cdk/aws-lambda:createNewPoliciesWithAddToRolePolicy": {
+                "recommendedValue": false,
+                "explanation": "[Deprecated] When enabled, Lambda will create new inline policies with AddToRolePolicy instead of adding to the Default Policy Statement"
+              },
+              "@aws-cdk/aws-s3:setUniqueReplicationRoleName": {
+                "recommendedValue": true,
+                "explanation": "When enabled, CDK will automatically generate a unique role name that is used for s3 object replication."
+              },
+              "@aws-cdk/pipelines:reduceStageRoleTrustScope": {
+                "recommendedValue": true,
+                "explanation": "Remove the root account principal from Stage addActions trust policy",
+                "unconfiguredBehavesLike": {
+                  "v2": true
+                }
+              },
+              "@aws-cdk/aws-events:requireEventBusPolicySid": {
+                "recommendedValue": true,
+                "explanation": "When enabled, grantPutEventsTo() will use resource policies with Statement IDs for service principals."
+              },
+              "@aws-cdk/core:aspectPrioritiesMutating": {
+                "recommendedValue": true,
+                "explanation": "When set to true, Aspects added by the construct library on your behalf will be given a priority of MUTATING."
+              },
+              "@aws-cdk/aws-dynamodb:retainTableReplica": {
+                "recommendedValue": true,
+                "explanation": "When enabled, table replica will be default to the removal policy of source table unless specified otherwise."
+              },
+              "@aws-cdk/cognito:logUserPoolClientSecretValue": {
+                "recommendedValue": false,
+                "explanation": "When disabled, the value of the user pool client secret will not be logged in the custom resource lambda function logs."
+              },
+              "@aws-cdk/pipelines:reduceCrossAccountActionRoleTrustScope": {
+                "recommendedValue": true,
+                "explanation": "When enabled, scopes down the trust policy for the cross-account action role",
+                "unconfiguredBehavesLike": {
+                  "v2": true
+                }
+              },
+              "@aws-cdk/aws-stepfunctions:useDistributedMapResultWriterV2": {
+                "recommendedValue": true,
+                "explanation": "When enabled, the resultWriterV2 property of DistributedMap will be used insted of resultWriter"
+              },
+              "@aws-cdk/s3-notifications:addS3TrustKeyPolicyForSnsSubscriptions": {
+                "recommendedValue": true,
+                "explanation": "Add an S3 trust policy to a KMS key resource policy for SNS subscriptions."
+              },
+              "@aws-cdk/aws-ec2:requirePrivateSubnetsForEgressOnlyInternetGateway": {
+                "recommendedValue": true,
+                "explanation": "When enabled, the EgressOnlyGateway resource is only created if private subnets are defined in the dual-stack VPC."
+              },
+              "@aws-cdk/aws-ec2-alpha:useResourceIdForVpcV2Migration": {
+                "recommendedValue": false,
+                "explanation": "When enabled, use resource IDs for VPC V2 migration"
+              },
+              "@aws-cdk/aws-s3:publicAccessBlockedByDefault": {
+                "recommendedValue": true,
+                "explanation": "When enabled, setting any combination of options for BlockPublicAccess will automatically set true for any options not defined."
+              },
+              "@aws-cdk/aws-lambda:useCdkManagedLogGroup": {
+                "recommendedValue": true,
+                "explanation": "When enabled, CDK creates and manages loggroup for the lambda function"
+              },
+              "@aws-cdk/aws-elasticloadbalancingv2:networkLoadBalancerWithSecurityGroupByDefault": {
+                "recommendedValue": true,
+                "explanation": "When enabled, Network Load Balancer will be created with a security group by default."
+              },
+              "@aws-cdk/aws-stepfunctions-tasks:httpInvokeDynamicJsonPathEndpoint": {
+                "recommendedValue": true,
+                "explanation": "When enabled, allows using a dynamic apiEndpoint with JSONPath format in HttpInvoke tasks.",
+                "unconfiguredBehavesLike": {
+                  "v2": true
+                }
+              },
+              "@aws-cdk/aws-ecs-patterns:uniqueTargetGroupId": {
+                "recommendedValue": true,
+                "explanation": "When enabled, ECS patterns will generate unique target group IDs to prevent conflicts during load balancer replacement"
+              },
+              "@aws-cdk/aws-route53-patterns:useDistribution": {
+                "recommendedValue": true,
+                "explanation": "Use the `Distribution` resource instead of `CloudFrontWebDistribution`"
+              },
+              "@aws-cdk/aws-cloudfront:defaultFunctionRuntimeV2_0": {
+                "recommendedValue": true,
+                "explanation": "Use cloudfront-js-2.0 as the default runtime for CloudFront Functions"
+              },
+              "@aws-cdk/aws-elasticloadbalancingv2:usePostQuantumTlsPolicy": {
+                "recommendedValue": true,
+                "explanation": "When enabled, HTTPS/TLS listeners use post-quantum TLS policy by default"
+              },
+              "@aws-cdk/core:automaticL1Traits": {
+                "recommendedValue": true,
+                "explanation": "Automatically use the default L1 traits for L1 constructs`",
+                "unconfiguredBehavesLike": {
+                  "v2": true
+                }
+              },
+              "@aws-cdk/aws-batch:defaultToAL2023": {
+                "recommendedValue": true,
+                "explanation": "Use AL2023 as the default imageType for EC2 Batch compute environments instead of the deprecated AL2"
+              },
+              "@aws-cdk/aws-eks:defaultToAL2023": {
+                "recommendedValue": true,
+                "explanation": "Use AL2023 as the default AMI type for EKS managed node groups using non-GPU instance types instead of the deprecated AL2"
+              },
+              "@aws-cdk/core:annotationsInValidationReport": {
+                "recommendedValue": true,
+                "explanation": "Include construct annotations (warnings and errors) in the policy validation report"
+              },
+              "@aws-cdk/core:defaultCrossStackReferences": {
+                "recommendedValue": "weak",
+                "explanation": "Controls whether cross-stack references are strong, weak, or both",
+                "unconfiguredBehavesLike": {
+                  "v2": "strong"
+                }
+              },
+              "@aws-cdk/core:validateAgainstDefaultRules": {
+                "recommendedValue": true,
+                "explanation": "Treat CloudFormation Validate findings as errors"
+              },
+              "@aws-cdk/aws-ecs:removeEmptyLoadBalancers": {
+                "recommendedValue": true,
+                "explanation": "Render an empty `LoadBalancers` array on an ECS service that has no target groups"
+              },
+              "@aws-cdk/aws-cloudfront:defaultViewerProtocolPolicyRedirectToHttps": {
+                "recommendedValue": true,
+                "explanation": "Default Distribution cache behaviors to redirect HTTP viewer requests to HTTPS"
+              },
+              "@aws-cdk/aws-apigateway:logGroupDestinationArnWithoutWildcard": {
+                "recommendedValue": true,
+                "explanation": "Render the API Gateway access log destination ARN without the trailing `:*`"
+              },
+              "@aws-cdk/aws-stepfunctions-tasks:evaluateExpressionDedicatedFunction": {
+                "recommendedValue": true,
+                "explanation": "When enabled, each EvaluateExpression task gets its own Lambda function",
+                "unconfiguredBehavesLike": {
+                  "v2": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "no_stack_dependency_on_removed_entry": true,
+      "all_other_file_bytes_unchanged": true,
+      "file_inventory_count": 16
+    }
+  ],
+  "full_audit_inventory": {
+    "path": "artifacts/model-cache-deployment/20261230T011455Z/audit-inventory.proposed.json",
+    "sha256": "90272921bf0fb0dd7497ad7a8e49596fae80fd15c1190676f9dd7efa83277410",
+    "count": 2884,
+    "historical_unchanged_count": 2542,
+    "not_a_cleanup_dependency": true
+  },
+  "pin_inventory": {
+    "path": "evaluations/model-cache/deployment.proposed.json",
+    "field": "pinned_files",
+    "file_sha256": "2b571dd0ca8428e58ec9fe4dfaef4c1f26214f3d420a807767d7716c2472a486",
+    "count": 98,
+    "historical_unchanged_count": 2542,
+    "historical_pinned_count": 32,
+    "incidental_paths_not_execution_pinned": [
+      "artifacts/.DS_Store",
+      "artifacts/agentcore/.DS_Store",
+      "artifacts/agentcore/__pycache__/invocation_budget.cpython-312.pyc",
+      "artifacts/agentcore/__pycache__/recovery_operator.cpython-312.pyc",
+      "artifacts/agentcore/__pycache__/v4_preflight.cpython-312.pyc",
+      "artifacts/agentcore/__pycache__/v5_final_verify.cpython-312.pyc",
+      "artifacts/agentcore/__pycache__/v5_preflight.cpython-312.pyc",
+      "artifacts/aws-datasets/.DS_Store",
+      "artifacts/bedrock-streaming/.DS_Store",
+      "artifacts/bedrock-streaming/recovery/operator/__pycache__/baseline.cpython-312.pyc",
+      "artifacts/bedrock-streaming/recovery/operator/__pycache__/single_target.cpython-312.pyc",
+      "artifacts/bedrock-streaming/recovery/operator/__pycache__/supervisor.cpython-312.pyc",
+      "artifacts/full-live/.DS_Store",
+      "artifacts/m5-closeout-checks/.DS_Store",
+      "artifacts/milestone-5/.DS_Store",
+      "artifacts/q18-recovery-completion-verification/.DS_Store",
+      "artifacts/q18-recovery-verification/.DS_Store",
+      "artifacts/ui-shared/.DS_Store",
+      "evaluations/.DS_Store"
+    ],
+    "bytes": 158318938
+  },
+  "source_sha256": "d8c9568535a1487a79b182bee1849ba3f68ba8c19db6e1cbfaa7d7ca606cb9b9",
+  "cache": {
+    "enabled": true,
+    "ttl_seconds": 300.0,
+    "capacity": 128
+  },
+  "runtime_session_reuse": {
+    "idle_seconds": 540,
+    "max_lifetime_seconds": 1740,
+    "capacity": 32
+  },
+  "runtime_lifecycle": {
+    "idle_seconds": 600,
+    "max_lifetime_seconds": 1800
+  },
+  "administrator_evidence": {
+    "path": "artifacts/model-cache-deployment/20261230T011455Z/administrator.active.json",
+    "present": false,
+    "effective_workload_access_verified": false
+  },
+  "aws_mutations": 0,
+  "live_invocations": 0,
+  "offline_verification_passed": true
+}

@@ -855,3 +855,52 @@ def test_observation_writer_preserves_timestamps_and_redaction_and_is_bounded(
     assert not (
         boundary.output / "model-observations/nova-lite.get_inference_profile.json"
     ).exists()
+
+
+@pytest.mark.parametrize(
+    "requested_id,returned_id,allowed",
+    [
+        ("qwen.qwen3-235b-a22b-2507-v1:0", "qwen.qwen3-235b-a22b-2507-v1", True),
+        ("qwen.qwen3-235b-a22b-2507-v1:0", "qwen.qwen3-235b-a22b-2507-v1:0", True),
+        ("qwen.qwen3-235b-a22b-2507-v1:0", "qwen.qwen3-235b-a22b-2507-v1:1", False),
+        ("qwen.qwen3-235b-a22b-2507-v1:0", "qwen.qwen3-235b-a22b-2507-v2", False),
+        ("qwen.qwen3-235b-a22b-2507-v1:0", "amazon.nova-lite-v1", False),
+        ("qwen.qwen3-235b-a22b-2507-v1:1", "qwen.qwen3-235b-a22b-2507-v1", False),
+        ("qwen.qwen3-235b-a22b-2507-v1:1", "qwen.qwen3-235b-a22b-2507-v1:0", False),
+    ],
+)
+def test_actual_native_qwen_availability_alias_never_changes_versioned_target(
+    requested_id: str, returned_id: str, allowed: bool
+) -> None:
+    # Authored from the retained GetFoundationModelAvailability response. The
+    # native model has no inference profile; exact invocation/role ARNs stay :0.
+    reply = {
+        "modelId": returned_id,
+        "agreementAvailability": {"status": "AVAILABLE"},
+        "authorizationStatus": "AUTHORIZED",
+        "entitlementAvailability": "AVAILABLE",
+        "regionAvailability": "AVAILABLE",
+    }
+    calls: list[dict[str, Any]] = []
+
+    class Bedrock:
+        def get_foundation_model_availability(self, **parameters: Any) -> dict[str, Any]:
+            calls.append(parameters)
+            return reply
+
+    model = SimpleNamespace(
+        key="qwen3-235b",
+        settings=SimpleNamespace(model_id=requested_id),
+        model_resource_arns=(f"arn:aws:bedrock:us-west-2::foundation-model/{requested_id}",),
+    )
+    reads = SimpleNamespace(client=lambda name: Bedrock())
+    if allowed:
+        result = module.verify_model_access(reads, (model,))
+        assert result[model.key]["developer_availability"] == reply
+        assert result[model.key]["effective_workload_inference_verified"] is False
+    else:
+        with pytest.raises(DeploymentError, match="availability"):
+            module.verify_model_access(reads, (model,))
+    assert calls == [{"modelId": requested_id}]
+    assert model.settings.model_id == requested_id
+    assert model.model_resource_arns[0].endswith("/" + requested_id)

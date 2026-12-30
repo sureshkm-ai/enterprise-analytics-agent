@@ -200,7 +200,7 @@ questions can be billed. No new provisioned capacity is proposed.
 Agent/package source commit: **4b46da9eab6f22d5435bd16e32f2aaf52be91407**,
 verified by [push CI 52660700885](https://github.com/sureshkm-ai/enterprise-analytics-agent/actions/runs/52660700885)
 (**2,570 passed, 85 deselected**, plus all quality/synthesis checks). The separate
-operator-only availability correction and its CI are recorded in progress; it
+operator-only availability corrections and their CI are recorded in progress; it
 changes no agent source, dependency, model configuration or archive byte.
 
 - Fresh ZIP: **e7709ae5cb7f16fda858518e70a0597584f934e096f20aac8d3faca54f0e9b44**,
@@ -229,8 +229,9 @@ operator's executable-input allowlist. No stack depends on it; every non-manifes
 byte, template and asset is identical. The raw → execution manifest hashes and
 exact removed entry are recorded in the release proof. The first rejected freeze
 and subsequent Nova availability-validation failure remain under `freeze-failed-01`
-and `freeze-failed-02`. Nova's observed versionless availability ID is accepted only
-for the reviewed explicit `amazon.nova-lite-v1:0` request; its profile still must
+and `freeze-failed-02`. The observed versionless availability IDs are accepted only for explicit
+`amazon.nova-lite-v1:0` and `qwen.qwen3-235b-a22b-2507-v1:0` requests. The native
+Qwen invocation ID/role ARN stay version-pinned, and Nova's profile must still
 match all three exact versioned ARNs. Other model/version mismatches fail closed,
 with each raw profile/availability response retained before validation.
 
@@ -353,6 +354,7 @@ and a new interactive allowance are distinct scopes.
 Official requirements checked during implementation:
 [AgentCore sessions](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html),
 [Runtime invocation](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_InvokeAgentRuntime.html),
+[model availability](https://docs.aws.amazon.com/boto3/latest/reference/services/bedrock/client/get_foundation_model_availability.html),
 [CDK Runtime](https://docs.aws.amazon.com/cdk/api/v2/python/aws_cdk.aws_bedrockagentcore/CfnRuntime.html),
 [IAM simulation](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing-policies.html),
 [principal ARN conditions](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-principalarn).

@@ -84,10 +84,15 @@ missing permissions. Retained `final-read-only-preflight/` diagnostics and the
 original availability response establish the behavior. The operator now accepts
 only this proven Nova :0 alias while requiring exact profile/versioned destinations;
 wrong models/versions still fail. Each bounded redacted raw response is retained
-before validation. Ten realistic regressions cover this behavior and diagnostic
-preservation. Final current `poetry run pytest`: **2,580 passed, 85 deselected,
-zero selected skips**, 86.40s (`/private/tmp/model-cache-deployment-operator-final.log`).
-Lockfile, Ruff, format (**246 files**), mypy (**192 files**) and diff checks passed.
+before validation. Auditing all ten retained responses also established the exact
+versionless alias for `qwen.qwen3-235b-a22b-2507-v1:0`; the other eight IDs match
+exactly. The finite two-entry alias table preserves both versioned inference IDs
+and role ARNs, with no general version stripping. Seventeen realistic regressions
+cover both aliases, wrong versions/models and diagnostic preservation. Final
+current `poetry run pytest`: **2,587 passed, 85 deselected, zero selected skips**,
+86.26s (`/private/tmp/model-cache-deployment-final-verified.log`). The preceding
+Nova-only run was 2,580 passed in 86.40s. Lockfile, Ruff, format (**246 files**),
+mypy (**192 files**) and diff checks passed.
 The agent source/ZIP and CDK code are unchanged. Corrected operator pins/CI and
 fresh read-only preflight are required before the final release freeze; the earlier
 unapproved plan/release/audit are preserved under `freeze-failed-02/`.

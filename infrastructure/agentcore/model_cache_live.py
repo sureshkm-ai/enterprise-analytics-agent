@@ -208,14 +208,14 @@ def verify_model_access(
         availability = client.get_foundation_model_availability(modelId=identifier)
         if diagnostic is not None:
             diagnostic(model.key, "get_foundation_model_availability", availability)
-        # AWS returns this proven versionless availability identifier for Nova
-        # Lite :0. The actual inference target and all profile destination ARNs
-        # remain version-pinned; no other model/version receives alias matching.
-        availability_ids = (
-            (identifier, "amazon.nova-lite-v1")
-            if identifier == "amazon.nova-lite-v1:0"
-            else (identifier,)
-        )
+        # These exact version-zero aliases are established by retained AWS
+        # availability responses. Invocation IDs, role resources and profile
+        # destinations remain version-pinned; never strip versions generically.
+        versionless_availability = {
+            "amazon.nova-lite-v1:0": "amazon.nova-lite-v1",
+            "qwen.qwen3-235b-a22b-2507-v1:0": "qwen.qwen3-235b-a22b-2507-v1",
+        }
+        availability_ids = (identifier, versionless_availability.get(identifier, identifier))
         if (
             availability.get("modelId") not in availability_ids
             or availability.get("authorizationStatus") != "AUTHORIZED"

@@ -5,6 +5,8 @@ import hashlib
 import json
 import threading
 import time
+from copy import deepcopy
+from datetime import UTC, datetime
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
@@ -707,3 +709,149 @@ def test_fresh_profile_destinations_and_developer_access_are_checked_without_cla
         result = module.verify_model_access(reads, (model,))
         assert result["reviewed-model"]["effective_workload_inference_verified"] is False
         assert calls[-1] == ("availability", {"modelId": "provider.model"})
+
+
+def nova_inspection(
+    returned_id: str = "amazon.nova-lite-v1", *, requested_id: str = "us.amazon.nova-lite-v1:0"
+) -> tuple[Any, Any, list[tuple[str, dict[str, Any]]]]:
+    """Authored equivalent of the retained actual AWS Nova availability reply."""
+    destination = requested_id.removeprefix("us.")
+    destinations = [
+        f"arn:aws:bedrock:{region}::foundation-model/{destination}"
+        for region in ("us-west-2", "us-east-1", "us-east-2")
+    ]
+    profile = {
+        "inferenceProfileId": requested_id,
+        "inferenceProfileArn": (
+            f"arn:aws:bedrock:us-west-2:453711491609:inference-profile/{requested_id}"
+        ),
+        "status": "ACTIVE",
+        "models": [{"modelArn": arn} for arn in destinations],
+        "createdAt": datetime(2025, 1, 1, tzinfo=UTC),
+    }
+    availability = {
+        "modelId": returned_id,
+        "agreementAvailability": {"status": "AVAILABLE"},
+        "authorizationStatus": "AUTHORIZED",
+        "entitlementAvailability": "AVAILABLE",
+        "regionAvailability": "AVAILABLE",
+        "ResponseMetadata": {"RequestId": "actual-nova-inspection-request", "HTTPStatusCode": 200},
+    }
+    calls: list[tuple[str, dict[str, Any]]] = []
+
+    class Bedrock:
+        def get_inference_profile(self, **kwargs: Any) -> dict[str, Any]:
+            calls.append(("profile", kwargs))
+            return deepcopy(profile)
+
+        def get_foundation_model_availability(self, **kwargs: Any) -> dict[str, Any]:
+            calls.append(("availability", kwargs))
+            return deepcopy(availability)
+
+    model = SimpleNamespace(
+        key="nova-lite",
+        settings=SimpleNamespace(model_id=requested_id),
+        model_resource_arns=tuple([profile["inferenceProfileArn"], *destinations]),
+    )
+    return model, SimpleNamespace(client=lambda name: Bedrock()), calls
+
+
+@pytest.mark.parametrize("returned_id", ["amazon.nova-lite-v1", "amazon.nova-lite-v1:0"])
+def test_actual_nova_availability_alias_preserves_exact_versioned_inference_target(
+    returned_id: str,
+) -> None:
+    model, reads, calls = nova_inspection(returned_id)
+    observations = []
+    result = module.verify_model_access(
+        reads, (model,), diagnostic=lambda *values: observations.append(values)
+    )
+    assert model.settings.model_id == "us.amazon.nova-lite-v1:0"
+    assert calls == [
+        ("profile", {"inferenceProfileIdentifier": "us.amazon.nova-lite-v1:0"}),
+        ("availability", {"modelId": "amazon.nova-lite-v1:0"}),
+    ]
+    assert len(result["nova-lite"]["profile"]["models"]) == 3
+    assert all(
+        item["modelArn"].endswith("/amazon.nova-lite-v1:0")
+        for item in result["nova-lite"]["profile"]["models"]
+    )
+    assert result["nova-lite"]["developer_availability"]["modelId"] == returned_id
+    assert [values[1] for values in observations] == [
+        "get_inference_profile",
+        "get_foundation_model_availability",
+    ]
+    assert result["nova-lite"]["effective_workload_inference_verified"] is False
+
+
+@pytest.mark.parametrize(
+    "requested_id,returned_id",
+    [
+        ("us.amazon.nova-lite-v1:0", "amazon.nova-lite-v1:1"),
+        ("us.amazon.nova-lite-v1:0", "amazon.nova-lite-v2"),
+        ("us.amazon.nova-lite-v1:0", "amazon.nova-pro-v1"),
+        ("us.amazon.nova-lite-v1:1", "amazon.nova-lite-v1"),
+        ("us.amazon.nova-lite-v1:1", "amazon.nova-lite-v1:0"),
+        ("us.provider.model:0", "provider.model"),
+    ],
+)
+def test_wrong_model_or_version_is_rejected_after_raw_availability_is_retained(
+    loaded: module.Loaded,
+    requested_id: str,
+    returned_id: str,
+) -> None:
+    model, reads, calls = nova_inspection(returned_id, requested_id=requested_id)
+    boundary = module.LiveBoundaries(loaded, loaded.root / "preflight")
+    with pytest.raises(DeploymentError, match="availability is not verified"):
+        module.verify_model_access(reads, (model,), diagnostic=boundary._record_model_observation)
+    evidence = boundary.output / "model-observations"
+    profile = json.loads((evidence / "nova-lite.get_inference_profile.json").read_bytes())
+    availability = json.loads(
+        (evidence / "nova-lite.get_foundation_model_availability.json").read_bytes()
+    )
+    assert profile["response"]["inferenceProfileId"] == requested_id
+    assert availability["response"]["modelId"] == returned_id
+    assert availability["aws_request_id"] == "actual-nova-inspection-request"
+    assert [operation for operation, _ in calls] == ["profile", "availability"]
+
+
+def test_invalid_profile_observation_is_recorded_before_routing_rejection(
+    loaded: module.Loaded,
+) -> None:
+    model, reads, calls = nova_inspection()
+    model.model_resource_arns = (*model.model_resource_arns[:-1], "wrong-versioned-destination")
+    boundary = module.LiveBoundaries(loaded, loaded.root / "preflight")
+    with pytest.raises(DeploymentError, match="routing differs"):
+        module.verify_model_access(reads, (model,), diagnostic=boundary._record_model_observation)
+    files = list((boundary.output / "model-observations").glob("*.json"))
+    assert len(files) == 1 and "get_inference_profile" in files[0].name
+    assert json.loads(files[0].read_bytes())["response"]["status"] == "ACTIVE"
+    assert len(calls) == 1
+
+
+def test_observation_writer_preserves_timestamps_and_redaction_and_is_bounded(
+    loaded: module.Loaded,
+) -> None:
+    boundary = module.LiveBoundaries(loaded, loaded.root / "preflight")
+    payload = {
+        "modelId": "amazon.nova-lite-v1",
+        "createdAt": datetime(2025, 1, 1, tzinfo=UTC),
+        "credentials": "NEVER_LOG_CREDENTIALS",
+        "ResponseMetadata": {
+            "RequestId": "safe-request-id",
+            "HTTPStatusCode": 200,
+            "HTTPHeaders": {"authorization": "NEVER_LOG_AUTHORIZATION"},
+        },
+    }
+    boundary._record_model_observation("nova-lite", "get_foundation_model_availability", payload)
+    path = boundary.output / "model-observations/nova-lite.get_foundation_model_availability.json"
+    result = json.loads(path.read_bytes())
+    assert result["response"]["createdAt"] == "2025-01-01T00:00:00+00:00"
+    assert result["aws_request_id"] == "safe-request-id" and result["aws_http_status"] == 200
+    assert "NEVER_LOG" not in path.read_text()
+    with pytest.raises(DeploymentError, match="bounded size"):
+        boundary._record_model_observation(
+            "nova-lite", "get_inference_profile", {"unexpected": "x" * (128 * 1024)}
+        )
+    assert not (
+        boundary.output / "model-observations/nova-lite.get_inference_profile.json"
+    ).exists()

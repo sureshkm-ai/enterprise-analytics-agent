@@ -64,9 +64,38 @@ Actual verification in enterprise-analytics Python **3.12.16** / Poetry **2.3.1*
   artifact/evaluation files** matched the initial SHA-256 inventory. New evidence
   and proposed validation files are separate; historical bytes remain unchanged.
 
+Source checkpoint **4b46da9eab6f22d5435bd16e32f2aaf52be91407** is pushed and
+passed [push CI 52660700885](https://github.com/sureshkm-ai/enterprise-analytics-agent/actions/runs/52660700885):
+**2,570 passed, 85 deselected**, 128.77s, plus lint/format/types/three syntheses.
+Only after that success, two fresh offline ARM64 builds matched exactly:
+**e7709ae5cb7f16fda858518e70a0597584f934e096f20aac8d3faca54f0e9b44**,
+**39,351,163 bytes**, under task `candidate/` and `reproducibility/`. No older ZIP
+was reused. All ten proposed targets synthesized; all four restoration templates
+exactly reproduce the captured originals. Separate execution assemblies remove
+only an unreferenced CDK feature-report manifest entry; raw syntheses/templates/
+assets are retained unchanged, with normalization proof. The first unapproved
+freeze failure is retained under `freeze-failed-01/`.
+
+The final read-only operator preflight caught a narrow validation issue: Nova's
+availability response identifies `amazon.nova-lite-v1` when queried for
+`amazon.nova-lite-v1:0`; its ACTIVE profile still binds all three exact `:0` model
+ARNs. This is a local identity-comparison error, not an AWS denial or evidence of
+missing permissions. Retained `final-read-only-preflight/` diagnostics and the
+original availability response establish the behavior. The operator now accepts
+only this proven Nova :0 alias while requiring exact profile/versioned destinations;
+wrong models/versions still fail. Each bounded redacted raw response is retained
+before validation. Ten realistic regressions cover this behavior and diagnostic
+preservation. Final current `poetry run pytest`: **2,580 passed, 85 deselected,
+zero selected skips**, 86.40s (`/private/tmp/model-cache-deployment-operator-final.log`).
+Lockfile, Ruff, format (**246 files**), mypy (**192 files**) and diff checks passed.
+The agent source/ZIP and CDK code are unchanged. Corrected operator pins/CI and
+fresh read-only preflight are required before the final release freeze; the earlier
+unapproved plan/release/audit are preserved under `freeze-failed-02/`.
+
 No new campaign ledger/claim, upload, resource mutation, Athena query or model/
-Runtime invocation has run. Source CI and fresh archive/release freeze follow this
-verified source checkpoint; they are separate from the merged main CI above.
+Runtime invocation has run. Source and operator/preparation CI are separate from
+the merged main CI above. Administrator evidence and explicit execution approval
+remain required; inspection denial is not a reason to add duplicate grants.
 
 **Exact next task:** finish full offline verification and exact-commit source CI,
 freeze a fresh reproducible ARM64 archive/configuration/assemblies and restoration
@@ -3486,13 +3515,13 @@ Historical milestone 2 branch creation was initially denied by the sandbox's rea
 
 Milestone 2 introduced no AWS credentials, calls, deployment, Athena adapter, or Bedrock/AgentCore integration. Milestone 2 used an application-controlled in-memory snapshot; there is no production policy service, FX, as-of history, streaming, or complete financial/cumulative physical-return ledger. Over-refunds can produce negative net revenue/AOV. Present optional return files are validated even when another metric is queried.
 
-## Exact next task
+## Historical client-repair next task — November 15 allowance now expired
 
-The repaired workbench is running at **http://127.0.0.1:8501/?mode=live** with
-Nova Lite, DeepSeek V3.2, Qwen3 235B and Mistral Large 3 enabled in both modes.
-Refresh an older page. The recorded counter remains **24/40**, leaving **14 ordinary
-questions** until November 15, 2026, 5:59 p.m. CST. New submissions are manual,
-separate paid attempts; nothing was retried. Keep unknown/correctness failures and
+At that repair checkpoint the workbench ran at **http://127.0.0.1:8501/?mode=live**
+with Nova Lite, DeepSeek V3.2, Qwen3 235B and Mistral Large 3 enabled in both modes.
+The recorded counter was **24/40**, leaving **14 ordinary questions** until
+November 15, 2026, 5:59 p.m. CST. Those questions were manual, separate paid
+attempts; nothing was retried. Keep unknown/correctness failures and
 all six failed-acceptance models paused. Preserve the original deployment, budget,
 protected cleanup/reserve, ledgers and evidence. The precise word-stream fallback
 causes for attempts 21/22 and the remote outcome of timed-out attempt24 remain

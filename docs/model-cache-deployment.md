@@ -153,6 +153,11 @@ cache, browser or source-integrity failure stops ordinary dispatch and triggers
 restoration. Drain active work within its bounded budget before mutation; never
 unlock a still-running question. If unresolved, retain the claim and use the
 documented restoration-only command after inspecting the process evidence.
+For an authorization failure preserve the complete parent and nested CloudTrail
+`responseElements.message`, principal/action/resource/conditions and workload
+diagnostics before proposing any further permission. Collection is bounded and
+CloudTrail can arrive late; unavailable evidence is a blocker to diagnosis, not
+proof of a missing grant. Do not repeat deployments to probe authorization.
 
 Restore every attempted existing target to its captured original f275/xnQi
 template, code version, configuration and role permissions. Restoration creates
@@ -192,11 +197,158 @@ questions can be billed. No new provisioned capacity is proposed.
 
 ## Release record and commands
 
-The source verification checkpoint is in preparation. The final section will bind
-the exact pushed/CI-verified source, two identical fresh builds, assembly inventory,
-review/preparation SHA-256, campaign expiry, read-only preflight, administrator
-report path and execution/restoration commands before approval is requested.
-No approval or evidence file is fabricated by offline preparation.
+Agent/package source commit: **4b46da9eab6f22d5435bd16e32f2aaf52be91407**,
+verified by [push CI 52660700885](https://github.com/sureshkm-ai/enterprise-analytics-agent/actions/runs/52660700885)
+(**2,570 passed, 85 deselected**, plus all quality/synthesis checks). The separate
+operator-only availability correction and its CI are recorded in progress; it
+changes no agent source, dependency, model configuration or archive byte.
+
+- Fresh ZIP: **e7709ae5cb7f16fda858518e70a0597584f934e096f20aac8d3faca54f0e9b44**,
+  **39,351,163 bytes**, `artifacts/model-cache-deployment/20261230T011455Z/candidate/agent.zip`.
+  The independent `reproducibility/agent.zip` build is byte-identical.
+- Agent source closure: **d8c9568535a1487a79b182bee1849ba3f68ba8c19db6e1cbfaa7d7ca606cb9b9**.
+- Review: **04c048a7946c2944564b85b01525859b4d0f7c076a3d7805290785c5933123ef**,
+  [review.proposed.json](../evaluations/model-cache/review.proposed.json).
+- Final preparation and exact file pins:
+  [deployment.proposed.json](../evaluations/model-cache/deployment.proposed.json),
+  with the canonical preparation SHA in
+  [release.proposed.json](../evaluations/model-cache/release.proposed.json).
+- Campaign: **bedrock-stream-model-cache-20261230-01**, maximum **40**, expiry
+  **2027-01-04T23:59:00Z**. Start only with at least **10 hours** remaining for
+  deployment, both TTL windows, evaluation and mandatory cleanup. Expiry and
+  unconsumed quota do not authorize any additional call.
+- New key: `releases/e7709ae5cb7f16fda858518e70a0597584f934e096f20aac8d3faca54f0e9b44/agent.zip`.
+  It is **not uploaded**. There is no candidate S3 VersionId yet; never guess it.
+- Four-update restoration: original **f2755c33d5bbbef44d834628b974c1c71b7313374c9e7835b4b7ce66238a2a6a** /
+  **xnQiGsnGRkgFV3ktJ2DfhUbOClx9gVEn**, with original c136/GSY read permissions
+  preserved. Both raw and normalized execution assemblies are retained separately.
+
+Normal CDK synthesis includes an unreferenced `cdk:feature-flag-report` informational
+manifest artifact. Execution copies remove only that entry to satisfy the strict
+operator's executable-input allowlist. No stack depends on it; every non-manifest
+byte, template and asset is identical. The raw → execution manifest hashes and
+exact removed entry are recorded in the release proof. The first rejected freeze
+and subsequent Nova availability-validation failure remain under `freeze-failed-01`
+and `freeze-failed-02`. Nova's observed versionless availability ID is accepted only
+for the reviewed explicit `amazon.nova-lite-v1:0` request; its profile still must
+match all three exact versioned ARNs. Other model/version mismatches fail closed,
+with each raw profile/availability response retained before validation.
+
+The complete historical/source/build audit is retained separately from critical
+execution pins. Restoration does not depend on the disposable new archive, source
+fingerprint, raw build directories or canonical inputs. Incidental Finder/Python
+cache files are checked during preservation, not made deployment prerequisites.
+Required trusted operator files, review/claim, original artifacts and restoration
+assemblies remain strictly pinned. No approval file or active administrator report
+is fabricated by preparation.
+
+From the original checkout, the offline check creates no AWS clients or ledger:
+
+```sh
+conda activate enterprise-analytics
+poetry run python -m infrastructure.agentcore.model_cache_live \
+  --plan evaluations/model-cache/deployment.proposed.json verify-offline
+```
+
+A fresh read-only check uses a **new** evidence directory:
+
+```sh
+poetry run python -m infrastructure.agentcore.model_cache_live \
+  --plan evaluations/model-cache/deployment.proposed.json preflight \
+  --read-only-aws \
+  --output artifacts/model-cache-deployment/20261230T011455Z/preflight-before-execution
+```
+
+Read-only completion can report `administrator_ready=false`; that does not establish
+deployment readiness. Mutation always repeats preflight and blocks until a passing,
+current administrator report and exact execution approval are both available.
+
+For the administrator, in an approved CloudShell checkout of this proposal, inspect
+and apply only proven missing additions from
+[role permissions](../evaluations/model-cache/permissions.roles.additions.proposed.json),
+[AgentCore permissions](../evaluations/model-cache/permissions.agentcore.additions.proposed.json),
+[optional exact-key code permissions](../evaluations/model-cache/permissions.code.additions.proposed.json)
+and the additive trust statement in
+[the bundle](../evaluations/model-cache/permissions.additions.proposed.json).
+Then run this **read-only** collector; it makes no policy changes or model calls:
+
+```sh
+sha256sum infrastructure/agentcore/model_cache_admin.py \
+  evaluations/model-cache/permissions.additions.proposed.json
+python3 infrastructure/agentcore/model_cache_admin.py --administrator-read-only \
+  --proposal evaluations/model-cache/permissions.additions.proposed.json \
+  --output administrator.active.json
+```
+
+Required collector SHA: **2df2c5aaf63b065a2e6a80f167bcf3ce066d98102f59b920307f23840c85b4e9**.
+Required bundle byte SHA: **4af6a69e47cd0b8b32a183a6cd3a50fab7ab7d7e3f12b5812b7bda20199b94f3**.
+Download the report to
+`artifacts/model-cache-deployment/20261230T011455Z/administrator.active.json`.
+The independent validator requires observation within 24 hours, exact role/account/
+proposal/collector bindings, complete current policy inventories, concrete allowed
+simulation results and preserved trust. Existing broader grants can pass without
+attaching the optional duplicate document. Simulation is not live inference.
+
+**Only after the owner's exact approval**, record it in
+`artifacts/model-cache-deployment/20261230T011455Z/approval.json`, with the final
+review and preparation hashes, maximum 40, `approved=true` and matching expiry
+(`2027-01-04T23:59:00+00:00` for the approval schema). Record the owner's approval
+reference; do not create this file as an offline shortcut. Execute once:
+
+```sh
+poetry run python -m infrastructure.agentcore.model_cache_live \
+  --plan evaluations/model-cache/deployment.proposed.json execute \
+  --execute-approved \
+  --approval artifacts/model-cache-deployment/20261230T011455Z/approval.json \
+  --output artifacts/model-cache-deployment/20261230T011455Z/operations-approved-01
+```
+
+The operator conditionally uploads once, binds the actual returned VersionId,
+supervises six creations/four updates and starts the **real Workbench** on
+**http://127.0.0.1:8512/?mode=live**. Drive only the exact next reviewed model/mode/
+question. Retain per-case browser evidence with case/request/review/plan IDs,
+model selection, readable provider words and cleared-composer observations under
+`operations-approved-01/browser/`. Machine receipts independently grade the full
+structured plan/results, model-call usage, cache/query/session evidence and waits.
+Do not generate browser proof from HTTP-only results or retry a failed question.
+
+After interruption inspect the retained claim/process journal, wait for in-flight
+accounting and unresolved deployments, then use restoration-only (no upload or
+new ordinary dispatch):
+
+```sh
+poetry run python -m infrastructure.agentcore.model_cache_live \
+  --plan evaluations/model-cache/deployment.proposed.json restore \
+  --execute-approved \
+  --approval artifacts/model-cache-deployment/20261230T011455Z/approval.json \
+  --operation artifacts/model-cache-deployment/20261230T011455Z/operations-approved-01 \
+  --output artifacts/model-cache-deployment/20261230T011455Z/restoration-recovery-01
+```
+
+Do not start a second controller while the first is active. Both commands require
+new report directories and preserve the durable original claim. Recovery never
+resets the ledger or repeats an already consumed protected smoke.
+
+The operator owns the UI during validation; do not replace its server. After a
+successful workflow has returned, this standalone command uses the actual bound
+release and completed validation allowance:
+
+```sh
+poetry run python -m enterprise_analytics_agent.ui --allow-live --port 8512 \
+  --streaming-review evaluations/model-cache/review.proposed.json \
+  --streaming-releases artifacts/model-cache-deployment/20261230T011455Z/operations-approved-01/releases.bound.json \
+  --streaming-approval artifacts/model-cache-deployment/20261230T011455Z/approval.json \
+  --streaming-validation-plan evaluations/model-cache/validation.proposed.json \
+  --canonical-dir artifacts/milestone-5/canonical/retail-v1 \
+  --metric-cache --metric-cache-ttl 300 --metric-cache-capacity 128
+```
+
+Do not restart the active workflow between cache-anchor cases: a new Local
+cache/session map cannot prove the required hit/TTL sequence. The reviewed workflow
+must restore on a failed/incomplete sequence; do not replay cases. After all fixed cases are claimed,
+this validation-only UI permits no further ordinary questions. Remaining protected/
+unavailable slots are not a manual allowance. Accepted deployment/report viewing
+and a new interactive allowance are distinct scopes.
 
 Official requirements checked during implementation:
 [AgentCore sessions](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html),

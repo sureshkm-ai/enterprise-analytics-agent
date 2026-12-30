@@ -178,7 +178,12 @@ def unresolved_process_guard(value: dict[str, Any]) -> bool:
     )
 
 
-def verify_model_access(reads: Any, models: tuple[Any, ...]) -> dict[str, Any]:
+def verify_model_access(
+    reads: Any,
+    models: tuple[Any, ...],
+    *,
+    diagnostic: Callable[[str, str, dict[str, Any]], None] | None = None,
+) -> dict[str, Any]:
     """Fresh routing and developer availability, explicitly not workload inference."""
     observations: dict[str, Any] = {}
     client = reads.client("bedrock")
@@ -187,6 +192,8 @@ def verify_model_access(reads: Any, models: tuple[Any, ...]) -> dict[str, Any]:
         observation: dict[str, Any] = {"effective_workload_inference_verified": False}
         if identifier.startswith("us."):
             profile = client.get_inference_profile(inferenceProfileIdentifier=identifier)
+            if diagnostic is not None:
+                diagnostic(model.key, "get_inference_profile", profile)
             expected = set(model.model_resource_arns) - {
                 f"arn:aws:bedrock:{REGION}:{ACCOUNT}:inference-profile/{identifier}"
             }
@@ -199,8 +206,18 @@ def verify_model_access(reads: Any, models: tuple[Any, ...]) -> dict[str, Any]:
             observation["profile"] = profile
             identifier = identifier.removeprefix("us.")
         availability = client.get_foundation_model_availability(modelId=identifier)
+        if diagnostic is not None:
+            diagnostic(model.key, "get_foundation_model_availability", availability)
+        # AWS returns this proven versionless availability identifier for Nova
+        # Lite :0. The actual inference target and all profile destination ARNs
+        # remain version-pinned; no other model/version receives alias matching.
+        availability_ids = (
+            (identifier, "amazon.nova-lite-v1")
+            if identifier == "amazon.nova-lite-v1:0"
+            else (identifier,)
+        )
         if (
-            availability.get("modelId") != identifier
+            availability.get("modelId") not in availability_ids
             or availability.get("authorizationStatus") != "AUTHORIZED"
             or availability.get("agreementAvailability", {}).get("status") != "AVAILABLE"
             or availability.get("entitlementAvailability") != "AVAILABLE"
@@ -516,6 +533,30 @@ class LiveBoundaries:
         assert self.pool is not None
         return self.pool.view(time.monotonic() + seconds, phase)
 
+    def _record_model_observation(
+        self, model_key: str, operation: str, response: dict[str, Any]
+    ) -> None:
+        """Retain at most two bounded, redacted observations per selected model."""
+        if re.fullmatch(r"[a-z][a-z0-9-]{0,63}", model_key) is None or operation not in {
+            "get_inference_profile",
+            "get_foundation_model_availability",
+        }:
+            raise DeploymentError("Unexpected model-inspection diagnostic identity")
+        metadata = response.get("ResponseMetadata", {})
+        value = _redact(
+            {
+                "observed_at": datetime.now(UTC),
+                "model_key": model_key,
+                "operation": operation,
+                "aws_request_id": metadata.get("RequestId"),
+                "aws_http_status": metadata.get("HTTPStatusCode"),
+                "response": response,
+            }
+        )
+        if len(json.dumps(value).encode()) > 128 * 1024:
+            raise DeploymentError("Model-inspection diagnostic exceeded its bounded size")
+        _write_new(self.output / "model-observations" / f"{model_key}.{operation}.json", value)
+
     def _stack(self, change: TargetChange, reader: Any) -> dict[str, Any] | None:
         name = "enterprise-analytics-stream-" + change.model_key
         try:
@@ -566,7 +607,9 @@ class LiveBoundaries:
         deployment = StreamingDeploymentConfig.model_validate_json(
             local_path(loaded.root, plan.deployment_config_path).read_bytes()
         )
-        models = verify_model_access(reads, deployment.models)
+        models = verify_model_access(
+            reads, deployment.models, diagnostic=self._record_model_observation
+        )
         old = SharedReview.model_validate_json(
             local_path(loaded.root, plan.legacy_review_path).read_bytes()
         )

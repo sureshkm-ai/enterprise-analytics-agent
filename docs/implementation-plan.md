@@ -259,8 +259,8 @@ across Local Bedrock/AWS** until **2026-11-13T23:59Z**; the protected original-r
 slot is unavailable. Historical counters, records and frozen assets remain unchanged;
 no automatic regular submissions or invocation retries are authorized. Exact next task:
 the user could use those 18 questions in the activated UI. This is historical
-activation evidence; the current approved AWS-only binding and remaining 17 questions are
-recorded above. The activation handoff reports
+activation evidence; the later AWS-only binding and its then-remaining 17 questions
+are recorded above. Both November allowances have expired. The activation handoff reports
 its exact commit, PR and CI links once verified; earlier CI links above cover their
 named commits, not this new activation outcome. No next milestone
 or production-readiness claim is implied.

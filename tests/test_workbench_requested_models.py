@@ -268,10 +268,16 @@ def test_synthesis_covers_all_requested_models_and_keeps_permissions_scoped(tmp_
             "South",
         )
     additions = permission_additions(ROOT, baseline, config)
-    trust = additions["query_role_trust_additions"]["Statement"][0]["Principal"]["AWS"]
+    trust_statement = additions["query_role_trust_additions"]["Statement"][0]
+    assert trust_statement["Principal"] == {"AWS": f"arn:aws:iam::{ACCOUNT}:root"}
+    trust = trust_statement["Condition"]["ArnEquals"]["aws:PrincipalArn"]
     assert len(trust) == 6 and all("deepseek" not in arn for arn in trust)
     assert all("*" not in arn for arn in trust)
-    grants = additions["cloudformation_execution_additions"]["Statement"]
+    grants = [
+        grant
+        for policy in additions["cloudformation_execution_addition_policies"].values()
+        for grant in policy["Statement"]
+    ]
     assert len(grants) == 6
     assert all(s["Resource"] != "*" for s in grants)
     tag = next(s for s in grants if s["Sid"].endswith("TagAutomaticStreamingWorkloadIdentities"))

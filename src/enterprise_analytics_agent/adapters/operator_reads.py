@@ -22,13 +22,21 @@ from botocore.exceptions import (
 READ_CONFIG = Config(connect_timeout=5, read_timeout=10, retries={"total_max_attempts": 1})
 READS = {
     "sts": {"get_caller_identity"},
-    "s3": {"head_object", "list_objects_v2"},
+    "s3": {"head_object", "list_objects_v2", "get_object"},
+    "athena": {"get_work_group"},
     "glue": {"get_table"},
-    "cloudformation": {"describe_stacks", "get_template"},
+    "cloudformation": {
+        "describe_stacks",
+        "get_template",
+        "describe_stack_events",
+        "list_stack_resources",
+    },
+    "bedrock": {"get_inference_profile", "get_foundation_model_availability"},
     "bedrock-agentcore-control": {
         "get_agent_runtime",
         "get_agent_runtime_endpoint",
         "get_resource_policy",
+        "list_agent_runtimes",
     },
     "logs": {"describe_log_groups"},
 }
@@ -62,6 +70,8 @@ TARGET_FIELDS = {
     "Key",
     "VersionId",
     "logGroupNamePrefix",
+    "inferenceProfileIdentifier",
+    "modelId",
 }
 
 

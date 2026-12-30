@@ -3,10 +3,14 @@
 The opt-in [validated metric-result cache](docs/metric-result-cache.md) now shares
 exact governed result reuse across DuckDB and Athena. The guide includes an
 AWS-free UI miss → hit demonstration and separate Local/AWS configuration.
-This cache branch incorporates model implementation `418c995` from the still-open
-[PR #13](https://github.com/sureshkm-ai/enterprise-analytics-agent/pull/13), preserving
-the newer models, transports, streaming and acceptance gates. Offline cache tests
-do not establish new live AWS acceptance or reopen expired allowances.
+The cache merged through [PR #14](https://github.com/sureshkm-ai/enterprise-analytics-agent/pull/14)
+and the model implementation through [PR #13](https://github.com/sureshkm-ai/enterprise-analytics-agent/pull/13),
+at main commit `ac817951ff0d19e008753dbe189d42b573c03a09` on December 29, 2026.
+[Main CI](https://github.com/sureshkm-ai/enterprise-analytics-agent/actions/runs/52630509520)
+passed for that merge. The [new deployment preparation](docs/model-cache-deployment.md)
+binds trusted cache settings and server-owned Runtime session reuse. Deployment and
+new live acceptance require the separate proposal's approval; no expired allowance
+is reopened and pulling the code does not activate the new AWS release.
 
 **New model support:** Claude Sonnet 4.6, Claude Opus 4.6, Gemma 3 12B IT,
 NVIDIA Nemotron 3 Super 120B A12B, Qwen3 VL 235B A22B, Kimi K3 and DeepSeek V3.2.
@@ -36,9 +40,9 @@ The separately approved shared UI merged through [PR #8](https://github.com/sure
 
 ## Run locally
 
-After the [client repair restart](docs/workbench-request-repair.md), open
+The historical [client repair restart](docs/workbench-request-repair.md) used
 **http://127.0.0.1:8501/?mode=live**, select **Local agent** or **AWS AgentCore**,
-then choose an available accepted model and submit a question. The composer
+and accepted models under its now-expired allowance. The composer
 clears immediately; validated provider words appear as the answer streams.
 Local agent uses canonical DuckDB data and billable Bedrock; AWS AgentCore uses
 Athena. Both share the agent, semantic contracts and exact-value presentation.
@@ -53,7 +57,9 @@ question then passed. Failed models are quarantined and receive no automatic ret
 Fresh read-only proof at **2026-11-13T15:59:41Z** verified all ten candidate
 Runtime/DEFAULT bindings **READY v4**, exact code/configuration/policies and canonical
 publication. The retained legacy Nova v15 and its separate ledger are unchanged.
-To restart after stopping this task's existing server, run from the repository root:
+The following retained command documents that historical launch; **do not use it
+for new billable questions**. The new deployment guide will supply the separately
+approved release command after acceptance:
 
 ```sh
 conda activate enterprise-analytics

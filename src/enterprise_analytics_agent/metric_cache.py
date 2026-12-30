@@ -16,6 +16,7 @@ from decimal import Decimal
 from hashlib import sha256
 from threading import Lock
 from typing import Annotated, Literal
+from uuid import uuid4
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -73,6 +74,8 @@ class MetricCacheDiagnostic:
     age_seconds: float | None
     data_version: str | None
     source_provenance: tuple[dict[str, object], ...] = ()
+    cache_instance_id: str | None = None
+    miss_reason: Literal["not_found", "expired"] | None = None
 
 
 @dataclass(frozen=True)
@@ -134,6 +137,9 @@ class MetricResultCache:
         self, settings: MetricCacheSettings, *, clock: Callable[[], float] = time.monotonic
     ) -> None:
         self.settings = MetricCacheSettings.model_validate(settings.model_dump())
+        # Created during trusted cache construction, not at import/snapshot time.
+        # This distinguishes TTL expiry from a replaced/restarted Runtime cache.
+        self.instance_id = str(uuid4())
         self._clock = clock
         self._lock = Lock()
         self._entries: OrderedDict[str, _Entry] = OrderedDict()
@@ -160,6 +166,7 @@ class MetricResultCache:
                 None,
                 version,
                 deepcopy(provenance()),
+                cache_instance_id=self.instance_id,
             )
         key = sha256(
             json.dumps(
@@ -176,6 +183,8 @@ class MetricResultCache:
         ).hexdigest()
         with self._lock:
             now = self._clock()
+            prior = self._entries.get(key)
+            was_expired = prior is not None and now - prior.stored_at >= self.settings.ttl_seconds
             expired = [
                 candidate
                 for candidate, entry in self._entries.items()
@@ -200,6 +209,7 @@ class MetricResultCache:
                     max(0.0, now - entry.stored_at),
                     version,
                     deepcopy(entry.provenance),
+                    cache_instance_id=self.instance_id,
                 )
         response = _validated_response(load(), request, metric)
         source = deepcopy(provenance())
@@ -209,5 +219,11 @@ class MetricResultCache:
             while len(self._entries) > self.settings.capacity:
                 self._entries.popitem(last=False)
         return response, MetricCacheDiagnostic(
-            request.metric_id, "miss", 0.0, version, deepcopy(source)
+            request.metric_id,
+            "miss",
+            0.0,
+            version,
+            deepcopy(source),
+            cache_instance_id=self.instance_id,
+            miss_reason="expired" if was_expired else "not_found",
         )

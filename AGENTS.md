@@ -1,12 +1,27 @@
 # Repository instructions
 
-Current cache follow-up: maintain [the cache guide](docs/metric-result-cache.md).
+Current deployment follow-up: maintain [the deployment proposal](docs/model-cache-deployment.md)
+and [the cache guide](docs/metric-result-cache.md). PR #14 merged into the model
+branch at `a3eaf06bcff533793f46f96404935efd5d265f83`; PR #13 then merged into main
+at `ac817951ff0d19e008753dbe189d42b573c03a09` on December 29, 2026. Main CI
+52630509520 passed for that merge. Preparation uses `feat/model-cache-deployment`.
+Read-only AWS inspection is authorized only through analytics-dev / account
+453711491609 / us-west-2. Deployment, upload, IAM changes and billable execution
+remain paused until the completed release and separate allowance are approved.
+Never reuse the expired November campaigns. The proposed validation-only allowance
+has 38 exact ordinary cases, one protected legacy cleanup and one unavailable
+reserve; it gives no manual-question allowance. Use the mixed creation/update
+operator, not the historical update-only completion controller. A read denial
+does not establish a missing IAM grant; compare administrator evidence and preserve
+existing permissions, trust, artifacts, goldens, claims and ledgers.
+
+Cache implementation follow-up: maintain [the cache guide](docs/metric-result-cache.md).
 Keep caching opt-in, inside semantic adapters after fresh validation/authorization,
 with verified source identity or bypass. Preserve v1/v2 metrics, model transports,
 streaming and actual invocation accounting. UI flags configure only process-local
 playground/Local Bedrock caches; AWS has independent trusted Runtime configuration.
-This task authorizes offline verification and GitHub delivery, not AWS operations,
-IAM changes, uploads or billable calls. Preserve historical artifacts/ledgers.
+The merged cache implementation was verified offline; its prior authorization did
+not include deployment. Preserve historical artifacts/ledgers.
 
 Model implementation incorporated: include the owner's seven working versions. Consult and
 maintain `docs/workbench-model-expansion.md` and the separate

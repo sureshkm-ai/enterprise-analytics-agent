@@ -13,6 +13,26 @@ separate from current Athena execution; model/Runtime accounting is unchanged.
 Published v1/v2 semantics, model transports and provider streaming remain intact.
 Offline verification implies no deployment or live cache acceptance.
 
+The [deployment integration](model-cache-deployment.md) optionally binds
+`ANALYTICS_METRIC_CACHE` into the CDK configuration, review, release digest and
+exact live environment verifier. Absence preserves historical configuration and
+template hashes. Local CLI flags still configure only local caches. Athena's
+in-memory cache is per Runtime process/session, not shared across fresh sessions.
+An opt-in bounded server-owned affinity map associates freshly verified STS caller,
+trusted scope, campaign, model and exact release/configuration with a session.
+Bindings rotate on change, idle/lifetime expiry or failed execution; active workers
+remain exclusive. Every question still carries only its text, with no conversation
+history or browser-supplied identity/session ID. This is application enforcement,
+not AgentCore V2 user pinning or database row-level authorization.
+
+Proposed cache validation uses TTL 300 seconds/capacity 128, Runtime idle 600 /
+lifetime 1,800 seconds and application reuse idle 540 / lifetime 1,740 seconds.
+Same-cache-instance diagnostics and confirmed hashed session identity distinguish
+an actual TTL expiry from a cold restart. Fixed-case durable claims bind the 38
+ordinary validation attempts to independent expected requests/results. Provider
+stream validation, current source/authorization checks and all model accounting
+still run for hits. Only validated metric execution is avoided.
+
 The [model expansion](workbench-model-expansion.md) adds the owner's working model
 versions as separate catalog identities and fresh release targets. Bedrock Runtime
 Chat Completions for Kimi K3/Nemotron normalizes sequential tool responses and SSE

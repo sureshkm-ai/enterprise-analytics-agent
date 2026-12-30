@@ -13,6 +13,35 @@ from enterprise_analytics_agent.adapters.operator_reads import READS, OperatorRe
 from enterprise_analytics_agent.adapters.repair_operations import _BudgetedSession
 from enterprise_analytics_agent.adapters.retail_checkpoint import verify_candidate_checkpoint
 
+CHECKPOINT_READS = {
+    ("sts", "get_caller_identity"),
+    ("s3", "head_object"),
+    ("cloudformation", "describe_stacks"),
+    ("cloudformation", "get_template"),
+    ("bedrock-agentcore-control", "get_agent_runtime"),
+    ("bedrock-agentcore-control", "get_agent_runtime_endpoint"),
+    ("bedrock-agentcore-control", "get_resource_policy"),
+    ("logs", "describe_log_groups"),
+}
+PUBLICATION_READS = {("s3", "list_objects_v2"), ("glue", "get_table")}
+MODEL_CACHE_READS = {
+    ("s3", "get_object"),
+    ("athena", "get_work_group"),
+    ("cloudformation", "describe_stack_events"),
+    ("cloudformation", "list_stack_resources"),
+    ("bedrock", "get_inference_profile"),
+    ("bedrock", "get_foundation_model_availability"),
+    ("bedrock-agentcore-control", "list_agent_runtimes"),
+}
+
+
+def test_every_allowlisted_read_has_an_operation_specific_fault_injection_case() -> None:
+    # Retail checkpoint, publication and model/cache preparation issue different
+    # reads. Keep every allowlisted operation covered by its actual boundary.
+    assert {(service, operation) for service, ops in READS.items() for operation in ops} == (
+        CHECKPOINT_READS | PUBLICATION_READS | MODEL_CACHE_READS
+    )
+
 
 class Session:
     def __init__(self, failures: list[BaseException]) -> None:
@@ -54,14 +83,7 @@ def test_regression_checkpoint_recovers_single_connect_timeout(
 
 @pytest.mark.parametrize(
     "service,operation",
-    [
-        (service, operation)
-        for service, operations in READS.items()
-        for operation in operations
-        # Publication checks have a separate inventory/schema boundary. The
-        # Runtime-only checkpoint never issues these two operations.
-        if (service, operation) not in {("s3", "list_objects_v2"), ("glue", "get_table")}
-    ],
+    sorted(CHECKPOINT_READS),
 )
 def test_every_checkpoint_read_recovers_and_retains_complete_strict_validation(
     reviewed_fixture: ReviewedFixture,

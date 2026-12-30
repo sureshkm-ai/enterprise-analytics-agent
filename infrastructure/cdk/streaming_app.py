@@ -18,6 +18,7 @@ from constructs import Construct
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from enterprise_analytics_agent.hosting.config import RuntimeSettings
+from enterprise_analytics_agent.metric_cache import MetricCacheSettings
 
 ACCOUNT: Final = "453711491609"
 REGION: Final = "us-west-2"
@@ -36,6 +37,23 @@ class StreamingModelConfig(BaseModel):
     model_resource_arns: tuple[str, ...] = ()
     transport: Literal["converse", "mantle_chat", "runtime_chat"] = "converse"
     mantle_project_arn: str = DEFAULT_PROJECT
+    retained_artifact_keys: tuple[str, ...] | None = Field(
+        default=None, max_length=2, exclude_if=lambda value: value is None
+    )
+
+    @field_validator("retained_artifact_keys")
+    @classmethod
+    def exact_model_retained_artifacts(
+        cls, values: tuple[str, ...] | None
+    ) -> tuple[str, ...] | None:
+        if values is not None and (
+            len(set(values)) != len(values)
+            or any(
+                re.fullmatch(r"releases/[a-f0-9]{64}/agent\.zip", value) is None for value in values
+            )
+        ):
+            raise ValueError("Model-retained code must use unique exact content-addressed keys")
+        return values
 
     @field_validator("model_resource_arns")
     @classmethod
@@ -122,6 +140,9 @@ class StreamingDeploymentConfig(BaseModel):
     log_retention_days: Literal[7] = 7
     idle_session_timeout_seconds: Annotated[int, Field(ge=60, le=900)] = 300
     max_lifetime_seconds: Annotated[int, Field(ge=60, le=1800)] = 900
+    metric_cache: MetricCacheSettings | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
 
     @field_validator("approved_caller_arns")
     @classmethod
@@ -163,6 +184,12 @@ class StreamingDeploymentConfig(BaseModel):
             raise ValueError("Retained code must differ from the current candidate artifact")
         if len({model.key for model in self.models}) != len(self.models):
             raise ValueError("Streaming model keys must be unique")
+        if any(
+            model.retained_artifact_keys is not None
+            and self.artifact_key in model.retained_artifact_keys
+            for model in self.models
+        ):
+            raise ValueError("Model-retained code must differ from the current candidate artifact")
         baseline = self.models[0].settings.model_dump(mode="json")
         for model in self.models[1:]:
             candidate = model.settings.model_dump(mode="json")
@@ -264,7 +291,14 @@ class StreamingRuntimeStack(Stack):
                 actions=["s3:GetObject", "s3:GetObjectVersion"],
                 resources=[
                     f"arn:aws:s3:::{config.code_bucket}/{key}"
-                    for key in (config.artifact_key, *config.retained_artifact_keys)
+                    for key in (
+                        config.artifact_key,
+                        *(
+                            config.retained_artifact_keys
+                            if model.retained_artifact_keys is None
+                            else model.retained_artifact_keys
+                        ),
+                    )
                 ],
             ),
             iam.PolicyStatement(
@@ -353,7 +387,14 @@ class StreamingRuntimeStack(Stack):
             ),
             protocol_configuration="HTTP",
             platform_version="V1",
-            environment_variables={"ANALYTICS_RUNTIME_CONFIG": model.settings.model_dump_json()},
+            environment_variables={
+                "ANALYTICS_RUNTIME_CONFIG": model.settings.model_dump_json(),
+                **(
+                    {"ANALYTICS_METRIC_CACHE": config.metric_cache.model_dump_json()}
+                    if config.metric_cache is not None
+                    else {}
+                ),
+            },
             lifecycle_configuration=agentcore.CfnRuntime.LifecycleConfigurationProperty(
                 idle_runtime_session_timeout=config.idle_session_timeout_seconds,
                 max_lifetime=config.max_lifetime_seconds,

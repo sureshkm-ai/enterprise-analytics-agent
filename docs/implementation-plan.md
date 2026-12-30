@@ -1,11 +1,41 @@
 # Implementation plan
 
-## Current follow-up: validated metric-result cache
+## Current follow-up: merged models/cache deployment preparation
+
+PR #14 merged into the model branch at `a3eaf06bcff533793f46f96404935efd5d265f83`;
+PR #13 merged into main at `ac817951ff0d19e008753dbe189d42b573c03a09` on December 29,
+2026. [Main CI 52630509520](https://github.com/sureshkm-ai/enterprise-analytics-agent/actions/runs/52630509520)
+passed for the merge. The new branch is `feat/model-cache-deployment`.
+
+1. Finish optional trusted cache/CDK/review/environment bindings, bounded
+   server-owned Runtime session reuse and a fixed 38-case validation allowance.
+   Preserve historical defaults/hashes, contracts, transports and accounting.
+2. Run offline regressions, full required checks and separate syntheses; push the
+   preparation and verify exact-commit CI before freezing a fresh reproducible ZIP.
+3. Capture current read-only old/new resource, canonical publication, query-source
+   and model-routing evidence. Prepare six creations/four updates, exact restoration
+   assemblies, minimal additive administrator proposals and a read-only evidence
+   collector. An inspection denial is not evidence of a missing permission.
+4. Complete [the concrete deployment proposal](model-cache-deployment.md), including
+   fresh UTC expiry, 20 AWS + 10 Local browser + 8 cache attempts, protected cleanup
+   1 and unavailable reserve 1. Request one consolidated execution approval.
+5. Only after approval and administrator evidence pass: upload once, bind actual
+   VersionId, deploy/reconcile exact state, judge the real UI, and retain passing
+   models. Systemic failure restores all attempted updates and deletes only
+   operation-created stacks, followed by the protected legacy smoke. Record actual
+   source/release/cache/query/accounting and browser evidence; leave the PR unmerged.
+
+**Exact next task:** finish verified preparation and the approval-ready release.
+No deployment, upload, IAM change, Athena query or billable question has run in
+this follow-up. Historical November budgets remain expired.
+
+## Historical completed follow-up: validated metric-result cache
 
 Integrate the reviewed cache checkpoint `ba52c47` with the latest model branch
 using a normal merge, retaining both histories and historical-clock tests. The
-incorporated model head is `418c995f816f5e68c6a36ae6f2a40b6ded31a497` (PR #13 remains
-open). Deliver the cache PR against that dependency while it remains unmerged.
+incorporated model head was `418c995f816f5e68c6a36ae6f2a40b6ded31a497`. At that
+checkpoint PR #13 remained open, so the cache PR targeted that dependency. Both
+merges are now recorded in the current follow-up above.
 
 Complete shared typed result reuse in DuckDB/Athena, with opt-in bounded TTL/LRU,
 authorization and source validation on every hit, full version/scope/request keys,
@@ -320,7 +350,8 @@ The approved [plan](milestone-5-plan.md) is implemented for local review on `fea
 
 11. Approved `q18-recovery-v1` executed once from fresh original v10: deployed pinned candidate READY v11, Q18 **110.25 USD [2025-03-31,2025-04-01)** and all **36/36** cases passed; client p95 **13.381s**, complete diagnostics. Mandatory original restore/smoke and separate read-only final verification passed on READY v12. Recovery **38/38**, aggregate **40/40**, no retries/failures/incomplete calls. All 122 protected files and historical ledgers/claims unchanged. No code/upload/IAM/dataset changes during execution.
 
-Exact next task: the user may submit the remaining **18 ordinary questions** with
+Historical November 13 next-task record (its allowance has since expired): the user
+could submit the remaining **18 ordinary questions** with
 Nova Lite, DeepSeek V3.2, Qwen3 235B or Mistral Large 3 in Local agent or AWS
 AgentCore mode at the live workbench. Read the persistent counter for later usage;
 expiry remains **November 15, 5:59 p.m. CST**. Preserve the cleanup slot and unavailable

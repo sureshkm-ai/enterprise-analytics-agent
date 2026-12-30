@@ -1,6 +1,81 @@
 # Progress
 
-## Current task — validated metric cache integrated and verified offline (December 29, 2026)
+## Current task — model/cache deployment preparation (December 29–30, 2026)
+
+Branch **feat/model-cache-deployment** starts from current main
+**ac817951ff0d19e008753dbe189d42b573c03a09**. Fetch/history and GitHub confirm
+PR #14 merged into the model branch at **a3eaf06bcff533793f46f96404935efd5d265f83**
+on December 29 at 22:38:35Z; PR #13 then merged into main at 22:46:56Z.
+[Main CI 52630509520](https://github.com/sureshkm-ai/enterprise-analytics-agent/actions/runs/52630509520)
+passed for that exact merge. No later main commit was present at inspection.
+Earlier cache/model PR dependencies are resolved; historical entries below retain
+what was known at their original checkpoints.
+
+Authorized scope is implementation/offline verification/GitHub preparation plus
+read-only AWS inspection using **analytics-dev / 453711491609 / us-west-2**.
+Deployment, uploads, IAM changes and billable calls remain paused pending one
+concrete approval after preparation. All November campaigns remain expired.
+See [the deployment proposal](model-cache-deployment.md).
+
+Implemented optional cache settings through deployment/CDK/review/release/exact
+live verification, preserving omitted historical hashes; enabled/300s/128 is the
+proposal. Added bounded server-owned session reuse with fresh STS/scope/campaign/
+model/release binding, no conversation history and no browser session-ID input.
+Runtime idle/lifetime 600/1800 and app reuse 540/1740 permit real 300s TTL proof.
+Cache-instance and expired-entry diagnostics distinguish restart from expiration.
+Fixed-case durable validation claims bind all 38 ordinary slots to independent
+expected requests/results and browser evidence; they are not a manual allowance.
+The mixed controller handles six creations/four updates with exact template/
+parameter and Runtime proofs, owned-process supervision and original restoration.
+Administrator collection/validation compares effective coverage and preserves
+existing trust without inferring missing grants from denied developer inspection.
+
+Fresh read-only evidence: **artifacts/model-cache-deployment/20261230T011455Z/**,
+complete **fresh-read-only-03/report.json**, zero failures. Initial expired SSO and
+two partial local-inspection failures remain historical; after the owner's login,
+STS confirmed the existing developer principal. All ten old streaming targets
+matched exact READY v4 bindings, six new stacks and matching Runtimes were absent,
+and legacy-v15 proof passed. Canonical S3/Glue retail-v1 publication is unchanged.
+The real assumed-query-role wrapper verified source identity and Athena
+**GetWorkGroup** confirmed **10,485,760 bytes** scan cutoff; no Athena SQL ran.
+All ten developer model-availability checks passed; four ACTIVE profiles retain
+exact west2/east1/east2 US routing. These are prerequisites, not workload inference
+or live model/cache acceptance. Developer IAM inspection was not repeated.
+
+Actual verification in enterprise-analytics Python **3.12.16** / Poetry **2.3.1**:
+
+- Baseline `poetry check --lock` passed; baseline `poetry run pytest`: **2,315 passed,
+  85 deselected, zero selected skips**, 85.30s.
+- Final integrated `poetry run pytest`: **2,570 passed, 85 deselected, zero selected
+  skips**, 86.52s, log `/private/tmp/model-cache-deployment-final.log`. The first
+  integrated run exposed 7 checkpoint-fixture errors and 17 stricter-pin fixture
+  setup errors; all were corrected without dropping operation coverage. The final
+  suite includes separate coverage-inventory assertions for every read boundary.
+- `poetry check --lock`, `poetry run ruff check .`,
+  `poetry run ruff format --check .` (**246 files**),
+  `poetry run mypy src tests` (**192 source files**),
+  `node --check src/enterprise_analytics_agent/ui/assets/app.js` and
+  `git diff --check`: passed. Earlier lint/type failures in new fixtures were fixed.
+- Three CI-equivalent offline syntheses passed in separate `verification/`
+  directories under the task evidence path: data layer, AgentCore foundation and
+  historical streaming replacement. **10/10 historical template hashes** matched.
+- Documentation checks passed: 9 changed/new Markdown files, **182 local links**,
+  **31 shell blocks**, balanced fences and shell syntax. All **2,542 pre-existing
+  artifact/evaluation files** matched the initial SHA-256 inventory. New evidence
+  and proposed validation files are separate; historical bytes remain unchanged.
+
+No new campaign ledger/claim, upload, resource mutation, Athena query or model/
+Runtime invocation has run. Source CI and fresh archive/release freeze follow this
+verified source checkpoint; they are separate from the merged main CI above.
+
+**Exact next task:** finish full offline verification and exact-commit source CI,
+freeze a fresh reproducible ARM64 archive/configuration/assemblies and restoration
+records, then present one consolidated deployment/admin/live allowance proposal.
+Keep the follow-up PR unmerged. M1–M5 remain complete for the agreed development
+proof of concept; new model/cache live acceptance and production readiness remain
+unverified.
+
+## Historical cache implementation — integrated and verified offline (December 29, 2026)
 
 Delivery branch: **feat/validated-metric-cache**. Fetched origin and inspected clean
 local/remote heads: cache **ba52c47b8e80cf57dc7820892017383d8c41f459**, model branch

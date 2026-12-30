@@ -1,0 +1,5 @@
+{
+  "enabled": true,
+  "ttl_seconds": 300,
+  "capacity": 128
+}

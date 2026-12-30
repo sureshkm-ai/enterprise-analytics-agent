@@ -1,5 +1,13 @@
 # Workbench model expansion
 
+The implementation and cache are now merged through PRs #13/#14 into main
+`ac817951ff0d19e008753dbe189d42b573c03a09`, with successful
+[main CI 52630509520](https://github.com/sureshkm-ai/enterprise-analytics-agent/actions/runs/52630509520).
+Use [the current deployment preparation](model-cache-deployment.md) for the new
+release, cache settings, mixed six-create/four-update controller and separate
+validation-only budget. The earlier preparation example and ZIP below are
+historical evidence, not the candidate for this new deployment.
+
 The owner reports that these seven models work in the AWS console. They now have
 distinct workbench bindings using the exact Bedrock identifiers below. DeepSeek
 V3.2 was already supported and is included once. Nova Lite, Qwen3 235B A22B 2507
